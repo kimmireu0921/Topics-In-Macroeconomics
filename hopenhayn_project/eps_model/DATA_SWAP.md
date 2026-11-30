@@ -30,4 +30,4 @@ Every model moment is computed in `moments_v9.py`, in the same size bands as the
 ## Data already in hand that feeds the same slots
 
 - **Survey 2019** (`bunching/`): cap-use histogram, EPS share by size, hiring shortfall by size (`premium_evidence.json`), EPS costs (Q21).
-- **Ministry occupational labour force survey at establishments** (`PROJECT_LOG.md`, Nov 24): shortage rates by size in manufacturing.
+- **Ministry occupational labor force survey at establishments** (`PROJECT_LOG.md`, Nov 24): shortage rates by size in manufacturing.

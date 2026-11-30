@@ -6,7 +6,7 @@ Used by calibrate_v9.py (targets) and results_v9.py (checks). Nothing here chang
 Each moment's data counterpart is noted next to it:
   [census]   MDIS business census 2024           [survey]  KDI-World Bank EPS survey 2019
   [moel-k]   Ministry disclosure request item k  [lpy]     Lee, Peri and Yang (2026)
-  [mlfs]     Ministry occupational labour force survey at establishments (직종별사업체노동력조사)
+  [mlfs]     Ministry occupational labor force survey at establishments (직종별사업체노동력조사)
 """
 import numpy as np
 

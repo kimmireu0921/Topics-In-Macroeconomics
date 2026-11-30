@@ -11,7 +11,7 @@ Tests (numbers refer to TESTS.md):
   A1 eligibility redrawn over time (permits last 3 years: r = 1/3; every year: r = 1)
   A2 EPS workers less productive than Korean workers (survey Q14) and their full cost (Q13, Q21)
   A3 imperfect substitutes between Korean and EPS manual workers (eta = 0.95)
-  A4 caps that bind more (caps x 0.5 and x 0.25)
+  A4 caps as actually applied (x 1.2: industry and region uplifts) and caps that bind more (x 0.5, x 0.25)
   A5 the size result at a smaller or larger EPS stock (x0.5, x2): caps bind more with more EPS workers
   A6 the fixed cost of using EPS and the cap-use tails (c_m x 0.5, x 0.25, survey money cost only)
   A7 bunching at the cap steps (model against the census)
@@ -230,7 +230,7 @@ def run_variant(item):
 
 # ------------------------------------------------------------------ A7: bunching at cap steps
 def bunching(mod, r):
-    """Plant mass in the bin just at/above each cap step against the average of the 4 neighbouring bins
+    """Plant mass in the bin just at/above each cap step against the average of the 4 neighboring bins
     (2 below, 2 above), for Korean workers n = h + k (the legal count) and total workers h + k + m
     (the census count). Ratio 1 = no bunching. All plants and EPS users."""
     out = r["out"]
@@ -243,7 +243,7 @@ def bunching(mod, r):
                 b = lambda a: float(mu[sel & (size >= a) & (size < a + 1)].sum())
                 at = b(st)
                 nb = np.mean([b(st - 2), b(st - 1), b(st + 1), b(st + 2)])
-                row[str(st)] = dict(at=at, neighbours=nb, ratio=at / nb if nb > 0 else None,
+                row[str(st)] = dict(at=at, neighbors=nb, ratio=at / nb if nb > 0 else None,
                                     share_of_group=at / max(float(mu[sel].sum()), 1e-300))
             res[f"{lab}_{who}"] = row
     return res
@@ -260,6 +260,7 @@ VARIANTS = {
     "A2_productivity_mid": dict(pi=PI_MID, phi0=PHI0),
     "A2_productivity_low": dict(pi=PI_LOW, phi0=PHI0),
     "A3_eta_095": dict(eta=0.95),
+    "A4_caps_x1.2_uplifts": dict(cap_scale=1.2),
     "A4_caps_x0.5": dict(cap_scale=0.5),
     "A4_caps_x0.25": dict(cap_scale=0.25),
     "A5_quota_x0.5": dict(quota_use=0.5),

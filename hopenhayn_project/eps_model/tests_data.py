@@ -36,7 +36,7 @@ items.append(dict(
     title="D2. How fast the premium falls with size, ξ (survey Q4)",
     text=(f"Slope of log unfilled share on log(1 + Korean workers): {PE['slope_log_unfilled_on_log_1_plus_n']['aggregate']:.2f} "
           f"(totals within each band) and {PE['slope_log_unfilled_on_log_1_plus_n']['firm_mean']:.2f} (each firm counted equally). "
-          "The Ministry labour force survey (2026 H1, manufacturing, all occupations) gives shortage rates of 4.0%, 3.0% and 2.0% "
+          "The Ministry labor force survey (2026 H1, manufacturing, all occupations) gives shortage rates of 4.0%, 3.0% and 2.0% "
           "for plants with under 5, 10–29 and 100–299 workers, a flatter slope of about 0.18."),
     verdict="ξ is now set to 0.50 from the survey totals (v8 had calibrated 0.59). Test S in the model section reruns everything at 0.22."))
 
@@ -102,23 +102,100 @@ items.append(dict(
     verdict=f"Each is now pinned by a source. Free parameters fall from 13 to 9, against 8 targets now and 13 once the Ministry data arrive. "
             "The v8 calibration had chosen γ = 4.56 by itself, close to the census tail, which supports the earlier fit."))
 
-# ---- D7 rationing and the quota
+# ---- D7 rationing and the quota: Ministry reply
+MIN = json.load(open(os.path.join(HERE, "..", "..", "data_requests", "ministry_response_2026-11-30.json")))
+yrs = [str(y) for y in range(2015, 2026)]
+ap, iss = MIN["new_permits_all"]["applied"], MIN["new_permits_all"]["issued"]
+q, qi = MIN["mfg_quota"], MIN["mfg_new_permits_issued"]
+tab = "| Year | " + " | ".join(yrs) + " |\n|---|" + "---|" * len(yrs)
+tab += "\n| Manufacturing permits issued ÷ manufacturing quota | " + " | ".join(f"{100 * qi[y] / q[y]:.0f}%" for y in yrs) + " |"
+tab += "\n| New permits issued ÷ applied (all sectors) | " + " | ".join(f"{100 * iss[y] / ap[y]:.0f}%" for y in yrs) + " |"
 items.append(dict(
-    title="D7. Is EPS rationed, and is the quota used? (public sources)",
-    text=("The model's quota is the actual E-9 stock in manufacturing at the end of 2024 (219,507 workers), so it is used by construction. "
-          "The real assumption is excess demand: more plants want EPS workers than get them (model: 22% of plants are eligible; "
-          "the model's allocation rate, users over plants that would use EPS, is in `results_v9.json`). Public evidence is mixed: "
-          "allocation rounds in 2025–26 report manufacturing as the most oversubscribed sector, while a union statement says only "
-          "70,460 permits (47%) were issued against the 2024 plan of 165,000."),
-    verdict="Plausible but not yet tested with numbers. Ministry item 4 (applications against allocations) decides it."))
+    title="D7. Is EPS rationed? (Ministry reply, Nov 30, 2026, items 4 and 5)",
+    text=("The model assumes more plants want EPS workers than get them; the eligible share e clears the E-9 stock. "
+          "The Ministry data show two regimes. Up to 2019, and again in 2023, manufacturing permits filled the quota "
+          "(99-113%), and in 2016-2017 only 41-61% of applied-for workers were issued: access was rationed. In 2024 and 2025 "
+          "the manufacturing quota was not filled (58% and 42%), and about 81% of applications were granted. "
+          "The applications count only plants that applied; plants deterred by the rules or by the odds are not in them."),
+    table=tab,
+    verdict=("Supported for 2019, the year of the survey and of the Lee-Peri-Yang shock design. Not supported as quota rationing "
+             "in 2024-25: the binding limit then is who can and does apply (eligibility rules, the recruitment test, the cost of "
+             "using EPS), not the quota. In the model, e is therefore read as the share of plants for which EPS is available, "
+             "and 'more EPS workers' experiments as wider access, not a larger quota.")))
+
+# ---- D8 cap uplifts: Ministry annex 1 and the survey tail above 100%
+kor, e9 = num("korean"), num("q13_1a")
+base19 = pd.Series(np.select([kor <= 5, kor <= 10, kor <= 30, kor <= 50, kor <= 100, kor <= 150, kor <= 200],
+                             [5, 7, 10, 12, 15, 20, 25], default=30), index=df.index)
+use = (e9 / base19)[e9 >= 1]
+over = use[use > 1 + 1e-9]
+capital = num("aq4").isin([1, 4, 9])[e9 >= 1]          # Seoul, Incheon, Gyeonggi in the standard province order (codes are unlabeled)
+up_eff = (e9 / (base19 * np.where(num("aq4").isin([1, 4, 9]), 1.0, 1.2)))[e9 >= 1]
+UPL = {"2019": ["식료품", "섬유제품", "고무", "금속가공제품", "기타 기계 및 장비"],
+       "2024": ["식료품", "섬유제품", "화학물질", "고무", "금속가공제품", "기타 기계 및 장비", "선박 및 보트"]}
+def up_share(year):
+    x = pd.read_excel(os.path.join(HERE, "..", "..", "MINISTRY DATA ACQUIRED NOV 30", "[붙임3] 외국인(E-9) 고용사업장 중분류별 현황.xlsx"),
+                      sheet_name=year + "년", header=None).dropna(how="all")
+    x.columns = ["name", "n"]
+    x["short"] = x["name"].astype(str).str.split("_", n=1).str[-1]
+    m = x[x["short"].map(lambda n: "제조업" in n or n.startswith(("인쇄 및 기록매체", "산업용 기계 및 장비 수리업", "선박 및 보트 건조업")))]
+    u = m[m["short"].map(lambda n: any(k in n for k in UPL[year]))]
+    return float(pd.to_numeric(u["n"]).sum() / pd.to_numeric(m["n"]).sum())
+items.append(dict(
+    title="D8. Cap uplifts and the survey firms above their cap (Ministry annex 1, survey 2019)",
+    text=(f"The legal cap is 20% higher in listed industries and root industries, and 20% higher outside Seoul, Incheon and "
+          f"Gyeonggi; the two stack (up to 1.44 times the base cap). Listed industries alone hold {100 * up_share('2019'):.0f}% of "
+          f"manufacturing E-9 workplaces in 2019 and {100 * up_share('2024'):.0f}% in 2024 (a lower bound: root-industry plants in other "
+          f"divisions also qualify). In the survey, {100 * (~capital).mean():.0f}% of EPS firms are outside the capital area. "
+          f"Of the {len(over)} survey firms above 100% of the base cap, {100 * (over <= 1.2 + 1e-9).mean():.0f}% are within 1.2 times it "
+          f"and {100 * (over <= 1.44 + 1e-9).mean():.0f}% within 1.44 times; their median is {over.median():.2f}. "
+          f"Above-cap firms are as common inside the capital area ({100 * (use[capital] > 1 + 1e-9).mean():.1f}%) as outside it "
+          f"({100 * (use[~capital] > 1 + 1e-9).mean():.1f}%), so the industry uplift does most of the work. "
+          f"Average cap use falls from {100 * use.mean():.1f}% to {100 * up_eff.mean():.1f}% when only the regional uplift is applied."),
+    numbers=dict(over_cap_firms=int(len(over)), over_within_1_2=float((over <= 1.2 + 1e-9).mean()), over_within_1_44=float((over <= 1.44 + 1e-9).mean()),
+                 over_median=float(over.median()), uplift_industry_share_2019=up_share("2019"), uplift_industry_share_2024=up_share("2024"),
+                 noncapital_share_survey=float((~capital).mean()), mean_use_region_uplift=float(up_eff.mean())),
+    verdict=("Most of the survey's \"above the cap\" tail is legal: firms with uplifted caps. The model's single base schedule "
+             "understates actual caps by about 20% on average, which makes caps bind even less than the model says. "
+             "Test A4 reruns the model with caps 1.2 times the base.")))
+
+# ---- D9 the intensive margin: E-9 workers per workplace, 2019 to 2024 (caps roughly doubled in 2023)
+wp, wk = MIN["e9_workplaces_mfg"], MIN["e9_workers_mfg"]
+items.append(dict(
+    title="D9. When caps more than doubled in 2023, did EPS firms fill them? (Ministry items 2 and 14)",
+    text=("Manufacturing E-9 workplaces and workers, year-end (our sums of the Ministry's industry tables, KSIC C incl. shipbuilding):\n\n"
+          "| Year | " + " | ".join(sorted(wp)) + " |\n|---|" + "---|" * len(wp) +
+          "\n| Workplaces | " + " | ".join(f"{wp[y]:,}" for y in sorted(wp)) + " |" +
+          "\n| E-9 workers | " + " | ".join(f"{wk[y]:,}" for y in sorted(wp)) + " |" +
+          "\n| Workers per workplace | " + " | ".join(f"{wk[y] / wp[y]:.2f}" for y in sorted(wp)) + " |\n\n"
+          "The September 2023 schedule multiplied the caps of plants with 1-50 Korean workers by 2.2 to 3 (2019: 5-12 workers; "
+          "from 2023: 11-30), and the per-round limit on new permits (3-6 per plant) was abolished in 2023. Supply did not hold "
+          "plants back in 2024-25: the manufacturing quota was not filled (D7). Yet workers per E-9 workplace rose only from "
+          f"{wk['2019'] / wp['2019']:.2f} to {wk['2024'] / wp['2024']:.2f} (+{100 * (wk['2024'] / wp['2024'] / (wk['2019'] / wp['2019']) - 1):.0f}%) "
+          f"and {wk['2025'] / wp['2025']:.2f} in 2025. Caveat: the stock adjusts slowly (permits last about three years), and the "
+          "2019-2024 change also reflects demand."),
+    verdict="Supports the main result: caps were not the binding limit for most EPS firms. Both years are calibration targets; "
+            "the model's 2019-to-2024 change is reported next to the data in TESTS.md.")) 
+
+# ---- D10 mobility of E-9 workers
+chg = MIN["workplace_changes_approved_all"]
+items.append(dict(
+    title="D10. Do EPS workers move between workplaces? (Ministry item 13)",
+    text=(f"Approved workplace changes: {chg['2024']:,} in 2024 against {MIN['e9_workers_all']['2024']:,} E-9 workers at year-end "
+          f"(all sectors), about {100 * chg['2024'] / MIN['e9_workers_all']['2024']:.0f}% a year. Workers cannot choose their first "
+          "workplace, and changes need approval, but a quarter of the stock moves each year."),
+    verdict="The model treats EPS workers as allocated by plants' access, not by workers' choice. The mobility figure says the "
+            "allocation is not frozen; a price regime that moves workers toward plants that value them is not far from what "
+            "workplace changes already do at the margin. Stated as context, not a model input."))
 
 pending = [
-    dict(what="Do caps bind in 2024?", item="Ministry item 3 (cap use by size)", why="The model says 1–2% of users are at their 2024 cap; test A4 shows what changes if more are."),
-    dict(what="How rationed is access?", item="Ministry item 4 (applications and allocations)", why="Pins the eligible share e separately from the manual-intensive share."),
-    dict(what="Do EPS users close less often?", item="Ministry item 7 (exits by E-9 status)", why="The model's users exit much less than non-users."),
-    dict(what="What share of plants is manual-intensive?", item="Ministry item 10 (KSCO 7–9 shares)", why="The public labour force survey report has no manufacturing-by-occupation table."),
-    dict(what="Premium by size", item="Ministry item 11 (Korean recruitment before applying)", why="A direct check of ξ on the whole population."),
-    dict(what="Wages by size", item="Ministry item 12", why="Repeats D1 on the whole population."),
+    dict(what="Cap use by size, and whether caps bind in 2024", item="Ministry item 3", why="The Ministry does not hold it (부존재). The 2019 survey and the 2019-to-2024 change in workers per workplace (D9) are our evidence."),
+    dict(what="Applications and allocations by size", item="Ministry item 4", why="Only totals were disclosed (D7)."),
+    dict(what="Exits of EPS users and non-users", item="Ministry items 7 and 8", why="Not held. The closure check stays with Lee, Peri and Yang."),
+    dict(what="Size transitions", item="Ministry item 9", why="Not held."),
+    dict(what="Share of manual-intensive plants", item="Ministry item 10", why="Not held; the public labor force survey report has no manufacturing-by-occupation table. Stays calibrated."),
+    dict(what="Korean recruitment before applying, by size", item="Ministry item 11", why="Not held. The survey's unfilled shares (D2) remain the evidence on ξ."),
+    dict(what="Pay of Korean and E-9 workers", item="Ministry item 12", why="Not held. The survey's wage ratio (D1) remains the evidence."),
 ]
 json.dump(dict(items=items, pending=pending, zeta_census=float(zeta)), open(os.path.join(HERE, "tests_data.json"), "w"), indent=1, ensure_ascii=False)
 print("zeta", zeta, "eps prod", eps_prod, "kor prod", kor_prod, "both", prod_both)

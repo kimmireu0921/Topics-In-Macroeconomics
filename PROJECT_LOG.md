@@ -54,7 +54,7 @@ have not.
 
 | Candidate | Literature check | Verdict |
 |---|---|---|
-| Demographic decline → falling firm entry in Korea (AHKR model) | Lim (2026, *Economic Modelling*) already does Korea; HNS (2022), Karahan–Pugsley–Şahin (2024), Engbom do the US | Taken |
+| Demographic decline → falling firm entry in Korea (AHKR model) | Lim (2026, *Economic Modeling*) already does Korea; HNS (2022), Karahan–Pugsley–Şahin (2024), Engbom do the US | Taken |
 | Immigration as a policy lever in Carroll–Hur–İmrohoroğlu–Strackman's Korea OLG model | İmrohoroğlu–Kitao–Yamada (2017) did the Japan version; Kim–Han–Hong (2022) did a Korean heterogeneous-agent OLG with immigration | Close to a country swap |
 | **EPS guest workers as a size-dependent policy in Hopenhayn/AHKR** | Lee–Peri–Yang (2026, NBER WP 34927) is reduced-form and calls for long-run, firm-dynamics work; Mandelman–Mehra–Shen (2025, *JME*) model H-1B frictions, not size-based | **Open** |
 
@@ -94,7 +94,7 @@ The team ranked the ideas 3, 1, 2, with 4 as the country-swap backup. We built a
 
 - For each idea: question and motivation, then the model for calibration with
   equations in the lecture notation and a parameter → target → source table.
-- Equations colour-coded: navy = lecture model (Hopenhayn Week 2, Aiyagari Week 3),
+- Equations color-coded: navy = lecture model (Hopenhayn Week 2, Aiyagari Week 3),
   orange bold = our addition; new parameters marked with an asterisk.
 - Contribution and expected outcome (as hypotheses) added for each idea.
 - Facts on every slide were checked against sources before being added.
@@ -480,7 +480,7 @@ every plant gets the same share of its cap, which may explain this.
 
 **What it meant.**
 - The gain is at the kill threshold of one-tenth (0.089 to 0.101, depending on the grid).
-  We keep the threshold as set in the proposal; robustness and realistic rationing decide it.
+  We keep the threshold as set in the proposal; robustness and realiztic rationing decide it.
 - The closure slope with size controls relies on small differences within size bins, and it
   falls from 0.15 to 0.05 on the finer grid. It is within about 1.5 standard errors of their
   estimate (se about 0.07), but it is not a clean match. Re-fitting on a finer grid is next.
@@ -760,10 +760,10 @@ Prof. Hur's comments (from our notes):
    - The +0.33% vs +0.39% gap comes from the different baselines.
 7. **The plants slide should show small firms too.** The median plant shrinks under a price (3 EPS workers replaced by 1 Korean manual worker).
 8. **Taste shocks.** Idiosyncratic taste shocks could produce firms hiring only 1–2 EPS workers, which bears on the missing low tail of the cap-use histogram.
-9. **Labour market clearing.** How do Korean workers split between core and manual, and is there a fixed pool of Korean manual workers? Left for a follow-up.
+9. **Labor market clearing.** How do Korean workers split between core and manual, and is there a fixed pool of Korean manual workers? Left for a follow-up.
 
 **After-class meeting with Prof. Hur (Nov 24), decisions:**
-1. **Korean labour market.** Keep one pool with one wage. A separate manual pool or occupation wages "would be a big change"; say upfront that core and manual Koreans earn the same wage.
+1. **Korean labor market.** Keep one pool with one wage. A separate manual pool or occupation wages "would be a big change"; say upfront that core and manual Koreans earn the same wage.
 2. **Taste shocks.** No (a big change).
 3. **Cap tilt, the main new exercise.**
    - Parameterize how steeply the cap rises with Korean workers, relative to the 45° line. Move it both ways (more for small plants, more for large), holding total EPS fixed.
@@ -781,7 +781,7 @@ Prof. Hur's comments (from our notes):
 |---|---|---|---|---|---|---|---|---|---|---|
 | Net output | −0.0004% | −0.0001% | −0.0022% | −0.0017% | −0.0020% | −0.0024% | −0.0050% | −0.0038% | −0.0007% | **−0.068%** |
 
-- Flat at zero, within numerical noise (about ±0.005%), from S = −1 to 1. It falls only when caps strongly favour large plants (S = 1.5: a cap of 1.5 at 5 Korean workers; 27% of users at the cap).
+- Flat at zero, within numerical noise (about ±0.005%), from S = −1 to 1. It falls only when caps strongly favor large plants (S = 1.5: a cap of 1.5 at 5 Korean workers; 27% of users at the cap).
 - **No tilt raises output.** Giving small plants bigger caps does nothing, because small eligible plants already hire all the EPS workers they want.
 
 **Quota size and welfare** (`hopenhayn_project/eps_model/v8_quota_welfare.py`, `v8_quota_welfare.json`). Welfare is consumption, since utility is linear:
@@ -822,7 +822,7 @@ Prof. Hur's comments (from our notes):
 - **Table 1-1, industry (중분류) × establishment size.** Gives 현원, 구인, 채용, 미충원, 부족인원 and 채용계획 for manufacturing and each manufacturing sub-industry (10–34). Examples:
   - all sizes: 현원 3,767,967, 구인 167,386, 채용 140,342;
   - 5+ regular workers: 미충원 24,025.
-- **Table 1-2, occupation (소분류) × size.** Includes manufacturing production and machine-operator occupations (KECO 8xx) and simple-labour occupations.
+- **Table 1-2, occupation (소분류) × size.** Includes manufacturing production and machine-operator occupations (KECO 8xx) and simple-labor occupations.
 - **Size classes** (regular workers): under 5, 5+, 10–29, 100–299, under 300, 300+ (others still to confirm).
 - **Summary tables split 내국인 / 외국인.**
 - **Not available:** one table of manufacturing × occupation × size. Only two of the three dimensions at a time.
@@ -836,7 +836,7 @@ Prof. Hur's comments (from our notes):
 - Report the clearing variables and the exact equal-limit effects.
 - Run the cap-tilt experiment.
 - Add small plants to the plans table.
-- Write out the labour-market clearing conditions.
+- Write out the labor-market clearing conditions.
 - The checks in the "not yet checked against data" list.
 
 ---
@@ -855,13 +855,13 @@ Prof. Hur's comments (from our notes):
 **Draft Dec 8 deck** (`presentations/dec8/build.py`, slides 76–111 of the shared deck, sections "Dec 8 (draft)"):
 - Seven parts: question and answer; background (EPS and the size rule); facts from the data; the model; calibration and checks; results; conclusion.
 - Written for an audience new to the topic. Every number is read from `results_v9.json`, `targets_v9.json` and the evidence files, so a rerun updates the slides. No presenter assignment.
-- Figures from `figs_v9.py`: hiring shortfall by size (survey and Ministry labour force survey), why caps rarely bind, quota size, summary of gains.
+- Figures from `figs_v9.py`: hiring shortfall by size (survey and Ministry labor force survey), why caps rarely bind, quota size, summary of gains.
 
 **Survey Q21 (checked Nov 24).** The fixed cost of using EPS (c_m = 0.73) is not supported: reported costs are small and per worker (table above).
 
 **Decisions still needed before the final recalibration** (each needs a recorded source):
 - Which parameters to set outside the model so that parameters match targets. Candidates:
-  - ξ from the hiring-shortfall gradient by size (survey 0.22–0.50; Ministry labour force survey about 0.18);
+  - ξ from the hiring-shortfall gradient by size (survey 0.22–0.50; Ministry labor force survey about 0.18);
   - ρ from the literature;
   - δ from the exit rate of the largest plants;
   - γ from the census size tail;
@@ -948,7 +948,7 @@ Prof. Hur's comments (from our notes):
    the data go into the talk after that.
 6. **Data still needed:** EPS workers by number of Korean workers for all plants and the
    2024 caps (MOEL, HRD Korea and KEIS hold the records); the January 2021 survey wave
-   (Prof. Lee, Prof. Yang). Ask Prof. Hur first. Also make rationing realistic using the survey.
+   (Prof. Lee, Prof. Yang). Ask Prof. Hur first. Also make rationing realiztic using the survey.
 6. **Optional extensions:** a COVID demand shock in the closure experiment; credit
    constraints (links to Song–Storesletten–Zilibotti and our rung 4 code); a
    counterfactual with size-neutral *rationing* (points without the cap) besides allocation by price.

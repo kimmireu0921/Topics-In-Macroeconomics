@@ -136,4 +136,4 @@ The 2019 survey has no direct measure of the premium, but three questions bear o
 
 **Reasons (Q6).** 77% of firms that tried to hire Koreans had difficulty. Of those:
 - 49% gave "no applicants" as the main reason;
-- 21% gave labour costs.
+- 21% gave labor costs.

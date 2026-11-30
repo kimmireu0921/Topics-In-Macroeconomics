@@ -100,7 +100,7 @@ w("\nVERDICT_A6\n")
 
 # A7: bunching
 w("## A7. Bunching at the cap steps\n")
-w("Plant mass in the one-worker bin at each cap step, relative to the four neighbouring bins (1 = no bunching). "
+w("Plant mass in the one-worker bin at each cap step, relative to the four neighboring bins (1 = no bunching). "
   "The census counts total workers; the law counts Korean workers. Census (2015–24, total workers): no excess at any step "
   "(`bunching/RESULTS.md`).\n")
 bu = B.get("bunching", {})
