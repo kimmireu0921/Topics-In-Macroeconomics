@@ -243,7 +243,10 @@ class EPSModelV8(EPSModelV5):
             excess(lo)
             while hi < 2e4 and excess(hi) < 0:
                 lo, hi = hi, hi * 2
-            L = brentq(excess, lo, hi, xtol=1e-6)
+            if excess(hi) < 0 and abs(excess(hi)) < 1e-5 * self.M:   # no limit binds: quota met up to rounding
+                L = hi
+            else:
+                L = brentq(excess, lo, hi, xtol=1e-6)
             out = cache.get(L) or self.solve_given_x(L, regime)
         else:                                            # permit price p clears the quota
             if excess(0.0) > 0:

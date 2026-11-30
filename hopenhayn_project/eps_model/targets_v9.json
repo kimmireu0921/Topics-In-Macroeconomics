@@ -1,57 +1,290 @@
 {
  "_readme": "Single source of truth for calibration targets and externally set parameters (v9 pipeline). To use new data: change 'value', 'source' and 'status', set 'weight' > 0 for targets to fit, then run `python3 make_all.py`. Moments are computed in moments_v9.py; 'moment' is the key in its book (dot = nested), 'caps' says which cap schedule the moment is computed under. Status: sourced | pending_ministry | check (compared, not fitted).",
  "quota": {
-  "eps_share_of_workers": 0.05293,
-  "source": "219,507 E-9 workers in manufacturing, end of 2024 (e-나라지표 1501, table 150107) / 4,147,204 manufacturing workers (MDIS business census 2024)",
-  "status": "sourced"
+  "eps_share_of_workers": 0.05257,
+  "source": "217,999 E-9 workers in manufacturing (KSIC C, incl. shipbuilding) at the end of 2024 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임4) / 4,147,204 manufacturing workers (MDIS business census 2024). e-나라지표 gave 219,507.",
+  "status": "ministry"
  },
  "targets": [
-  {"name": "avg_size", "moment": "avg_size", "caps": 2024, "value": 8.14, "weight": 1, "status": "sourced",
-   "source": "MDIS business census 2024, all 509,467 manufacturing plants, masked headcounts imputed by band"},
-  {"name": "share_small", "moment": "share_small", "caps": 2024, "value": 0.713, "weight": 1, "status": "sourced",
-   "source": "MDIS business census 2024: plants with 1-4 workers"},
-  {"name": "share_50plus", "moment": "share_50plus", "caps": 2024, "value": 0.021, "weight": 1, "status": "sourced",
-   "source": "MDIS business census 2024: plants with 50+ workers"},
-  {"name": "exit_rate", "moment": "exit_rate", "caps": 2024, "value": 0.066, "weight": 1, "status": "sourced",
-   "source": "Statistics Korea, business demography 2025 (provisional), manufacturing exit rate 2024 (enterprises)"},
-  {"name": "users", "moment": "users", "caps": 2024, "value": 0.080, "weight": 1, "status": "sourced",
-   "source": "40,766 workplaces with E-9 (e-나라지표 1501, table 150106) / 509,467 census plants; may be replaced by Ministry item 2"},
-  {"name": "eps_share_users", "moment": "lpy.mean_share", "caps": 2019, "value": 0.369, "weight": 1, "status": "sourced",
-   "source": "Lee, Peri and Yang (2026), Table 3"},
-  {"name": "users_size", "moment": "lpy.workers", "caps": 2019, "value": 20.78, "weight": 1, "status": "sourced",
-   "source": "Lee, Peri and Yang (2026), Table 3"},
-  {"name": "use_of_cap", "moment": "lpy.use_of_cap", "caps": 2019, "value": 0.624, "weight": 1, "status": "sourced",
-   "source": "KDI-World Bank EPS survey 2019 (Dong, Lee and Yang 2024 replication file), 772 firms"},
-
-  {"name": "cap_use_mean_2024", "moment": "cap_use_mean", "caps": 2024, "value": null, "weight": 0, "status": "pending_ministry",
-   "source": "Ministry item 3: E-9 / allowed workers by size, 2024"},
-  {"name": "at_or_above_cap_2024", "moment": "at_or_above_cap", "caps": 2024, "value": null, "weight": 0, "status": "pending_ministry",
-   "source": "Ministry item 3: share of workplaces at 100% or above"},
-  {"name": "allocation_rate", "moment": "allocation_rate", "caps": 2024, "value": null, "weight": 0, "status": "pending_ministry",
-   "source": "Ministry item 4: allocated workplaces / applicant workplaces (2024 rounds)"},
-  {"name": "exit_users", "moment": "exit_users", "caps": 2024, "value": null, "weight": 0, "status": "pending_ministry",
-   "source": "Ministry item 7: exits / workplaces, E-9 employers"},
-  {"name": "exit_nonusers", "moment": "exit_nonusers", "caps": 2024, "value": null, "weight": 0, "status": "pending_ministry",
-   "source": "Ministry item 7: exits / workplaces, non-E-9 employers"}
+  {
+   "name": "avg_size",
+   "moment": "avg_size",
+   "caps": 2024,
+   "value": 8.14,
+   "weight": 1,
+   "status": "sourced",
+   "source": "MDIS business census 2024, all 509,467 manufacturing plants, masked headcounts imputed by band"
+  },
+  {
+   "name": "share_small",
+   "moment": "share_small",
+   "caps": 2024,
+   "value": 0.713,
+   "weight": 1,
+   "status": "sourced",
+   "source": "MDIS business census 2024: plants with 1-4 workers"
+  },
+  {
+   "name": "share_50plus",
+   "moment": "share_50plus",
+   "caps": 2024,
+   "value": 0.021,
+   "weight": 1,
+   "status": "sourced",
+   "source": "MDIS business census 2024: plants with 50+ workers"
+  },
+  {
+   "name": "exit_rate",
+   "moment": "exit_rate",
+   "caps": 2024,
+   "value": 0.066,
+   "weight": 1,
+   "status": "sourced",
+   "source": "Statistics Korea, business demography 2025 (provisional), manufacturing exit rate 2024 (enterprises)"
+  },
+  {
+   "name": "users",
+   "moment": "users",
+   "caps": 2024,
+   "value": 0.0793,
+   "weight": 1,
+   "status": "ministry",
+   "source": "40,420 manufacturing workplaces with E-9 at the end of 2024 (KSIC C incl. shipbuilding; 고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임3) / 509,467 census plants 2024"
+  },
+  {
+   "name": "eps_share_users",
+   "moment": "lpy.mean_share",
+   "caps": 2019,
+   "value": 0.369,
+   "weight": 1,
+   "status": "sourced",
+   "source": "Lee, Peri and Yang (2026), Table 3"
+  },
+  {
+   "name": "users_size",
+   "moment": "lpy.workers",
+   "caps": 2019,
+   "value": 20.78,
+   "weight": 1,
+   "status": "sourced",
+   "source": "Lee, Peri and Yang (2026), Table 3"
+  },
+  {
+   "name": "use_of_cap",
+   "moment": "lpy.use_of_cap",
+   "caps": 2019,
+   "value": 0.624,
+   "weight": 1,
+   "status": "sourced",
+   "source": "KDI-World Bank EPS survey 2019 (Dong, Lee and Yang 2024 replication file), 772 firms"
+  },
+  {
+   "name": "eps_per_user_2019",
+   "moment": "eps_per_user",
+   "caps": 2019,
+   "value": 4.584,
+   "weight": 1,
+   "status": "ministry",
+   "source": "E-9 workers per E-9 workplace, manufacturing, end of 2019: 180,335 / 39,343 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json)); survey 2019: 5.0 per firm"
+  },
+  {
+   "name": "users_2019",
+   "moment": "users",
+   "caps": 2019,
+   "value": 0.0893,
+   "weight": 0,
+   "status": "check",
+   "source": "39,343 manufacturing workplaces with E-9 at the end of 2019 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json)) / 440,766 census plants 2019. Reported, not fitted: the census plant count rose from 440,766 (2019) to 509,467 (2024), mostly plants with 1-4 workers (62.5% to 71.3%), while the model has one plant distribution calibrated to 2024."
+  },
+  {
+   "name": "eps_per_user",
+   "moment": "eps_per_user",
+   "caps": 2024,
+   "value": 5.393,
+   "weight": 1,
+   "status": "ministry",
+   "source": "E-9 workers per E-9 workplace, manufacturing, end of 2024: 217,999 / 40,420 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json))"
+  },
+  {
+   "name": "cap_use_mean_2024",
+   "moment": "cap_use_mean",
+   "caps": 2024,
+   "value": null,
+   "weight": 0,
+   "status": "not_available",
+   "source": "Ministry item 3: E-9 / allowed workers by size, 2024 — the Ministry does not hold this (회신 2026-11-30, 부존재)"
+  },
+  {
+   "name": "at_or_above_cap_2024",
+   "moment": "at_or_above_cap",
+   "caps": 2024,
+   "value": null,
+   "weight": 0,
+   "status": "not_available",
+   "source": "Ministry item 3: share of workplaces at 100% or above — the Ministry does not hold this (회신 2026-11-30, 부존재)"
+  },
+  {
+   "name": "allocation_rate",
+   "moment": "allocation_rate",
+   "caps": 2024,
+   "value": null,
+   "weight": 0,
+   "status": "not_available",
+   "source": "Ministry item 4: allocated workplaces / applicant workplaces (2024 rounds) — the Ministry does not hold this (회신 2026-11-30, 부존재)"
+  },
+  {
+   "name": "exit_users",
+   "moment": "exit_users",
+   "caps": 2024,
+   "value": null,
+   "weight": 0,
+   "status": "not_available",
+   "source": "Ministry item 7: exits / workplaces, E-9 employers — the Ministry does not hold this (회신 2026-11-30, 부존재)"
+  },
+  {
+   "name": "exit_nonusers",
+   "moment": "exit_nonusers",
+   "caps": 2024,
+   "value": null,
+   "weight": 0,
+   "status": "not_available",
+   "source": "Ministry item 7: exits / workplaces, non-E-9 employers — the Ministry does not hold this (회신 2026-11-30, 부존재)"
+  }
  ],
  "checks": [
-  {"name": "closure_slope", "moment": "slope_lpy", "caps": 2019, "value": 0.152, "source": "Lee, Peri and Yang (2026), Table 6"},
-  {"name": "cap_use_histogram_2019", "moment": "lpy.use_hist", "caps": 2019, "value": "bunching/cap_use_hist.json", "source": "EPS survey 2019"},
-  {"name": "eps_share_by_size_2019", "moment": "size", "caps": 2019, "value": "baseline/survey_binding.json", "source": "EPS survey 2019"},
-  {"name": "users_by_band", "moment": "by_band.*.user_rate", "caps": 2024, "value": null, "status": "pending_ministry", "source": "Ministry item 2 by size"},
-  {"name": "cap_use_by_band", "moment": "by_band.*.cap_use_buckets", "caps": 2024, "value": null, "status": "pending_ministry", "source": "Ministry item 3 by size"},
-  {"name": "manual_share_buckets", "moment": "manual_share_buckets", "caps": 2024, "value": null, "status": "pending_ministry",
-   "source": "Ministry item 10 (KSCO 7, 8, 9 share of insured). Model manual work = tasks EPS can do; compare with care"},
-  {"name": "korean_unfilled_by_band", "moment": "premium_by_band", "caps": 2024, "value": null, "status": "pending_ministry",
-   "source": "Ministry item 11 (Korean recruitment before application); also survey Q4 and MLFS shortage rates"},
-  {"name": "wages_by_band", "moment": "wage", "caps": 2024, "value": null, "status": "pending_ministry", "source": "Ministry item 12"}
+  {
+   "name": "closure_slope",
+   "moment": "slope_lpy",
+   "caps": 2019,
+   "value": 0.152,
+   "source": "Lee, Peri and Yang (2026), Table 6"
+  },
+  {
+   "name": "cap_use_histogram_2019",
+   "moment": "lpy.use_hist",
+   "caps": 2019,
+   "value": "bunching/cap_use_hist.json",
+   "source": "EPS survey 2019"
+  },
+  {
+   "name": "eps_share_by_size_2019",
+   "moment": "size",
+   "caps": 2019,
+   "value": "baseline/survey_binding.json",
+   "source": "EPS survey 2019"
+  },
+  {
+   "name": "users_by_band",
+   "moment": "by_band.*.user_rate",
+   "caps": 2024,
+   "value": null,
+   "status": "not_available",
+   "source": "Ministry item 2 by size — not held by the Ministry (부존재)"
+  },
+  {
+   "name": "cap_use_by_band",
+   "moment": "by_band.*.cap_use_buckets",
+   "caps": 2024,
+   "value": null,
+   "status": "not_available",
+   "source": "Ministry item 3 by size — not held by the Ministry (부존재)"
+  },
+  {
+   "name": "manual_share_buckets",
+   "moment": "manual_share_buckets",
+   "caps": 2024,
+   "value": null,
+   "status": "not_available",
+   "source": "Ministry item 10 (KSCO 7, 8, 9 share of insured). Model manual work = tasks EPS can do; compare with care — not held by the Ministry (부존재)"
+  },
+  {
+   "name": "korean_unfilled_by_band",
+   "moment": "premium_by_band",
+   "caps": 2024,
+   "value": null,
+   "status": "not_available",
+   "source": "Ministry item 11 (Korean recruitment before application); also survey Q4 and MLFS shortage rates — not held by the Ministry (부존재)"
+  },
+  {
+   "name": "wages_by_band",
+   "moment": "wage",
+   "caps": 2024,
+   "value": null,
+   "status": "not_available",
+   "source": "Ministry item 12 — not held by the Ministry (부존재)"
+  },
+  {
+   "name": "mfg_quota_fill",
+   "value": {
+    "2019": 0.99,
+    "2024": 0.576,
+    "2025": 0.421
+   },
+   "source": "Manufacturing new permits issued / manufacturing quota (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), item 5): 28,583/28,880 (2019), 44,577/77,440 (2024), 27,511/65,310 (2025). The quota was filled up to 2019 and in 2023, not in 2024-25."
+  }
  ],
  "external": {
-  "alpha": {"value": 0.6916, "source": "first Hopenhayn calibration of Korean manufacturing (run_eps.py FIRM)", "status": "set"},
-  "rho_s": {"value": 0.8975, "source": "first Hopenhayn calibration (run_eps.py FIRM)", "status": "set"},
-  "beta": {"value": 0.96, "source": "standard annual discount factor", "status": "set"},
-  "sig_e": {"value": 0.1, "source": "smoothing only", "status": "set"}
+  "alpha": {
+   "value": 0.6916,
+   "source": "Earlier Hopenhayn calibration to the Korean plant-size distribution",
+   "status": "set"
+  },
+  "rho_s": {
+   "value": 0.8975,
+   "source": "Earlier Hopenhayn calibration to the Korean plant-size distribution",
+   "status": "set"
+  },
+  "beta": {
+   "value": 0.96,
+   "source": "standard annual discount factor",
+   "status": "set"
+  },
+  "sig_e": {
+   "value": 0.1,
+   "source": "smoothing only",
+   "status": "set"
+  },
+  "rho": {
+   "value": 0.3333,
+   "status": "set",
+   "source": "Elasticity of substitution 1.5 between more and less educated workers, Ciccone and Peri (2005, REStat 87(4)); rho = 1 - 1/1.5"
+  },
+  "xi": {
+   "value": 0.5,
+   "status": "set",
+   "source": "KDI-World Bank EPS survey 2019 (Q4): slope of log unfilled share of planned manual hires on log(1 + Korean workers), aggregate within size band, -0.498 (bunching/premium_evidence.json). Firm-mean slope -0.22 as robustness. Assumes the unfilled share moves one-for-one with the premium."
+  },
+  "delta": {
+   "value": 0.006,
+   "status": "set",
+   "source": "Statistics Korea, 기업생멸행정통계 (Oct 22, 2026 release), table 1.3: enterprises with 50+ workers, 210 exits in 2024p / 35,676 active, 0.6% (all industries; large plants exit only through delta in the model)"
+  },
+  "gamma": {
+   "value": 4.52,
+   "status": "set",
+   "source": "MDIS business census 2024, manufacturing plants with 50+ workers: Pareto tail of size zeta = 1.39 (censored MLE, 112 plants above 1,000 as censored); gamma = zeta / (1 - alpha)"
+  }
  },
- "free": ["rho", "cm", "psi", "xi", "lamA", "cfA", "lamB", "cfB", "shB", "sigma_s", "gamma", "ce", "delta"],
- "_todo_external": "Prof. Hur (Nov 24): parameters should equal targets. Candidates to move from 'free' to 'external' with a source: xi (survey Q4 / MLFS shortage gradient), rho (literature elasticity of substitution), delta (exit rate of the largest plants), gamma (Pareto tail of the census size distribution), cm (survey Q21 costs)."
+ "free": [
+  "cm",
+  "psi",
+  "lamA",
+  "cfA",
+  "lamB",
+  "cfB",
+  "shB",
+  "sigma_s",
+  "ce"
+ ],
+ "_todo_external": "Done Nov 25: rho, xi, delta, gamma set externally (sources above); cm kept free (see q21_cost_lower_bound). Free: cm, psi, lamA, cfA, lamB, cfB, shB, sigma_s, ce.",
+ "q21_cost_lower_bound": {
+  "cm_money_only": 0.0032,
+  "note": "Survey Q21 money costs imply a fixed cost of about 0.003 (0.4% of the calibrated value). With cm set to this value the model puts EPS in the smallest plants (EPS firms 8.6 workers vs 20.8 in the data, cap use 35% vs 62%), so cm stays calibrated, matched mainly to the size of EPS firms; the rest is read as non-money costs (management time, dorm obligation, paperwork).",
+  "source": "KDI-World Bank EPS survey 2019 (Q21, 772 firms): median one-off entry cost 30만원, spread over the 3-year E-9 employment period (Act on Foreign Workers' Employment, art. 18), relative to the median Korean monthly wage 250만원 (Q13), times the model wage. Dorm, meal and insurance costs run per worker (about 17% of the EPS wage) and are not a fixed cost."
+ },
+ "quota_2019": {
+  "eps_share_of_workers": 0.04423,
+  "source": "180,335 E-9 workers in manufacturing at the end of 2019 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임4) / 4,077,317 manufacturing workers (MDIS business census 2019, bunching/census_targets.py 2019)",
+  "status": "ministry"
+ }
 }

@@ -11,7 +11,7 @@ from multiprocessing import Pool
 
 import numpy as np
 
-from calibrate_v9 import M, FIXED, start_params, moments
+from calibrate_v9 import M, M19, FIXED, start_params, moments
 from moments_v9 import book
 from eps_model import cap_2024
 from run_eps import cap_2019
@@ -40,7 +40,7 @@ def econ(regime, cap="2024", e0=None, scale=1.0, tilt=None):
         mod.__dict__.update(base.__dict__)
         mod._flat_cache, mod.S, mod.e0 = {}, tilt, e0
     else:
-        mod = build(p, scale * M, cap=cap_2019 if cap == "2019" else cap_2024, e0=e0)
+        mod = build(p, scale * (M19 if cap == "2019" else M), cap=cap_2019 if cap == "2019" else cap_2024, e0=e0)
     r = mod.solve(regime)
     return mod, r
 
@@ -60,7 +60,7 @@ def job(j):
     kind, name, kw = j
     if kind == "exp":
         mod, r = econ(**kw)
-        Mx = 0.0 if kw["regime"] == "none" else kw.get("scale", 1.0) * M
+        Mx = 0.0 if kw["regime"] == "none" else kw.get("scale", 1.0) * (M19 if kw.get("cap") == "2019" else M)
         d = dict(summary(r), **welfare(mod, r, Mx), by_h=by_h(r), book=book(mod, r, "current" if kw["regime"] == "current" else kw["regime"]))
         if kw["regime"] == "flat" and kw.get("tilt") is not None:
             d["A"] = float(r["out"]["x"])
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     m19, r19 = econ("current", cap="2019")
     e19 = float(r19["out"]["x"])
     jobs = [("exp", "today_2024", dict(regime="current")), ("exp", "today_2019", dict(regime="current", cap="2019")),
-            ("exp", "price", dict(regime="neutral")), ("exp", "equal_2024", dict(regime="flat", e0=e0)),
+            ("exp", "price", dict(regime="neutral")), ("exp", "price_2019", dict(regime="neutral", cap="2019")), ("exp", "equal_2024", dict(regime="flat", e0=e0)),
             ("exp", "equal_2019", dict(regime="flat", cap="2019", e0=e19)), ("exp", "no_eps", dict(regime="none")),
             ("hist", "hist_2019", {}), ("plans", "plans", dict(e0=e0))]
     jobs += [("exp", f"tilt_{s:+.2f}", dict(regime="flat", e0=e0, tilt=s)) for s in TILTS]
@@ -119,11 +119,11 @@ if __name__ == "__main__":
     mo = moments(p)
     base24, base19 = out["today_2024"], out["today_2019"]
     ch = lambda d, b, k: d[k] / b[k] - 1
-    res = dict(params=p, e_2024=e0, e_2019=e19, quota_M=M, moments_2024=mo[2024], moments_2019={k: v for k, v in mo[2019].items()},
+    res = dict(params=p, e_2024=e0, e_2019=e19, quota_M=M, quota_M_2019=M19, moments_2024=mo[2024], moments_2019={k: v for k, v in mo[2019].items()},
                runs=out,
                changes={
                    "price_vs_2024": {k: ch(out["price"], base24, k) for k in ("net_Y", "Y", "w", "firms", "welfare_korean", "welfare_total")},
-                   "price_vs_2019": {k: ch(out["price"], base19, k) for k in ("net_Y", "Y")},
+                   "price_vs_2019": {k: ch(out["price_2019"], base19, k) for k in ("net_Y", "Y", "welfare_korean")},
                    "equal_vs_2024": {k: ch(out["equal_2024"], base24, k) for k in ("net_Y", "Y", "welfare_korean")},
                    "equal_vs_2019": {k: ch(out["equal_2019"], base19, k) for k in ("net_Y", "Y")},
                    "no_eps_vs_2024": {k: ch(out["no_eps"], base24, k) for k in ("net_Y", "Y", "welfare_korean")},

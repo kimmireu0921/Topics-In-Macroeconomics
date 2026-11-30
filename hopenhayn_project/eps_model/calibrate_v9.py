@@ -21,6 +21,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "targets_v9.json")))
 EPS = CFG["quota"]["eps_share_of_workers"]
 M = EPS / (1 - EPS)
+EPS19 = CFG.get("quota_2019", CFG["quota"])["eps_share_of_workers"]
+M19 = EPS19 / (1 - EPS19)                 # the 2019 economy has its own E-9 stock
 FREE = [k for k in CFG["free"] if k in NAMES]
 FIXED = {k: v["value"] for k, v in CFG["external"].items() if k in NAMES and v.get("value") is not None}
 TARGETS = [t for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") is not None]
@@ -46,7 +48,7 @@ def moments(p):
     p = dict(p, **FIXED)
     m24 = build(p, M)
     r24 = m24.solve("current")
-    m19 = build(p, M, cap=cap_2019)
+    m19 = build(p, M19, cap=cap_2019)
     r19 = m19.solve("current")
     b24, b19 = book(m24, r24), book(m19, r19)
     lp = lpy_design(m19, r19)

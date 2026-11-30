@@ -1,0 +1,614 @@
+REPLY OF THE MINISTRY OF EMPLOYMENT AND LABOR (MOEL) TO OUR INFORMATION DISCLOSURE REQUEST
+English translation, prepared by our team. The Korean originals are in the folder 'MINISTRY DATA ACQUIRED NOV 30'.
+Request number 18019736, filed on open.go.kr; reply received November 30, 2026.
+Translation notes: E-9 = the Employment Permit System (EPS) visa for non-professional foreign workers. 'Workplace' translates
+사업장 (an establishment registered for employment insurance). 'Does not exist' translates 부존재 (the Ministry does not hold
+the information). Numbers are copied exactly; nothing was recalculated in the tables below except where marked 'our sum'.
+
+==============================================================================================================
+1. THE REPLY LETTER
+==============================================================================================================
+Hello. We reply as follows to the information disclosure request (request number 18019736) you filed through the
+information disclosure system.
+
+Results of our review of the information you requested:
+
+1. Number of workplaces covered by employment insurance, by bands of insured Korean workers (year-end, 2015-2025)
+   - Confirmed to be information our agency does not hold or manage; does not exist under Article 11(5)(1) of the
+     Official Information Disclosure Act.
+2. Number of workplaces employing E-9 workers and number of E-9 workers
+   - Not managed by the number of insured Korean workers; only the totals of E-9 workplaces and E-9 workers are disclosed.
+3. Total allowed workers, total additional allowed workers, and the number of workplaces whose "E-9 workers / allowed
+   workers" is below 50%, 50-90%, 90-100%, 100%, above 100%
+   - Information our agency does not hold or manage; does not exist under Article 11(5)(1) of the Act.
+4. By round: applicant workplaces and persons, allocated workplaces and persons, workplaces given waiting numbers and
+   not allocated, employment permits issued, entrants
+   - Not managed by the number of insured Korean workers; only the totals of permit applications, permits issued and
+     entrants are disclosed.
+5. By year and round: manufacturing quota, use of the flexible allocation, allocated persons, permits issued,
+   allocation score
+   - The quota is managed only by year, and use of the flexible allocation is not managed separately, so this is
+     information our Ministry does not hold (does not exist).
+   - However, we hold statistics on the manufacturing quota and new permits issued in manufacturing, and disclose them.
+   - For the allocation score, we disclose the points table of the points system.
+6. Criteria for allowed workers and additional allowances, points table, allocation plan by round, per-workplace limit
+   on new permits, rules for workplaces above their allowed number
+   - Disclosed: the criteria for allowed workers and additional allowances, the points table, and the rules for
+     workplaces above their allowed number.
+   - The allocation plan by round contains internal material such as the review of permit requirements and is not
+     disclosed.
+7. Number of new and closed workplaces, by whether they employ E-9 workers
+   - Information our agency does not hold or manage; does not exist.
+8. All workplaces at the end of 2019 by E-9 share (E-9 / (insured Koreans + E-9): 0%, 0-10%, 10-20%, 20-30%, 30-50%,
+   50% and above), and the number that closed by the end of 2021 and of 2023
+   - The number of workplaces employing E-9 workers in 2019 is disclosed; the rest is information our agency does not
+     hold or manage (does not exist).
+9. Number of workplaces by size at the end of the previous and the current year (size transition table), by E-9 status
+   - Information our agency does not hold or manage; does not exist.
+10. Number of workplaces by the share of insured workers in KSCO major groups 7, 8 and 9 (0%, 0-25%, 25-50%, 50-75%,
+    75% and above)
+   - Information our agency does not hold or manage; does not exist.
+11. Results of the recruitment of Korean workers before an employment permit application: openings, applicants,
+    Koreans hired
+   - Information our agency does not hold or manage; does not exist.
+12. Average monthly pay of insured Korean workers and E-9 workers
+   - Information our agency does not hold or manage; does not exist.
+13. E-9 re-employment, workplace changes, departures
+   - Disclosed: E-9 re-employment and approved workplace changes.
+   - Departures are information under the jurisdiction of the Ministry of Justice under the Immigration Act; our agency
+     does not hold or manage them (does not exist).
+14. Tables of items 2-4 by industry division (KSIC 2-digit), province, and whether the workplace is a root industry
+   - Item 2 disclosed; item 3 does not exist at our agency; item 4 disclosed.
+
+We hope this answer helps. For further explanation, please contact the Foreign Workforce Division (044-202-7154) or the
+Employment Insurance Planning Division (044-202-7358).
+
+Grounds for non-disclosure: interference with the fair performance of duties, etc.
+Non-disclosed content: information on audits, supervision, inspection, examinations, regulation, tenders and
+contracts, technology development or personnel management, or matters in a decision-making or internal review
+process, where there is substantial reason to believe that disclosure would significantly hinder the fair performance
+of duties or research and development.
+
+==============================================================================================================
+2. DISCLOSED DATA (file 공개자료, 'Disclosed data')
+==============================================================================================================
+
+(1) Workplaces covered by employment insurance: does not exist.
+
+(2) E-9 workplaces and E-9 workers, 2015-2025 (all industries; year-end). Partly disclosed.
+Year  E-9 workplaces  E-9 workers
+----  --------------  -----------
+2015               -      212,319
+2016               -      221,914
+2017               -      221,578
+2018               -      222,374
+2019          54,180      223,058
+2020          49,496      181,073
+2021          46,017      159,463
+2022          51,051      203,121
+2023          55,609      247,191
+2024          58,262      271,925
+2025          59,669      282,839
+Note in the original: year-end number of workplaces employing E-9 workers and E-9 workers working there. Before 2019,
+E-9 workplaces were not tracked separately ('-').
+
+(3) Allowed workers and cap-use bands: does not exist.
+
+(4) New employment permits: applications, issued, entrants (all industries). Partly disclosed.
+Year  New permit applications (persons)  New permits issued (persons)  Entrants (persons)
+----  ---------------------------------  ----------------------------  ------------------
+2015                             47,318                        42,226              51,019
+2016                             55,285                        33,662              59,822
+2017                             72,190                        29,820              50,837
+2018                             47,376                        32,531              53,855
+2019                             32,519                        27,930              51,365
+2020                             32,921                        28,099               6,688
+2021                             40,501                        24,662              10,501
+2022                             78,935                        49,164              88,012
+2023                            110,239                        92,416             100,148
+2024                             72,942                        59,217              78,025
+2025                             50,376                        40,769              61,184
+Note in the original: entrants are workers who entered in that year, regardless of when their permit was issued.
+
+(5) Manufacturing quota and new permits issued in manufacturing. Partly disclosed.
+Year  Manufacturing quota  New permits issued, manufacturing  Issued / quota (our calculation)
+----  -------------------  ---------------------------------  --------------------------------
+2015               33,200                             33,208                              100%
+2016               33,200                             33,088                              100%
+2017               30,200                             30,872                              102%
+2018               32,250                             33,685                              104%
+2019               28,880                             28,583                               99%
+2020               30,130                             18,323                               61%
+2021               27,400                             18,074                               66%
+2022               37,627                             36,010                               96%
+2023               62,370                             70,536                              113%
+2024               77,440                             44,577                               58%
+2025               65,310                             27,511                               42%
+Points table for allocation (summary of the disclosed text; the original lists the items in a compressed form):
+  - 9 bonus items, for example: a dormitory certified as excellent (up to 10 points for up to 2 years), completion of
+    employer training (5 points), and other items worth 5 points each.
+  - 8 penalty items, for example: 1 point per violation of specified items (up to 10 points, for 1 year), and 5 points
+    each for listed violations (for 1 year).
+  - Tie-breaks among workplaces with equal scores: (1) higher share of long-serving foreign workers, (2) no penalty
+    points, (3) bonus points for providing housing, (4) computer lottery.
+  - Workplaces with no bonus or penalty points: industries with a higher labor shortage rate come first.
+
+(6) Criteria for allowed workers, points table, rules for workplaces above their allowed number. Partly disclosed.
+  - Criteria for allowed workers and additional allowances: see Annex 1 (section 3 below).
+  - Points table: as in (5).
+  - Rule for workplaces above their allowed number (answer): a workplace above its allowed number cannot be issued an
+    employment permit when it applies. However, when a change in the cap criteria lowers the total allowed number from
+    the previous year and the workplace ends up above it, existing contracts may be kept, extended or renewed, and the
+    workers re-employed.
+
+(7) New and closed workplaces by E-9 status: does not exist.
+
+(8) E-9 workplaces in 2019: 54,180 (all industries). The rest does not exist.
+
+(9) Size transition table: does not exist.   (10) KSCO 7-9 shares: does not exist.
+(11) Korean recruitment before applying: does not exist.   (12) Monthly pay: does not exist.
+
+(13) E-9 re-employment and approved workplace changes (all industries). Partly disclosed.
+Year  Re-employed E-9 workers  Approved workplace changes
+----  -----------------------  --------------------------
+2015                   43,109                           -
+2016                   45,899                           -
+2017                   42,637                      55,434
+2018                   42,370                      57,213
+2019                   26,772                      51,915
+2020                   31,964                      41,530
+2021                   46,005                      32,098
+2022                   33,328                      40,415
+2023                   44,715                      60,624
+2024                    8,263                      66,533
+2025                   70,645                      66,988
+Notes in the original: re-employment counts are extracted as of the end of December 2025 for each year and may change with
+the extraction date. Workplace changes before 2017 are not held. (The original labels the second table's column
+'re-employed', but its title is 'approved workplace changes'; we follow the title.)
+
+(14) Items 2-4 by industry, province and root industry: item 2 in Annexes 2-4, item 3 does not exist, item 4 in Annex 5.
+
+==============================================================================================================
+3. ANNEX 1. CAPS PER WORKPLACE (manufacturing)
+==============================================================================================================
+Cap (고용한도 = maximum number of foreign workers a workplace may employ), by insured Korean workers:
+
+  2015 to Sept 2022                      Sept 2022 to Sept 2023                          From Sept 2023
+  1-5        5                           1-10     9 (insured Koreans + 5, at most 9)     1-10     insured Koreans + 10
+  6-10       7                           11-50    15 (no more than insured Koreans)      11-50    30 (no more than 2 x insured Koreans)
+  11-30      10                          51-100   17                                     51-100   35
+  31-50      12                          101-150  20                                     101-150  40
+  51-100     15                          151-200  25                                     151-200  50
+  101-<150   20                          201-300  30                                     201-300  60
+  151-200    25                          301+     40                                     301+     80
+  201-300    30
+  301+       40
+
+Cap uplifts:
+  (Industry) Workplaces in root industries (뿌리산업) and in the following industries get a 20% higher cap:
+    2015 (12 industries): food (10), rubber and plastics (22), basic metals (24), fabricated metal (25), electronics (26),
+      medical and precision instruments (27), electrical equipment (28), other machinery (29), motor vehicles (30),
+      other transport equipment (31), furniture (32), other manufacturing (33)
+    2016-2017 (5): food (10), rubber and plastics (22), fabricated metal (25), other machinery (29), other transport (31)
+    2018 (6): food (10), rubber and plastics (22), fabricated metal (25), other machinery (29), motor vehicles (30),
+      other transport (31)
+    2019-2020 (5): food (10), textiles (13), rubber and plastics (22), fabricated metal (25), other machinery (29)
+    2021 (6): food (10), textiles (13), rubber and plastics (22), fabricated metal (25), electronics (26), other machinery (29)
+    2022 (7): food (10), textiles (13), rubber and plastics (22), fabricated metal (25), electronics (26), other machinery
+      (29), ships and boats (311)
+    2023 (7): food (10), textiles (13), rubber and plastics (22), fabricated metal (25), other machinery (29), furniture
+      (32), ships and boats (311)
+    2024 (7): food (10), textiles (13), chemicals (20), rubber and plastics (22), fabricated metal (25), other machinery
+      (29), ships and boats (311)
+    2025 (7): food (10), textiles (13), fabricated metal (25), other machinery (29), motor vehicles (30), other transport
+      (31), ships and boats (311)
+    2026 (7): food (10), textiles (13), wood (16), fabricated metal (25), other machinery (29), other transport (31),
+      ships and boats (311)
+  (Region) Workplaces in these areas get a higher cap:
+    2015-2016, 20%: (1) outside Seoul, Incheon and Gyeonggi (Gangwon, Chungnam, Chungbuk, Jeonnam, Jeonbuk, Gyeongnam,
+      Gyeongbuk, Jeju, Busan, Daegu, Gwangju, Daejeon, Ulsan, Sejong); (2) Gyeonggi cities and counties with fewer than
+      200,000 people (Anseong, Guri, Uiwang, Pocheon, Yangpyeong, Yeoju, Hanam, Dongducheon, Gwacheon, Gapyeong,
+      Yeoncheon); (3) remote areas in Seoul, Incheon and Gyeonggi under Article 7 of the Enforcement Rule of the Income
+      Tax Act.
+    2017: as above, without Hanam.
+    2018-2019: as above, without Guri.
+    2020-2024: as 2017, plus (3) the top 10% of Gyeonggi cities and counties by SME manufacturers per resident
+      (Hwaseong, Siheung), plus remote areas.
+    2025: as 2020-2024, with Hwaseong and Gimpo as the top 10%.
+    2026: 30% outside Seoul, Incheon and Gyeonggi (the list in the original ends after Gyeongbuk); 20% for the Gyeonggi
+      areas above (small cities and counties; Hwaseong and Gimpo; remote areas).
+  Industry and region uplifts can be combined.
+
+Limit on new permits per workplace (신규고용허가서 발급한도), by insured Korean workers:
+  2015 to Sept 2022: 1-5: 3; up to 10: 3; 11-30: 4; 31-50: 4; 51-100: 5; 101-<150: 5; 151-200: 6; 201-300: 6; 301+: 6
+    (the original merges cells; its band '4명 이상 10명 이하' overlaps '1명 이상 5명 이하' and is printed as is)
+  Sept 2022 until applications in Q2 2023: 1-10: 4; 11-50: 5; 51-100: 6; 101-150: 6; 151-200: 7; 201-300: 7; 301+: 7
+  The per-workplace limit on new permits was abolished by the Foreign Workforce Policy Committee decision (MOEL notice
+  2022-584) and has not applied from the Q2 2023 application round.
+
+==============================================================================================================
+4. ANNEX 2. FOREIGN-WORKER WORKPLACES AND FOREIGN WORKERS BY REGION
+==============================================================================================================
+
+Workplaces employing E-9 workers, by region (year-end) (workplaces; the original says 'persons')
+Region                 2019    2020    2021    2022    2023    2024    2025
+-------------------  ------  ------  ------  ------  ------  ------  ------
+Total                54,180  49,496  46,017  51,051  55,609  58,262  59,669
+Gangwon               1,101     983     882   1,049   1,177   1,266   1,371
+Gyeonggi             22,202  20,663  19,338  20,467  21,467  22,138  22,128
+Gyeongnam             6,299   5,560   5,128   5,828   6,606   6,789   6,878
+Gyeongbuk             3,238   2,923   2,701   2,988   3,312   3,576   3,717
+Daegu                   902     804     739     772     884     947     988
+Daejeon                 168     170     147     171     185     220     229
+Busan                 1,432   1,285   1,202   1,295   1,518   1,644   1,706
+Seoul                   341     306     273     259     281     296     294
+Sejong                  200     182     181     197     220     237     245
+Ulsan                   773     683     633     680     814     886     947
+Incheon               2,867   2,617   2,492   2,613   2,717   2,834   2,831
+Jeonnam and Gwangju   4,519   3,986   3,577   4,530   5,083   5,454   5,745
+Jeonbuk               2,100   1,896   1,766   2,095   2,388   2,569   2,787
+Jeju                  1,414   1,224   1,072   1,275   1,349   1,373   1,363
+Chungnam              4,220   3,932   3,674   4,309   4,822   5,114   5,387
+Chungbuk              2,404   2,282   2,212   2,523   2,786   2,919   3,053
+Note: year-end workplaces employing E-9 workers; E-9 workplaces were not tracked separately before 2019.
+
+E-9 workers by region (year-end)(persons)
+Region                  2015     2016     2017     2018     2019     2020     2021     2022     2023     2024     2025
+-------------------  -------  -------  -------  -------  -------  -------  -------  -------  -------  -------  -------
+Total                212,319  221,914  221,578  222,374  223,058  181,073  159,463  203,121  247,191  271,925  282,839
+Gangwon                2,664    2,846    3,063    3,180    3,296    2,537    2,170    3,033    3,789    4,492    5,099
+Gyeonggi              82,235   89,085   91,639   92,685   92,263   76,442   67,956   83,514   96,535  103,561  103,972
+Gyeongnam             31,065   29,873   26,822   25,388   25,492   19,639   16,801   21,953   29,194   32,423   33,782
+Gyeongbuk             15,725   15,846   15,322   14,986   14,736   11,684   10,076   12,869   16,007   17,879   19,099
+Daegu                  5,976    5,935    5,414    4,961    4,700    3,555    3,054    3,831    5,028    5,646    5,850
+Daejeon                  707      677      707      726      801      735      546      730      907      988    1,053
+Busan                  7,977    7,951    7,463    7,052    6,641    5,123    4,511    5,660    7,452    8,421    8,844
+Seoul                  1,576    1,777    2,062    2,023    2,099    1,757    1,199    1,307    1,537    1,872    2,149
+Sejong                   879      943    1,022    1,086    1,336    1,124      928      969    1,273    1,447    1,639
+Ulsan                  5,051    4,526    3,876    3,747    3,945    2,988    2,585    3,320    5,076    6,510    7,562
+Incheon               11,804   11,868   11,738   11,950   11,449    9,162    8,461   10,370   11,641   12,493   12,320
+Jeonnam and Gwangju   12,390   12,877   12,783   13,206   14,171   11,358    9,949   13,735   17,279   19,897   21,772
+Jeonbuk                6,482    6,693    6,574    6,957    7,303    6,142    5,327    7,330    9,117    9,990   10,701
+Jeju                   2,164    2,555    2,996    3,319    3,226    2,456    1,988    2,854    3,314    3,525    3,591
+Chungnam              15,563   16,986   18,140   18,496   18,706   15,448   13,811   18,374   22,749   25,148   26,652
+Chungbuk              10,061   11,476   11,957   12,612   12,894   10,923   10,101   13,272   16,293   17,633   18,754
+Note: year-end E-9 workers working at workplaces.
+
+==============================================================================================================
+5. ANNEX 5. EMPLOYMENT PERMIT APPLICATIONS AND ISSUANCE
+==============================================================================================================
+
+Employment permit applications and issuance, by region(persons)
+Region               2020 applied  2020 issued  2021 applied  2021 issued  2022 applied  2022 issued  2023 applied  2023 issued  2024 applied  2024 issued  2025 applied  2025 issued
+-------------------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------
+Total                      44,106       39,284        47,653       31,814        96,758       66,987       132,161      114,338        92,370       78,645        64,221       54,614
+Gangwon                     1,418        1,343         1,400          927         1,998        1,423         2,857        2,428         2,343        1,956         2,147        1,800
+Gyeonggi                   17,366       15,231        19,015       12,544        37,824       25,211        48,030       41,932        34,051       29,155        21,979       18,740
+Gyeongnam                   4,647        4,198         4,989        3,564        10,735        7,932        16,157       14,037        10,132        8,775         6,510        5,733
+Gyeongbuk                   2,565        2,188         2,622        1,795         5,863        4,231         8,442        7,304         5,598        4,887         3,863        3,394
+Daegu                         672          568           668          458         1,713        1,267         2,182        1,973         1,605        1,415           958          857
+Daejeon                       179          167           193          136           315          235           586          482           419          336           297          257
+Busan                       1,100          933         1,099          796         2,657        1,859         3,900        3,300         2,628        2,068         1,780        1,425
+Seoul                         303          318           378          272           516          344           835          640           743          567           492          349
+Sejong                        143          131           214          135           385          274           596          533           402          385           319          277
+Ulsan                         713          639           701          475         1,794        1,174         4,009        3,269         2,455        1,824         2,021        1,578
+Incheon                     1,942        1,726         2,318        1,523         4,616        3,170         6,131        5,220         4,164        3,464         2,822        2,398
+Jeonnam and Gwangju         4,030        3,640         4,118        2,649         7,883        5,542        11,378        9,643         8,169        7,004         7,059        5,954
+Jeonbuk                     2,120        1,909         1,988        1,359         3,958        2,777         5,433        4,615         3,745        3,241         2,987        2,526
+Jeju                        1,038          998         1,252          781         1,999        1,340         2,625        2,282         1,864        1,585         1,583        1,399
+Chungnam                    3,704        3,313         3,975        2,589         8,792        6,107        10,883        9,417         8,656        7,266         6,127        5,032
+Chungbuk                    2,166        1,982         2,723        1,811         5,710        4,101         8,117        7,263         5,396        4,717         3,277        2,895
+Note: applications by region before 2020 are not held.
+
+Employment permit applications and issuance, by sector(persons)
+Sector                     2020 applied  2020 issued  2021 applied  2021 issued  2022 applied  2022 issued  2023 applied  2023 issued  2024 applied  2024 issued  2025 applied  2025 issued
+-------------------------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------  ------------  -----------
+Total                            44,106       39,284        47,653       31,814        96,758       66,987       132,161      114,338        92,370       78,645        64,221       54,614
+Manufacturing                    31,397       28,052        34,624       34,624        73,704       73,704       101,823      101,823        70,517       70,517        44,574       44,574
+Shipbuilding                          -            -             -            -             -            -         2,587        2,587         1,859        1,859         1,210        1,210
+Agriculture and livestock         7,148        6,600         6,888        6,888        13,422       13,422        13,363       13,363         9,733        9,733         9,264        9,264
+Fishing                           4,020        3,392         4,373        4,373         7,406        7,406        10,005       10,005         7,375        7,375         6,983        6,983
+Construction                      1,431        1,160         1,666        1,666         2,093        2,093         3,644        3,644         1,696        1,696         1,245        1,245
+Services                            110           80           102          102           133          133           739          739         1,190        1,190           805          805
+Forestry                              -            -             -            -             -            -             -            -             -            -           139          139
+Mining                                -            -             -            -             -            -             -            -             -            -             1            1
+Note: applications by region before 2020 are not held.
+Our remark: in this sector table the 'issued' column equals the 'applied' column for every sector in 2021-2025,
+while the totals differ (e.g. 2024: 92,370 applied, 78,645 issued). The sector-level 'issued' figures look
+copied from 'applied' and should not be used. The totals here also differ from table (4) in section 2
+(2024: 72,942 applied, 59,217 issued), which counts new permits only.
+
+==============================================================================================================
+6. ANNEX 6. ENTRANTS OF FOREIGN WORKERS
+==============================================================================================================
+
+E-9 entrants by region(persons)
+Region                 2015    2016    2017    2018    2019   2020    2021    2022     2023    2024    2025
+-------------------  ------  ------  ------  ------  ------  -----  ------  ------  -------  ------  ------
+Total                51,019  59,822  50,837  53,855  51,365  6,688  10,501  88,012  100,148  78,025  61,184
+Gangwon               1,369   1,748   1,862   1,662   1,332    140     284   1,967    2,176   1,785   1,675
+Gyeonggi             20,066  24,580  22,438  23,555  20,604  3,059   4,360  34,236   37,048  28,775  21,610
+Gyeongnam             6,642   6,712   4,698   5,049   5,572    714   1,080   9,966   12,655   8,751   6,566
+Gyeongbuk             3,212   3,948   3,246   3,041   3,185    331     560   5,533    6,443   4,793   3,948
+Daegu                 1,134   1,068     822     755     805     89     131   1,490    1,671   1,472   1,031
+Daejeon                 225     222     174     213     208     14      35     361      416     311     288
+Busan                 1,672   1,945   1,077   1,272   1,382    191     223   2,447    2,912   1,907   1,593
+Seoul                   483     631     433     421     355     29      94     470      579     552     359
+Sejong                  210     259     189     272     433     25      47     327      440     359     301
+Ulsan                 1,019   1,128     629     880   1,080     85     138   1,506    2,470   2,171   1,728
+Incheon               2,598   2,844   2,881   2,913   2,544    322     443   4,027    4,309   3,751   2,677
+Jeonnam and Gwangju   3,679   4,174   3,163   3,646   4,240    531     918   7,095    8,253   6,936   6,268
+Jeonbuk               1,948   2,244   1,902   2,134   2,076    288     493   3,886    4,086   3,398   2,546
+Jeju                    955   1,147   1,180   1,223   1,073    108     185   1,918    1,871   1,625   1,320
+Chungnam              3,584   4,330   3,856   3,935   3,927    472     925   7,643    8,425   6,801   5,771
+Chungbuk              2,223   2,842   2,287   2,884   2,549    290     585   5,140    6,394   4,638   3,503
+Note: E-9 workers who entered in that year, regardless of permit issue date.
+
+E-9 entrants by sector(persons)
+Sector                       2015    2016    2017    2018    2019   2020    2021    2022     2023    2024    2025
+-------------------------  ------  ------  ------  ------  ------  -----  ------  ------  -------  ------  ------
+Total                      51,019  59,822  50,837  53,855  51,365  6,688  10,501  88,012  100,148  78,025  61,184
+Manufacturing              40,223  47,425  39,415  43,695  40,208  4,806   7,455  68,350   79,108  62,303  45,069
+Construction                2,228   2,593   1,846   1,405   1,651    207     595   1,657    2,323   1,476   1,162
+Agriculture and livestock   5,949   7,018   6,855   5,820   5,887  1,388   1,841  11,664   11,979   7,380   8,794
+Services                       71      68     100      90      99      1      18     125      265     675     519
+Fishing                     2,548   2,718   2,621   2,845   3,520    286     592   6,216    6,473   6,145   5,536
+Mining                          0       0       0       0       0      0       0       0        0      12       7
+Forestry                        0       0       0       0       0      0       0       0        0      34      97
+Note: E-9 workers who entered in that year, regardless of permit issue date.
+
+==============================================================================================================
+7. ANNEX 3. WORKPLACES EMPLOYING E-9 WORKERS, BY INDUSTRY (year-end)
+==============================================================================================================
+Industry divisions as listed by the Ministry (KSIC revision 9 in 2015-16, 10 in 2017-23, 11 in 2024-25; rows with the
+same name in different revisions are merged). Manufacturing divisions carry their KSIC code in parentheses.
+Unit: workplaces.
+Industry                                                                           2019    2020    2021    2022    2023    2024    2025
+-------------------------------------------------------------------------------  ------  ------  ------  ------  ------  ------  ------
+Total                                                                            54,180  49,496  46,017  51,051  55,609  58,262  59,669
+Crop farming                                                                      5,243   4,658   4,164   5,302   5,950   6,185   6,353
+Livestock farming                                                                 2,970   2,826   2,598   2,976   3,588   3,908   4,252
+Crop and livestock support services                                                  56      42      40      47      57      76      88
+Coastal and offshore fishing                                                      2,528   2,058   1,686   2,156   2,517   2,757   2,847
+Aquaculture                                                                       3,090   2,607   2,267   3,039   3,473   3,709   3,865
+Sea salt and rock salt production                                                     2       2       2       3       3       4       6
+Food products (10)                                                                2,246   2,125   2,029   2,324   2,722   3,077   3,422
+Beverages (11)                                                                       35      35      36      45      52      59      63
+Textiles, except apparel (13)                                                     2,331   2,059   1,894   1,950   1,924   1,914   1,847
+Apparel, accessories and fur (14)                                                   241     201     185     194     182     175     164
+Leather, bags and footwear (15)                                                     137     113     112     108     103     107     100
+Wood and wood products, except furniture (16)                                     1,125   1,029     955   1,010   1,046   1,087   1,078
+Pulp, paper and paper products (17)                                               1,432   1,381   1,322   1,380   1,455   1,465   1,481
+Printing and reproduction of recorded media (18)                                    687     651     626     655     697     712     724
+Coke, briquettes and refined petroleum (19)                                          46      41      34      35      37      40      40
+Chemicals and chemical products, except pharmaceuticals (20)                      1,720   1,643   1,576   1,715   1,822   1,878   1,924
+Pharmaceuticals and medicinal chemicals (21)                                         35      33      33      41      44      49      56
+Rubber and plastic products (22)                                                  5,368   5,027   4,838   5,032   5,095   5,177   5,176
+Non-metallic mineral products (23)                                                1,696   1,593   1,489   1,602   1,671   1,685   1,682
+Basic metals (24)                                                                 1,711   1,560   1,454   1,488   1,539   1,523   1,502
+Fabricated metal products, except machinery and furniture (25)                    8,007   7,547   7,169   7,786   8,344   8,686   8,731
+Electronic components, computers, audio-visual and communication equipment (26)     630     575     516     511     508     508     517
+Medical, precision and optical instruments, watches (27)                            149     127     125     131     139     165     175
+Electrical equipment (28)                                                           934     868     831     873     977   1,035   1,046
+Other machinery and equipment (29)                                                4,455   4,070   3,851   4,075   4,403   4,604   4,681
+Motor vehicles and trailers (30)                                                  2,631   2,410   2,266   2,335   2,476   2,556   2,590
+Other transport equipment (31; ships listed separately from 2023)                   814     695     624     766     212     206     223
+Furniture (32)                                                                    1,548   1,428   1,335   1,402   1,411   1,420   1,384
+Other manufacturing (33)                                                          1,361   1,240   1,153   1,188   1,166   1,192   1,178
+Repair of industrial machinery and equipment (34)                                     4       6       4       4       6      16      27
+Sewage and wastewater treatment                                                       0       0       0       0       0       0       0
+Waste collection, treatment and materials recovery                                    0       0       0       0       2       7       7
+Construction waste treatment                                                         37      37      36      40      50      63      74
+Metal dismantling, sorting and materials recovery                                   172     150     145     146     147     141     142
+Metal dismantling and sorting                                                         5       5       7      10      18      29      40
+Metal materials recovery                                                             67      61      56      76      88      92      95
+Non-metal dismantling, sorting and materials recovery                                38      45      51      63      57      65      63
+General construction                                                                 63      44      40      49      60      70      75
+Building construction                                                                55      44      38      28      41      56      44
+Civil engineering construction                                                      136     115      92      86      83      73      58
+Site preparation and structural specialty construction                              263     247     245     274     295     284     271
+Building equipment installation                                                      17      15      15      15      16      13      17
+Electrical and telecommunications construction                                        2       3       3       3       2       1       4
+Interior and building finishing construction                                         13      13      13      16      13      29      25
+Facility maintenance construction                                                     0       0               1                        
+Wholesale of livestock and pets                                                       0       0       0       0       0       0       0
+Wholesale of other industrial agricultural products                                   0       0       0       0       0       0       0
+Wholesale of household goods                                                          0       0       0       0       0       0       0
+Wholesale of machinery and equipment                                                  0       0       0       0       0       0       0
+Collection and sale of recyclable materials                                          53      45      40      44      52      75      82
+Retail of other household goods                                                       0       0       0       0       0       0       0
+Other specialized retail                                                              0       0       0       0       0       0       0
+Non-store retail                                                                      0       0       0       0       0       0       0
+Land passenger transport                                                              0       0       0       0       0       0       0
+Refrigerated and frozen warehousing                                                  27      22      22      27      31      37      37
+Hotels                                                                                0       0       0       0       0       6      10
+Inns                                                                                  0       0       0       0       0       0       0
+Korean restaurants                                                                    0       0       0       0       0      51      87
+Foreign-cuisine restaurants                                                           0       0       0       0       0      13      29
+Other quick-service restaurants                                                       0       0       0       0       0       0       0
+Publishing of books, magazines and other print (not manufacturing)                    0       0       0       0       0       1       0
+Music and other audio publishing                                                      0       0                                        
+Facility maintenance services                                                         0       0       0       0       0       0       0
+Cleaning of buildings and industrial facilities                                       0       0       0       0       0       0       0
+Travel agencies and related services                                                  0       0       0       0       0       0       0
+Social welfare services                                                               0       0       0       0       0       0       0
+General motor vehicle repair                                                          0       0       0       0       0       0       0
+Specialized motor vehicle repair                                                      0       0       0       0       0       0       0
+Motorcycle repair                                                                     0       0       0       0       0       0        
+Public baths                                                                          0       0       0       0       0       0       0
+Industrial laundry                                                                    0       0       0       0       0       0       0
+Personal care services                                                                0       0       0       0       0       0       0
+Activities of households as employers                                                 0       0       0       0       0       0       0
+Sand and gravel extraction                                                                            0                       0       0
+Tobacco products (12)                                                                                 0       0       0               1
+Air and land cargo handling                                                                           0       0       2       6       8
+Quarrying of construction stone and crushed stone                                                             0       0       1       1
+Wholesale of fruit                                                                                            0       0       0       0
+Ships and boats (311)                                                                                             1,018   1,078   1,080
+Non-designated waste collection and transport                                                                         2       8      10
+Designated waste collection and transport                                                                             2       3       4
+Non-designated waste treatment                                                                                        1       3       8
+Dismantling, sorting and materials recovery                                                                           1       3       5
+Non-metal dismantling and sorting                                                                                     1       3       5
+Non-metal materials recovery                                                                                          4      13      25
+Wholesale trade and commodity brokerage                                                                               0       0       0
+Wholesale of vegetables, tubers and spice crops                                                                       0       0       0
+Wholesale of other fresh and simply processed foods                                                                   4       9      10
+Retail trade, except motor vehicles                                                                                   0       0       0
+Logistics terminal operation                                                                                          0       0       0
+Accommodation                                                                                                         0       0       0
+Restaurants and bars                                                                                                  0       0       0
+Video and audio production and distribution                                                                           0       0       0
+Business support services                                                                                             0       0       0
+Rental, except real estate                                                                                            0       0       0
+Health services                                                                                                       0       0       0
+Sports and recreation services                                                                                        0       0       0
+Repair of personal and household goods                                                                                0       0       0
+Domestic services (Philippines pilot)                                                                                         2       2
+Forestry services                                                                                                             7      14
+Limestone and clay mining                                                                                                     5       7
+New motor vehicle parts (part of 30, listed separately)                                                                       6      18
+Construction waste collection and transport                                                                                   3       6
+Designated waste treatment                                                                                                    1       4
+Structural specialty construction                                                                                             0       2
+Brokerage of food, beverages and tobacco                                                                                      0       0
+Parcel delivery                                                                                                               3       7
+Resort condominiums                                                                                                           1       1
+Other general and residential lodging                                                                                         1       1
+General Korean restaurants                                                                                                   25      57
+Korean noodle restaurants                                                                                                     0       2
+Korean meat restaurants                                                                                                       0       1
+Korean seafood restaurants                                                                                                    0       2
+General cleaning of buildings                                                                                                 0       0
+Creative, arts and leisure services                                                                                           0       0
+Associations and organizations                                                                                                0       0
+Silviculture                                                                                                                          1
+Non-metallic mineral mining, except fuel                                                                                              1
+Other non-metallic mineral mining                                                                                                     1
+Waste treatment                                                                                                                       1
+Specialty trade construction                                                                                                          0
+Construction equipment operation                                                                                                      2
+Wholesale of meat                                                                                                                     0
+Institutional cafeterias                                                                                                              0
+Bakeries                                                                                                                              0
+Other professional, scientific and technical services                                                                                 0
+
+==============================================================================================================
+8. ANNEX 4. E-9 WORKERS, BY INDUSTRY (year-end)
+==============================================================================================================
+Industry divisions as listed by the Ministry (KSIC revision 9 in 2015-16, 10 in 2017-23, 11 in 2024-25; rows with the
+same name in different revisions are merged). Manufacturing divisions carry their KSIC code in parentheses.
+Unit: workers.
+Industry                                                                            2015     2016     2017     2018     2019    2020     2021     2022     2023     2024     2025
+-------------------------------------------------------------------------------  -------  -------  -------  -------  -------  ------  -------  -------  -------  -------  -------
+Total                                                                            212,319  221,914  221,578  222,374  223,058          159,463  203,121  247,191  271,925  282,839
+Crop farming                                                                      12,763   14,227   14,905   14,452   14,605  11,947   10,063   14,183   17,325   18,364   19,519
+Livestock farming                                                                  5,785    6,634    7,652    9,076    9,618   8,508    7,522    9,707   11,563   12,140   13,245
+Crop and livestock support services                                                  226      222      245      276      286     234      193      248      362      542      673
+Coastal and offshore fishing                                                       1,834    1,846    2,460    2,867    3,474   2,727    2,250    3,424    4,620    5,698    6,252
+Aquaculture                                                                        2,737    3,416    3,890    4,560    5,188   4,120    3,425    5,279    6,567    7,579    8,174
+Salt extraction                                                                        6        4                                                                                
+Food products (10)                                                                 8,086    9,281    9,767   10,710   11,985  10,011    8,822   12,002   16,693   21,680   24,842
+Beverages (11)                                                                        81       83       97      121      126     128      116      183      205      271      272
+Tobacco products (12)                                                                  3        3        3        2        0       0        0        0        0        0        3
+Textiles, except apparel (13)                                                     11,795   12,123   11,103   10,085    9,528   7,256    6,322    7,578    8,091    8,515    8,291
+Apparel, accessories and fur (14)                                                  1,056    1,115    1,047      951      900     602      493      629      612      625      613
+Leather, bags and footwear (15)                                                      742      729      664      593      578     405      341      453      491      571      557
+Wood and wood products, except furniture (16)                                      4,253    4,585    4,615    4,687    4,403   3,526    3,063    3,795    4,416    4,830    4,773
+Pulp, paper and paper products (17)                                                5,662    6,085    6,130    6,408    6,590   5,614    4,944    6,094    7,196    7,713    8,213
+Printing and reproduction of recorded media (18)                                   2,592    2,790    2,879    3,000    2,980   2,531    2,259    2,751    3,211    3,508    3,658
+Coke, briquettes and refined petroleum (19)                                          296      224      230      196      184     127      116      132      181      225      203
+Chemicals and chemical products, except pharmaceuticals (20)                       5,929    6,409    6,593    6,728    7,055   6,106    5,523    6,791    7,794    8,508    8,893
+Pharmaceuticals and medicinal chemicals (21)                                         105      110      107      116      137     134      124      180      209      290      314
+Rubber and plastic products (22)                                                  25,838   27,793   27,579   26,875   26,094  21,901   20,319   23,900   27,161   28,923   29,549
+Non-metallic mineral products (23)                                                 6,304    6,864    7,027    7,287    7,261   5,950    5,136    6,672    7,872    8,294    8,152
+Basic metals (24)                                                                  9,408    9,246    8,988    8,701    8,417   6,551    5,651    7,033    8,152    8,452    8,540
+Fabricated metal products, except machinery and furniture (25)                    29,797   31,760   33,003   34,076   35,073  28,649   25,494   33,218   39,657   42,210   41,887
+Electronic components, computers, audio-visual and communication equipment (26)    4,222    3,785    3,635    3,283    3,069   2,479    2,194    2,553    2,770    3,073    3,242
+Medical, precision and optical instruments, watches (27)                             607      607      658      658      691     510      490      565      711      794      839
+Electrical equipment (28)                                                          4,337    4,489    4,499    4,467    4,381   3,610    3,234    4,089    5,104    5,843    6,001
+Other machinery and equipment (29)                                                17,849   18,608   18,659   18,730   18,369  14,816   13,500   17,112   19,742   20,610   21,194
+Motor vehicles and trailers (30)                                                  18,140   17,777   16,806   15,761   14,565  11,416    9,885   12,427   15,984   18,098   19,533
+Other transport equipment (31; ships listed separately from 2023)                 10,828    8,834    5,365    4,942    5,541   3,759    2,827    4,575    1,137    1,274    1,412
+Furniture (32)                                                                     6,151    6,353    6,357    6,670    6,546   5,242    4,484    5,352    5,994    6,493    6,119
+Other manufacturing (33)                                                           6,150    6,202    6,211    6,087    5,851   4,681    4,056    4,955    5,562    5,971    5,972
+Construction waste treatment                                                          44       49       64       88      114     117      101      114      143      208      243
+Metal and non-metal materials recovery                                               815      802                                                                                
+Metal materials recovery                                                             121      141      194      209      221     179      157      254      315      339      420
+General construction                                                               1,280    1,404    1,499    1,062      837     502      412      525      774      782    1,092
+Building construction                                                                786      874      900      613      646     695      401      326      618      720      462
+Civil engineering construction                                                     1,431    1,435    1,626    1,897    2,205   1,645    1,291    1,201    1,181    1,038      795
+Site preparation and structural specialty construction                             3,780    4,536    4,793    4,806    4,112   3,307    3,248    3,514    4,117    4,107    4,123
+Building equipment installation                                                      171      212      270      215      265     154      149      190      211      237      282
+Electrical and telecommunications construction                                         1        2       26       20       11      41       32       23       10        2       17
+Interior and building finishing construction                                          30       25       43       26       55      38       37       67      102      126      139
+Construction equipment operation                                                      26        0        0        0        0       0        0        0        0        0        9
+Collection and sale of recyclable materials                                          137      121      125      131      130      90       74       92      151      204      254
+Refrigerated and frozen warehousing                                                  112      107       97      111      114      69       55       77      136      173      193
+Publishing of books, magazines and other print (not manufacturing)                     3        2                                                                      1         
+Sewage and wastewater treatment                                                                 0        0        0        0       0        0        0        0        0        0
+Wholesale of other industrial agricultural products and live animals                            0                                                                                
+Wholesale of machinery and equipment                                                            0        0        0        0       0        0        0        0        0        0
+Industrial laundry                                                                              0        0        0        0       0        0        0        0        0        0
+Sea salt and rock salt production                                                                        2        5        3       3        3        4        4        5       10
+Repair of industrial machinery and equipment (34)                                                        8        7       11      13       13       16       12       36       63
+Metal dismantling, sorting and materials recovery                                                      747      731      684     503      443      561      669      652      638
+Non-metal dismantling, sorting and materials recovery                                                   10       76      140     161      182      237      272      334      352
+Metal dismantling and sorting                                                                                    10       15      16       19       38       63       99      162
+Facility maintenance construction                                                                                 2                0                 2        0        0        0
+Retail of other household goods                                                                                            0       0        0        0        0        0        0
+Ships and boats (311)                                                                                                                                     8,980   11,175   11,679
+Waste collection, treatment and materials recovery                                                                                                            3       15       16
+Non-designated waste collection and transport                                                                                                                 4       19       21
+Designated waste collection and transport                                                                                                                     8       14       17
+Construction waste collection and transport                                                                                                                   0        4       10
+Non-designated waste treatment                                                                                                                                2        8       16
+Dismantling, sorting and materials recovery                                                                                                                   1       19       24
+Non-metal dismantling and sorting                                                                                                                             3        9       13
+Non-metal materials recovery                                                                                                                                  9       56      100
+Wholesale trade and commodity brokerage                                                                                                                       0        0        0
+Wholesale of other fresh and simply processed foods                                                                                                          12       22       26
+Air and land cargo handling                                                                                                                                   9      107      139
+Domestic services (Philippines pilot)                                                                                                                                 98       82
+Forestry services                                                                                                                                                     34       48
+Limestone and clay mining                                                                                                                                             11       12
+Quarrying of construction stone and crushed stone                                                                                                                      1        1
+New motor vehicle parts (part of 30, listed separately)                                                                                                               17       96
+Designated waste treatment                                                                                                                                             4       10
+Parcel delivery                                                                                                                                                        4       10
+Hotels                                                                                                                                                                17       37
+Resort condominiums                                                                                                                                                    9       15
+Other general and residential lodging                                                                                                                                  1        1
+Korean restaurants                                                                                                                                                    74      126
+General Korean restaurants                                                                                                                                            29       68
+Foreign-cuisine restaurants                                                                                                                                           21       42
+Silviculture                                                                                                                                                                    3
+Non-metallic mineral mining, except fuel                                                                                                                                        4
+Other non-metallic mineral mining                                                                                                                                               2
+Waste treatment                                                                                                                                                                 4
+Structural specialty construction                                                                                                                                              22
+Korean noodle restaurants                                                                                                                                                       3
+Korean meat restaurants                                                                                                                                                         1
+Korean seafood restaurants                                                                                                                                                      2
+Facility maintenance services                                                                                                                                                   0
+Note: in the original 2020 sheet the total row has no label; its value is 181,073, and the rows add up to it.
+
+==============================================================================================================
+9. MANUFACTURING TOTALS (our sums of Annexes 3 and 4)
+==============================================================================================================
+Manufacturing = KSIC section C: all manufacturing divisions above, including printing (18), repair of industrial
+machinery (34) and ships and boats (311, its own row from 2023). The rows add up to the totals every year, so there is
+no double counting.
+Year  E-9 workplaces, manufacturing  E-9 workers, manufacturing
+----  -----------------------------  --------------------------
+2015                              -                     180,231
+2016                              -                     185,855
+2017                              -                     182,030
+2018                              -                     181,141
+2019                         39,343                     180,335
+2020                         36,457                     146,017
+2021                         34,457                     129,406
+2022                         36,650                     163,055
+2023                         39,049                     197,937
+2024                         40,420                     217,999
+2025                         40,910                     224,910

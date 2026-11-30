@@ -365,12 +365,20 @@ ext = CFG["external"]
 rows = [["Parameter", "Value", "How it is set"]]
 EXT_LAB = dict(alpha=("α (returns to scale)", "Earlier Hopenhayn calibration to the Korean plant-size distribution"),
                rho_s=("ρ<sub>s</sub> (productivity persistence)", "Earlier Hopenhayn calibration to the Korean plant-size distribution"),
-               beta=("β (discount factor)", "Standard annual value"), sig_e=("σ<sub>ε</sub>", "Smoothing of exit choices only"))
-rows += [[EXT_LAB.get(k, (k, ""))[0], f"{v['value']}", EXT_LAB.get(k, ("", v["source"]))[1]] for k, v in ext.items()]
-rows += [["ρ, λ, ψ, ξ, c<sub>m</sub>, c<sub>f</sub>, π<sub>B</sub>, σ<sub>s</sub>, γ, c<sub>e</sub>, δ", "13 values", "Chosen together to match the 8 targets (next slide)"]]
+               beta=("β (discount factor)", "Standard annual value"), sig_e=("σ<sub>ε</sub>", "Smoothing of exit choices only"),
+               rho=("ρ (core vs manual work)", "Elasticity of substitution 1.5: Ciccone and Peri (2005)"),
+               xi=("ξ (extra cost falls with size)", "Survey: unfilled Korean manual hires fall with size (slope −0.50)"),
+               delta=("δ (exit of large plants)", "Statistics Korea: 0.6% of firms with 50+ workers closed in 2024"),
+               gamma=("γ (productivity tail)", "Census 2024: size tail of plants with 50+ workers"))
+FREE_LAB = dict(cm="c<sub>m</sub>", psi="ψ", lamA="λ<sub>A</sub>", lamB="λ<sub>B</sub>", cfA="c<sub>f,A</sub>", cfB="c<sub>f,B</sub>",
+                shB="π<sub>B</sub>", sigma_s="σ<sub>s</sub>", ce="c<sub>e</sub>", rho="ρ", xi="ξ", gamma="γ", delta="δ")
+ORDER_EXT = ["rho", "xi", "delta", "gamma", "alpha", "rho_s", "beta", "sig_e"]
+rows += [[EXT_LAB.get(k, (k, ""))[0], f"{ext[k]['value']:g}", EXT_LAB.get(k, ("", ext[k]["source"]))[1]] for k in ORDER_EXT if k in ext]
+NT = sum(1 for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") is not None)
+rows += [[", ".join(FREE_LAB.get(k, k) for k in CFG["free"]), f"{len(CFG['free'])} values", f"Chosen together to match the {NT} targets (next slide)"]]
 write("dec8-params", f"""{kicker("Calibration")}{h2("Parameters: set from outside, or chosen to match the data")}
 {table(rows, [26, 14, 60], 23)}
-{box("Draft: we are moving five of the chosen parameters to values set from data or the literature, so that parameters equal targets (for example ξ from the hiring-shortfall gradient, δ from the exit rate of the largest plants).", 23)}""",
+{box(f"Four parameters that v8 chose freely are now set from data or the literature. The fixed cost of using EPS stays chosen: the survey's money costs are far too small to explain why the smallest plants do not use EPS, so we read most of it as management time and paperwork.", 23)}""",
       [("Table", '"Some parameters are set from outside; the rest are chosen together so the model matches Korean data."'),
        ("Box", '"We are reducing the number of freely chosen parameters, so that each one is pinned down by a target or a source."')])
 
