@@ -1,4 +1,4 @@
-# Using the Ministry data (expected about Nov 30)
+# Using the Ministry data (reply received Nov 30, 2026)
 
 The v9 pipeline is set up so that new data changes numbers, not code.
 
@@ -8,7 +8,11 @@ The v9 pipeline is set up so that new data changes numbers, not code.
 
 Every model moment is computed in `moments_v9.py`, in the same size bands as the request: Korean insured workers 1–5, 6–10, 11–30, 31–50, 51–100, 101–300, 301+.
 
-## Request item → use in the model
+## What arrived (Nov 30)
+
+The Ministry holds nothing by plant size. Items 1, 3, 7, 9, 10, 11, 12 do not exist there; items 2, 4, 5, 6, 8, 13, 14 came as totals (by year, industry, region). Used: E-9 workplaces and workers in manufacturing (targets `users`, `eps_per_user`, `eps_per_user_2019`, the E-9 workforce of 2024 and 2019), the quota and permits (check `mfg_quota_fill`), the cap rules and uplifts (tests D8, A4). See `data_requests/ministry_response_2026-11-30_EN.txt` and PROJECT_LOG (Nov 25–30).
+
+## Request item → use in the model (as planned)
 
 | Item | What it is | Model moment (`moments_v9.book`) | Planned use |
 |---|---|---|---|

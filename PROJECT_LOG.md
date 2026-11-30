@@ -870,6 +870,34 @@ Prof. Hur's comments (from our notes):
 
 ---
 
+<a id="nov25-30"></a>
+## Nov 25–30 — Parameters set from data, the test suite, and the Ministry's reply
+
+**Parameters set outside the model (Nov 25)** (`targets_v9.json`, `external`), each with a recorded source:
+- ρ = 0.333: elasticity of substitution 1.5 between more and less educated workers (Ciccone and Peri 2005).
+- ξ = 0.50: survey Q4, slope of log unfilled Korean manual hires on log(1 + Korean workers), totals by band (−0.498); firm-mean slope −0.22 as robustness.
+- δ = 0.006: Statistics Korea 기업생멸행정통계 (Oct 22, 2026), table 1.3, enterprises with 50+ workers: 210 exits in 2024 out of 35,676.
+- γ = 4.52: census 2024 size tail of plants with 50+ workers, ζ = 1.39 (censored maximum likelihood), γ = ζ/(1 − α). The v8 calibration had chosen 4.56 on its own.
+- c_m stays calibrated. With c_m at the survey's money cost (Q21: one-off 30만원 spread over a 3-year permit ≈ 0.003), EPS goes to the smallest plants: EPS firms 8.6 workers (data 20.8), cap use 35% (data 62%). Q21 money costs are a lower bound; the rest is read as management time, the dorm obligation and paperwork.
+
+**Test suite** (`tests_v9.py`, `tests_data.py`, `tests_report.py` → `TESTS.md`): every assumption marked "not tested" is now a test that changes one thing and re-solves the economy (redrawn eligibility, productivity and full cost of EPS workers, imperfect substitutes, caps × 1.2 / 0.5 / 0.25, E-9 workforce × 0.5 / 2, fixed cost and the cap-use tails, bunching at cap steps, each external parameter and ψ). Debug run on v8 parameters (Nov 25): eligibility redrawn every 3 years changes the price gain from +0.39% to +0.38%, the equal limit stays −0.002%, the closure slope stays 0.
+
+**Ministry reply (Nov 30)** to our disclosure request 18019736. Files in `MINISTRY DATA ACQUIRED NOV 30/`; English translation for the class in `data_requests/ministry_response_2026-11-30_EN.txt` (built by `translate_ministry.py`); numbers in `data_requests/ministry_response_2026-11-30.json`.
+- **Not held by the Ministry (부존재):** anything by insured Korean workers (items 1–4 by size), cap use (3), exits by E-9 status (7, 8), size transitions (9), KSCO 7–9 shares (10), Korean recruitment before applying (11), wages (12), departures (13). Round-by-round allocation plans withheld.
+- **Disclosed:** E-9 workplaces (2019–2025) and workers (2015–2025) by industry and region; new permits applied for, issued, entrants; manufacturing quota and permits issued; cap rules with uplifts and the old per-round limit on new permits; re-employment; workplace changes.
+- **Manufacturing** (our sums, KSIC C incl. shipbuilding, which is its own row from 2023; rows add up to the totals every year): 2019: 39,343 workplaces, 180,335 workers (4.58 per workplace); 2024: 40,420 and 217,999 (5.39); 2025: 40,910 and 224,910 (5.50).
+- **Quota use:** manufacturing permits issued ÷ quota = 99–104% in 2015–2019, 113% in 2023, **58% in 2024 and 42% in 2025**. New permits issued ÷ applied (all sectors): 41% (2017), 86% (2019), 81% (2024–25).
+- **Cap uplifts:** +20% in listed industries (57% of manufacturing E-9 workplaces in 2019, 65% in 2024, a lower bound) and outside Seoul, Incheon and Gyeonggi; they stack. In the survey, 78% of the 83 firms above their base cap are within 1.44 times it; their median is exactly 1.20. So the survey's above-cap tail is mostly legal.
+- **The 2023 cap increase as a check:** caps for 1–50 Korean workers rose 2.2–3 times and the per-round limit on new permits was abolished, yet E-9 workers per workplace rose only 4.58 → 5.39 (+18%) while the quota went unfilled. Caps did not bind for most firms.
+- **Data issues found:** the sector table in 붙임5 copies "applied" into "issued" for every sector in 2021–2025 (totals differ), so sector issuance is not used; totals in 붙임5 (92,370 / 78,645 in 2024) differ from item 4 (72,942 / 59,217), which counts new permits only; the 2020 sheet of 붙임4 has an unlabeled total row (181,073).
+
+**Changes made from the reply:**
+- Targets: users = 40,420 / 509,467 = 7.93%; E-9 share of manufacturing workers = 217,999 / 4,147,204 = 5.26%; new targets E-9 workers per EPS plant 5.39 (2024) and 4.58 (2019); the 2019 economy now has its own E-9 workforce (180,335 / 4,077,317 = 4.42%, census 2019). The 2019 user share (8.93%) is reported, not fitted: the census plant count rose from 440,766 to 509,467 between 2019 and 2024, mostly plants with 1–4 workers.
+- Interpretation: e is the share of plants that can and do use EPS (rules, recruitment test, points; rationed quota in 2019), not quota rationing in 2024. "Larger quota" experiments are read as more EPS workers in use through wider access.
+- Recalibration with these targets started Nov 30 evening (`make_all.py calib`).
+
+---
+
 <a id="what-worked"></a>
 ## What worked and what didn't
 
