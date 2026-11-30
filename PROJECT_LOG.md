@@ -896,6 +896,21 @@ Prof. Hur's comments (from our notes):
 - Interpretation: e is the share of plants that can and do use EPS (rules, recruitment test, points; rationed quota in 2019), not quota rationing in 2024. "Larger quota" experiments are read as more EPS workers in use through wider access.
 - Recalibration with these targets started Nov 30 evening (`make_all.py calib`).
 
+## Dec 1 (overnight) — v9 recalibrated, every test run, Dec 8 draft updated
+
+**Recalibration** (`v9_best.json`, loss 0.110 → 0.059; 9 free parameters, 10 targets). Misses: plants with 1–4 workers 66.7% (data 71.3%), EPS share at EPS firms 33.6% (36.9%), workers at EPS firms 17.2 (20.8), cap use 59% (62%), E-9 workers per EPS plant 4.95 / 5.70 (4.58 / 5.39). Check only: EPS users in 2019, 7.6% (data 8.9%). ψ = 2.44, c_m = 1.27.
+
+**Results** (`results_v9.json`): equal limit −0.021% (2024 caps) and −0.002% (2019); permit price +0.71% net output (+0.62% against 2019), Korean consumption +0.78%, 0.00% if the extra Korean cost were only pay; 25% more EPS workers +1.56%. Cap tilts move output between −0.14% and +0.09% (best S = 1.25), so the deck no longer says "no tilt raises output".
+
+**Tests** (`tests_v9.json`, `TESTS.md`, verdicts in `tests_verdicts.json`). The size result holds in all 17 variants with policy experiments (the 3 fixed-cost variants check the fit only): the equal limit never moves net output by more than 0.09% (E-9 workforce × 2). The price gain is always positive but ranges from +0.05% to +2.27%:
+- it nearly vanishes if EPS workers are only 74% as productive at their full cost (survey Q14, first year); +0.51% at 86%;
+- +2.27% with ξ = 0.22, +0.42% with δ = 0.3%, +0.48% / +0.85% with ψ × 0.8 / 1.2;
+- redrawn eligibility +0.67% whether r = 1/3 or 1 (already +0.67% at r = 0.05; r = 0.000001 reproduces the baseline, which checks the code): EPS users close at 0.6% a year, so any redrawing mixes eligibility fully;
+- a lower c_m produces the survey's firms far below their cap (c_m × 0.5: 25% below 30%, survey 21%) but EPS firms shrink to 13 workers; no single c_m fits both;
+- no bunching at the legal steps (Korean-worker count); the 20% of EPS users in the 5–6 total-worker bin is a grid point, not bunching.
+
+**Deck** (artifact version 707): Dec 8 draft rebuilt from the new results and tests, new figures uploaded, robustness split in two, tilt and equal-limit wording made data-driven, limitations now name EPS productivity as the second number behind the price gain.
+
 ---
 
 <a id="what-worked"></a>

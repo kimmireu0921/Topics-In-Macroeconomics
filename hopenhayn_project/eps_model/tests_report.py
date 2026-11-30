@@ -14,7 +14,8 @@ verdict = lambda k: f"**Verdict.** {VERD[k]}\n" if k in VERD else "**Verdict.** 
 TG = META["targets"]
 LAB = dict(avg_size="Average plant size", share_small="Plants with 1-4 workers", share_50plus="Plants with 50+ workers",
            exit_rate="Exit rate", users="Plants using EPS", eps_share_users="EPS share at EPS firms",
-           users_size="Workers at EPS firms", use_of_cap="Share of the cap used (2019)")
+           users_size="Workers at EPS firms", use_of_cap="Share of the cap used (2019)",
+           eps_per_user_2019="E-9 workers per EPS plant (2019)", eps_per_user="E-9 workers per EPS plant (2024)")
 
 
 def pc(x, d=2):
@@ -41,7 +42,7 @@ w("Every assumption and open question in the project, with the test we ran and w
   "Model tests change one thing, keep the other calibrated parameters (`v9_best.json`), and re-solve the economy; "
   "the eligible share, the permit price and the equal limit still clear the quota. "
   "Built by `tests_v9.py` (model) and `tests_data.py` (survey and public data); this file is written by `tests_report.py`.\n")
-w("**Columns.** *Fit loss*: the calibration loss on the 8 targets (baseline below). *Permit price* and *Equal limit*: "
+w(f"**Columns.** *Fit loss*: the calibration loss on the {len(TG)} targets (baseline below). *Permit price* and *Equal limit*: "
   "change in net output against today under the 2024 caps. *Users at 2024 cap*: share of EPS users at or above their cap. "
   "*Closure slope*: Lee–Peri–Yang design (data 0.152).\n")
 w("## Baseline\n")
@@ -52,7 +53,7 @@ w("| Target | Data | Model |\n|---|---|---|")
 for k, lab in LAB.items():
     if k in B["fit"]:
         val = B["fit"][k]
-        f = (lambda x: f"{x:.2f}") if k in ("avg_size", "users_size") else (lambda x: pl(x))
+        f = (lambda x: f"{x:.2f}") if k in ("avg_size", "users_size", "eps_per_user", "eps_per_user_2019") else (lambda x: pl(x))
         w(f"| {lab} | {f(TG[k])} | {f(val)} |")
 w("")
 
@@ -105,16 +106,17 @@ w("\n" + verdict("A6"))
 
 # A7: bunching
 w("## A7. Bunching at the cap steps\n")
-w("Plant mass in the one-worker bin at each cap step, relative to the four neighboring bins (1 = no bunching). "
+w("Share of each group in the one-worker bin just at each cap step (the bin a plant would move into to get the higher cap). "
   "The census counts total workers; the law counts Korean workers. Census (2015–24, total workers): no excess at any step "
-  "(`bunching/RESULTS.md`).\n")
+  "(`bunching/RESULTS.md`). The model's productivity grid is discrete, so plant sizes take a fixed set of values and the usual "
+  "ratio to neighboring bins is mostly 0 or undefined; the share at the step is the informative number.\n")
 bu = B.get("bunching", {})
 steps = ["5", "10", "30", "50", "100", "150", "200"]
 w("| Count | " + " | ".join(steps) + " |\n|---|" + "---|" * len(steps))
 for key, lab in (("korean_users", "Korean workers, EPS users"), ("korean_all", "Korean workers, all plants"),
                  ("total_users", "Total workers, EPS users"), ("total_all", "Total workers, all plants")):
     if key in bu:
-        w(f"| {lab} | " + " | ".join("—" if bu[key][s]["ratio"] is None else f"{bu[key][s]['ratio']:.2f}" for s in steps) + " |")
+        w(f"| {lab} | " + " | ".join(pl(bu[key][s]["share_of_group"], 2) for s in steps) + " |")
 w("\n" + verdict("A7"))
 
 # data tests
