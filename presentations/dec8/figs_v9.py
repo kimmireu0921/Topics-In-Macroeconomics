@@ -57,7 +57,7 @@ for x, c, t in [(x24, BLUE, "2024 cap binds\nfrom about %s" % x24), (x19, ORANGE
     ax.text(x + 2, 72 if c == BLUE else 55, t, color=c, fontsize=13)
 ax.set_xlabel("Core Korean workers (no Korean manual workers)", fontsize=15)
 ax.set_ylabel("EPS workers", fontsize=15)
-ax.set_ylim(0, 85); ax.legend(loc="upper left", fontsize=14)
+ax.set_ylim(0, 85); ax.legend(loc="upper left", fontsize=14, frameon=True, facecolor="white", edgecolor="none", framealpha=1)
 fig.tight_layout(); fig.savefig("fig_why_caps.png"); plt.close(fig)
 
 # 3. Quota size and welfare
@@ -72,7 +72,7 @@ for vals, off, c, l in [(net, -W / 2, BLUE, "Net output (everyone)"), (kw, W / 2
     bars = ax.bar(x + off, vals, W - 0.04, color=c, label=l)
     for r_, vv in zip(bars, vals):
         if abs(vv) > 0.01:
-            ax.text(r_.get_x() + r_.get_width() / 2, vv + (0.15 if vv > 0 else -0.45), f"{vv:+.1f}%", ha="center", fontsize=13)
+            ax.text(r_.get_x() + r_.get_width() / 2, vv + (0.15 if vv > 0 else -0.45), f"{vv:+.1f}%".replace("-", "−"), ha="center", fontsize=13)
 ax.axhline(0, color=INK, lw=1)
 ax.set_xticks(x, labels, fontsize=15); ax.set_xlabel("E-9 workers relative to today (same rules; the eligible share adjusts)", fontsize=15)
 ax.set_ylabel("Change vs today (%)", fontsize=15); ax.grid(axis="x", visible=False)
@@ -81,7 +81,7 @@ fig.tight_layout(); fig.savefig("fig_quota.png"); plt.close(fig)
 
 # 4. Summary: what each change is worth
 items = [("Equal limit\n(no size link)", C["equal_vs_2024"]["net_Y"], C["equal_vs_2024"]["welfare_korean"]),
-         ("Best cap tilt", max(v["net_Y"] for v in C["tilt"].values()), max(v["welfare_korean"] for v in C["tilt"].values())),
+         ("Best cap tilt" + ("" if max(v["net_Y"] for v in C["tilt"].values()) > 0 else "\n(none beats today)"), max(v["net_Y"] for v in C["tilt"].values()), max(v["welfare_korean"] for v in C["tilt"].values())),
          ("Permit price\n(open access)", C["price_vs_2024"]["net_Y"], C["price_vs_2024"]["welfare_korean"]),
          ("25% more\nEPS workers", C["quota"]["1.25"]["net_Y"], C["quota"]["1.25"]["welfare_korean"])]
 fig, ax = plt.subplots(figsize=(15, 5.4))
@@ -89,8 +89,11 @@ x = np.arange(len(items))
 for vals, off, c, l in [([100 * i[1] for i in items], -W / 2, BLUE, "Net output (everyone)"), ([100 * i[2] for i in items], W / 2, AQUA, "Korean households' consumption")]:
     bars = ax.bar(x + off, vals, W - 0.04, color=c, label=l)
     for r_, vv in zip(bars, vals):
-        ax.text(r_.get_x() + r_.get_width() / 2, vv + 0.03, "0.00%" if round(vv, 2) == 0 else f"{vv:+.2f}%", ha="center", fontsize=13)
+        ax.text(r_.get_x() + r_.get_width() / 2, vv + (0.03 if vv >= 0 else -0.03), "0.00%" if round(vv, 2) == 0 else f"{vv:+.2f}%".replace("-", "−"),
+                ha="center", va="bottom" if vv >= 0 else "top", fontsize=13)
 ax.axhline(0, color=INK, lw=1)
+lo_s = min(0, 100 * min(min(i[1], i[2]) for i in items))
+ax.set_ylim(lo_s - 0.22, 100 * max(max(i[1], i[2]) for i in items) + 0.15)
 ax.set_xticks(x, [i[0] for i in items], fontsize=15); ax.set_ylabel("Change vs today (%)", fontsize=15)
 ax.grid(axis="x", visible=False); ax.legend(loc="upper left", fontsize=14)
 fig.tight_layout(); fig.savefig("fig_summary.png"); plt.close(fig)

@@ -454,8 +454,7 @@ more than about {FF['bind_from_2024']} core Korean workers, and few eligible pla
 
 Reshaping the schedule does not change this conclusion (Figure 5). Tilting the cap toward small plants or
 toward large ones, with the same eligible plants and E-9 workforce, moves net output by between
-{pct(min(TILT.values()), 2)} and {pct(max(TILT.values()), 2, True)}; the best tilt we tried, $S = {S_best:g}$, gains
-{pct(TILT[S_best], 2)}. Steep tilts toward large plants lose output because they squeeze the small plants that
+{pct(min(TILT.values()), 2)} and {pct(max(TILT.values()), 2, True)}; {f"the best tilt we tried, $S = {S_best:g}$, gains {pct(TILT[S_best], 2)}" if TILT[S_best] > 0 else f"no tilt we tried raises output above today's schedule, and the closest, $S = {S_best:g}$, changes it by {pct(TILT[S_best], 2)}"}. Steep tilts toward large plants lose output because they squeeze the small plants that
 gain most from E-9 workers.
 
 {fig('fig_tilt.png', 'Figure 5. Change in net output against the tilt S of the cap schedule (cap = A·n^S), same eligible plants and E-9 workforce.')}

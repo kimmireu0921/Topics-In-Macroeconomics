@@ -526,7 +526,7 @@ write("dec8-valid-hist", f"""{kicker("Validation")}{h2("Check 1: how much of its
 write("dec8-valid-size", f"""{kicker("Validation")}{h2("Check 2: which plants use EPS, and how much")}
 {fig("fig_size.png", 1664, 562, "EPS firms by total workers, model against the survey, 2019 caps")}
 {foot("Not targeted: only the averages are. The model's EPS share is flat among small plants because their manual share is the same at every size.")}""",
-      [("Left", '"Where EPS firms are by size: the model is close to the survey."'),
+      [("Left", '"Where EPS firms are by size: the model gets the order right, but it has too many EPS firms under 10 workers and too few with 20 to 49."'),
        ("Right", '"Their EPS share falls with size in both. The model is too flat among the smallest firms, because in the model every manual-intensive plant has the same manual share at any size."')])
 rows = [["Group", "% of plants", "% using EPS", "Workers per plant"]]
 for k, nm in [("manual_eligible", "Manual-intensive, eligible"), ("manual_not", "Manual-intensive, not eligible"), ("light_eligible", "Light, eligible"), ("light_not", "Light, not eligible")]:
@@ -552,7 +552,7 @@ write("dec8-res-why", f"""{kicker("Why")}{h2("The caps rarely bind: most plants 
 write("dec8-res-tilt", f"""{kicker("Result 2")}{h2("Reshaping the cap schedule moves output very little")}
 {fig("fig_tilt.png", 1664, 600, "Change in net output against the tilt of the cap schedule")}
 {foot(f"cap = A·(Korean workers)^S; today's 2024 schedule ≈ {FF['tilt_today_A']:.1f}·n^{FF['tilt_today_S']:.2f}. Same eligible plants and E-9 workforce; A adjusts.")}""",
-      [("Chart", f'"We then tilt the whole schedule: to the left, small plants get bigger caps; to the right, large plants do. Output barely moves. The best tilt we tried, S = {tilt_best_S:g}, adds {pct(tilt_best, 2)}; the worst, which squeezes small plants hard, loses {pct(-tilt_worst, 2)}. Compare that with the dashed line: a permit price adds {pct(price["net_Y"], 2)}. Reshaping the schedule is not where the gains are."')], on=(3, 4))
+      [("Chart", f'"We then tilt the whole schedule: to the left, small plants get bigger caps; to the right, large plants do. Output barely moves. {f"The best tilt we tried, S = {tilt_best_S:g}, adds {pct(tilt_best, 2)}" if tilt_best > 0 else f"No tilt we tried beats today\'s schedule; the closest, S = {tilt_best_S:g}, changes output by {pct(tilt_best, 2)}"}; the worst, which squeezes small plants hard, loses {pct(-tilt_worst, 2)}. Compare that with the dashed line: a permit price adds {pct(price["net_Y"], 2)}. Reshaping the schedule is not where the gains are."')], on=(3, 4))
 write("dec8-res-price", f"""{kicker("Result 3")}{h2("Opening access with a permit price raises output")}
 {table([["Same E-9 workforce, any plant may buy permits", "Change vs today"],
         [f"Permit price p (uses exactly the E-9 workforce)", f"{p_price:.2f} ({pct(p_price / w_price)} of the wage)"],
@@ -627,7 +627,7 @@ else:
 YF = lambda y: MIN["mfg_new_permits_issued"][y] / MIN["mfg_quota"][y]
 write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
 {row(col(h3("What we learn") + bullets([
-    f"<b>The size rule is not where output is lost.</b> Removing the link to size: {pct(eq24['net_Y'], 2)}; the best reshaping of the caps: {pct(tilt_best, 2, True)}. When caps rose 2.2–3× in 2023, E-9 workers per workplace rose {pct(PER('2024') / PER('2019') - 1)}",
+    f"<b>The size rule is not where output is lost.</b> Removing the link to size: {pct(eq24['net_Y'], 2)}; {"the best reshaping of the caps: " + pct(tilt_best, 2, True) if tilt_best > 0 else "no reshaping of the caps we tried raises output"}. When caps rose 2.2–3× in 2023, E-9 workers per workplace rose {pct(PER('2024') / PER('2019') - 1)}",
     f"<b>Access is.</b> Letting any plant buy permits: {pct(price['net_Y'], 2, True)} net output, {pct(price['welfare_korean'], 2, True)} Korean households' consumption, with the same E-9 workforce",
     f"<b>Quantity matters, through access.</b> 25% more EPS workers: {pct(q125['net_Y'], 1, True)}; but the quota was only {pct(YF('2024'))} used in 2024 and {pct(YF('2025'))} in 2025"], 24)),
      col(h3("For policy") + bullets([
