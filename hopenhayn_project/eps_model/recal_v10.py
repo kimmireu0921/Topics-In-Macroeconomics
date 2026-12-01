@@ -21,7 +21,7 @@ from run_v8 import lpy_design, summary
 import tests_v9 as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROUNDS = int(os.environ.get("ROUNDS", 45))
+ROUNDS = int(os.environ.get("ROUNDS", 30))
 ZETA_CCDF = 1.556          # census 2024 CCDF slope above 50 workers (tests_data.py, D6), the alternative tail estimate
 
 VARIANTS = {
@@ -37,7 +37,11 @@ VARIANTS = {
     "R_alpha_0.62": dict(params=dict(alpha=0.62, gamma=round(1.3929 / 0.38, 3))),
     "R_alpha_0.72": dict(params=dict(alpha=0.72, gamma=round(1.3929 / 0.28, 3))),
     "R_no_ministry_targets":dict(drop=["eps_per_user", "eps_per_user_2019"]),
-    "R_no_age_target": dict(drop=["share_age_0_4"]),
+    # persistence of the transitory shock, held at 0.8975 in the baseline, refit at other values
+    "R_rho_s_0.80": dict(params=dict(rho_s=0.80)),
+    "R_rho_s_0.95": dict(params=dict(rho_s=0.95)),
+    # the census age distribution as an extra target, persistence free: the v10 multistart fit (loss 0.298), not refit here
+    "R_age_target": dict(add=["share_age_0_4"], free_extra=["rho_s"], start_file="v10_agetarget_best.json", rounds=0),
 }
 
 
@@ -49,7 +53,8 @@ def make(p, cap, Mx, v, e0=None):
 
 
 def targets(v):
-    return [t for t in TARGETS if t["name"] not in v.get("drop", [])]
+    extra = [dict(t, weight=1) for t in CFG["targets"] if t["name"] in v.get("add", [])]
+    return [t for t in TARGETS if t["name"] not in v.get("drop", [])] + extra
 
 
 def fit(p, v):
@@ -89,17 +94,20 @@ def experiments(p, v):
 
 def recalibrate(name, v, pool, say):
     base = dict(start_params(), **FIXED)
+    if "start_file" in v:
+        base = dict(base, **{k: x for k, x in json.load(open(os.path.join(HERE, v["start_file"]))).items() if k != "loss"})
     base = dict(base, **v.get("params", {}))
+    free = [k for k in FREE if k not in v.get("fix", [])] + v.get("free_extra", [])
     rng = np.random.default_rng(sum(map(ord, name)))
     best = dict(base)
     best_L, mo = fit(best, v)
     say(f"[{name}] start loss {best_L:.4f}")
     start_L, step, stall = best_L, 0.10, 0
-    for i in range(ROUNDS):
+    for i in range(v.get("rounds", ROUNDS)):
         cands = []
         for _ in range(8):
             c = dict(best)
-            for k in FREE:
+            for k in free:
                 lo, hi = BOUNDS[k]
                 val = best[k] * np.exp(rng.normal(0, step)) if best[k] > 0 else best[k] + rng.normal(0, step / 2)
                 c[k] = float(min(max(val, lo), hi))
@@ -128,7 +136,7 @@ if __name__ == "__main__":
             p, L, L0, mo = recalibrate(name, v, pool, say)
             ex = experiments(p, v)
             out[name] = dict(variant={k: val for k, val in v.items()}, loss=L, loss_before_recal=L0, fit=mo,
-                             params={k: p[k] for k in FREE}, **ex)
+                             params={k: p[k] for k in FREE + v.get("free_extra", [])}, **ex)
             say(f"[{name}] DONE loss {L0:.3f} -> {L:.3f} | price {100 * ex['price']:+.3f}% equal {100 * ex['equal']:+.4f}%")
             json.dump(out, open(path, "w"), indent=1, default=float)
     say("ALL DONE")

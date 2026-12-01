@@ -47,9 +47,10 @@
    "moment": "share_age_0_4",
    "caps": 2024,
    "value": 0.265,
-   "weight": 1,
+   "weight": 0,
    "status": "sourced",
-   "source": "MDIS business census 2024, manufacturing: plants founded 2020-2024 / plants with a founding year (440,821 of 509,467; bunching/census_age.py, census_age.json). 2019 census: 0.345."
+   "source": "MDIS business census 2024, manufacturing: plants founded 2020-2024 / plants with a founding year (440,821 of 509,467; bunching/census_age.py, census_age.json). 2019 census: 0.345.",
+   "note": "Untargeted check from Dec 1, 2026. Targeted in a v10 trial, the model reached only 0.156 (loss 0.298 against 0.059) and gave up fit on cap use and the EPS share: in a Hopenhayn model without growth with age, exit concentrates right after entry. Reported as a check and a limitation; the targeted fit is robustness variant R_age_target."
   },
   {
    "name": "rel_size_age_0_4",
@@ -276,6 +277,11 @@
    "value": 4.221,
    "status": "set",
    "source": "MDIS business census 2024, manufacturing plants with 50+ workers: Pareto tail of size zeta = 1.39 (censored MLE, 112 plants above 1,000 as censored); gamma = zeta / (1 - alpha) = 1.393 / 0.33"
+  },
+  "rho_s": {
+   "value": 0.8975,
+   "status": "set",
+   "source": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values, and R_age_target fits it to the census age distribution (0.97)."
   }
  },
  "free": [
@@ -287,8 +293,7 @@
   "cfB",
   "shB",
   "sigma_s",
-  "ce",
-  "rho_s"
+  "ce"
  ],
  "_todo_external": "Done Nov 25: rho, xi, delta, gamma set externally (sources above); cm kept free (see q21_cost_lower_bound). Free: cm, psi, lamA, cfA, lamB, cfB, shB, sigma_s, ce.",
  "q21_cost_lower_bound": {
@@ -301,5 +306,5 @@
   "source": "180,335 E-9 workers in manufacturing at the end of 2019 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임4) / 4,077,317 manufacturing workers (MDIS business census 2019, bunching/census_targets.py 2019)",
   "status": "ministry"
  },
- "_rho_s_note": "rho_s (persistence of the transitory productivity shock) is calibrated from v10, identified mainly by the age distribution of plants (share aged 0-4). Up to v9 it was fixed at 0.8975 from the first (v2) calibration, which had no source. No Korean plant-level estimate exists; estimates elsewhere range widely."
+ "_rho_s_note": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values, and R_age_target fits it to the census age distribution (0.97)."
 }
