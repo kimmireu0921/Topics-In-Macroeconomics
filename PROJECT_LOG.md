@@ -911,6 +911,21 @@ Prof. Hur's comments (from our notes):
 
 **Deck** (artifact version 707): Dec 8 draft rebuilt from the new results and tests, new figures uploaded, robustness split in two, tilt and equal-limit wording made data-driven, limitations now name EPS productivity as the second number behind the price gain.
 
+
+## Dec 1–2 — v10 baseline, refitted robustness, identification, paper draft
+
+**Decisions.** Returns to scale α = 0.67 from Asturias, Hur, Kehoe and Ruhl (2023) (was 0.6916 from our first calibration); γ = ζ/(1 − α) = 4.221; persistence ρ_s held at 0.8975 (our first calibration; no Korean estimate) and varied in refits at 0.80 and 0.95. The share of plants aged 0–4 is no longer targeted: targeting it reached only 15.6% (data 26.5%) and raised the loss from 0.059 to 0.298 at the cost of cap use and the EPS share, because plants in the model do not grow with age. That fit is kept as robustness variant R_age_target.
+
+**Fit** (`v9_best.json`, `run_v10b.sh`, loss 0.0604; 9 free parameters, 10 targets): every target within about 11% except workers at EPS firms (17.3 vs 20.8, −17%). Untargeted age share 10.7% (−60%).
+
+**Results** (`results_v9.json`): permit price +0.72% net output (+0.79% Korean consumption), equal limit −0.064%, no cap tilt beats today's schedule (closest −0.01%; the tilt curve zigzags at the 0.1% level), 25% more EPS workers +1.63%.
+
+**Identification and grid** (`ident_v10.py`, `ident_v10.json`): Jacobian full rank (9 of 9), condition 6,574, almost all from λ_A (light plants' manual weight), which moves no target by more than 0.01% per 1% and does not move the results; condition 330 without it. The price gain rests on the 2019 cap-use and E-9-per-plant targets together (they pull in opposite directions, so the linear AGS sensitivities are large: ±1.1 pp per 1%). Finer grid (36 × 15 nodes): price +0.83%, equal limit −0.003%.
+
+**Refitted robustness** (`recal_v10.py`, `recal_v10.json`, TESTS.md section R): 14 alternatives, each refit. Equal limit within 0.05%; price gain +0.25% (74% productivity) to +2.29% (ξ = 0.22), +1.32% at α = 0.72, +0.77% without the Ministry targets. Model-assumption tests rerun on v10 (`tests_v9.json`), verdicts rewritten.
+
+**Deck** (artifact version 720): fit chart and robustness chart, ranges computed from what the chart shows, α source corrected, AHKR added to the references, SCRIPT.md regenerated with presenters. **Paper** (`paper/build_paper.py` → `EPS_paper.docx`, about 16 Letter pages): every table filled from the result files; Section 7.3 reports identification and the grid check.
+
 ---
 
 <a id="what-worked"></a>
