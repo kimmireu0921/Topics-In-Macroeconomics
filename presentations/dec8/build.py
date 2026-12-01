@@ -165,8 +165,28 @@ def notes(blocks, sid=None):
     return f"<aside>{text}</aside>"
 
 
+import re as _re
+_FS = os.path.join(HERE, "font_scale.json")
+SCALE = json.load(open(_FS)) if os.path.exists(_FS) else {}
+
+
+def scale_fonts(body, k):
+    """Scale the body text of one slide by k (set per slide in font_scale.json by fit_fonts.py, so text fills the
+    slide without overflowing). Titles (h2) and absolutely placed elements (footnotes, page numbers) keep their size."""
+    if abs(k - 1) < 1e-9:
+        return body
+    def tag(m):
+        name, style = m.group(1), m.group(3)
+        if name == "h2" or "position:absolute" in style:
+            return m.group(0)
+        style = _re.sub(r"font-size:(\d+(?:\.\d+)?)px", lambda f: f"font-size:{round(float(f.group(1)) * k)}px", style)
+        return f'<{name}{m.group(2)}style="{style}"'
+    return _re.sub(r'<(\w+)([^>]*?)style="([^"]*)"', tag, body)
+
+
 def write(i, body, blocks, on=None):
     band = on is not None
+    body = scale_fonts(body, SCALE.get(i, 1.0))
     html = (f'<section id="{i}" data-transition="fade" style="display:flex; flex-direction:column; gap:24px; padding:120px 128px {220 if band else 140}px; background:#ffffff">\n'
             f'{body}{eqs(on) if band else ""}{page(i)}{course()}{logo()}{notes(blocks, i)}\n</section>\n')
     open(os.path.join(SL, i + ".html"), "w").write(html)
@@ -251,7 +271,7 @@ write("dec8-eps", f"""{kicker("Background")}{h2("The Employment Permit System (E
 
 # ------------------------------------------------------------------ 5. caps
 write("dec8-caps", f"""{kicker("The rule we study")}{h2("The legal cap rises with plant size, but much more slowly than the plant")}
-{fig("fig_caps.png", 1664, 582, "Legal cap on E-9 workers by insured Korean workers: three schedules, 2015 to 2025")}
+{fig("fig_caps.png", 1664, 520, "Legal cap on E-9 workers by insured Korean workers: three schedules, 2015 to 2025")}
 {box("A plant with 5 Korean workers may hire up to 15 EPS workers (3 for every Korean worker); a plant with 200 may hire only 50 (1 for every 4). <b>The rule favors small plants.</b> If small plants are less productive, tying permits to size could keep weak plants alive and hold strong plants back.", 24)}
 {foot("Base caps by insured Korean workers, Ministry reply (Nov 30, 2026), annex 1. Plants with 300 or more workers are not eligible. Caps are 20% higher in listed industries and outside the capital area; the two stack.")}""",
       [("Chart", '"These are the legal caps, from the Ministry. Orange is the schedule until 2022, which our 2019 survey firms faced. Blue is today\'s, since September 2023: a plant with up to 10 Korean workers may hire its number of Koreans plus 10, and above that the cap grows in steps, up to 60."'),
@@ -290,7 +310,7 @@ write("dec8-data", f"""{kicker("Facts")}{h2("Our data")}
         ["Ministry of Employment and Labor: reply to our disclosure request (Nov 30, 2026)", "E-9 workplaces and workers by industry, 2015–2025; quota, applications and permits; cap rules", "Size of the EPS workforce; plants using EPS; E-9 workers per plant; how rationed access is"],
         ["Statistics Korea, business demography", "Manufacturing enterprises, 2024", "Exit rate"],
         ["Ministry establishment survey (직종별사업체노동력조사)", "All establishments, 2026 H1", "Labor shortages by plant size"],
-        ], [32, 34, 34], 20), 1.55), col(fig("fig_map.png", 466, 544, "Workplaces with E-9 workers by region, end of 2025"), 0.45))}
+        ], [32, 34, 34], 20), 1), col(fig("fig_map.png", 600, 700, "Workplaces with E-9 workers by region, end of 2025"), "0 0 600px"))}
 {foot("The Ministry does not hold EPS data by plant size, cap use, exits by E-9 status or wages (reply, items 1, 3, 7–12). Map: annex 2 (all industries). Survey and census microdata stay outside our repository.")}""",
       [("Table", '"We combine the census for plant sizes, a firm-level EPS survey, the closure evidence from Lee, Peri and Yang, exit rates, an official survey on labor shortages, and the Ministry\'s reply to our disclosure request."'),
        ("Map", '"The map is from the Ministry\'s regional tables: more than a third of all workplaces with E-9 workers are in Gyeonggi, around Seoul."'),
@@ -319,7 +339,7 @@ write("dec8-fact-capuse", f"""{kicker("Fact 2")}{h2("Fact 2. Most EPS firms are 
 # ------------------------------------------------------------------ fact: the 2023 cap increase (Ministry)
 YS = [y for y in sorted(WP)]
 write("dec8-fact-2023", f"""{h2("Fact 3. When caps more than doubled in 2023, EPS firms barely grew their EPS workforce")}
-{fig("fig_cap_rise.png", 1664, 562, "Legal caps against E-9 workers per workplace, index 2019 = 100")}
+{fig("fig_cap_rise.png", 1664, 520, "Legal caps against E-9 workers per workplace, index 2019 = 100")}
 {box(f"Caps for plants with up to 50 Korean workers rose 2.2 to 3 times, the per-plant limit on new permits was abolished, and the 2024 quota was not filled. Yet E-9 workers per workplace rose only from {PER('2019'):.2f} to {PER('2024'):.2f} (+{pct(PER('2024') / PER('2019') - 1)}). <b>For most firms the cap was not what held them back.</b>", 23)}
 {foot("Ministry reply (Nov 30, 2026): E-9 workplaces and workers by industry, summed over manufacturing (KSIC C, incl. shipbuilding); cap rules, annex 1. Year-end; the 2022 schedule applied from September 2022.")}""",
       [("Chart", f'"This is the cleanest evidence we have on whether caps bind. Blue is the legal cap for plants with up to 50 Korean workers, as an index: in September 2023 it rose to between 2.2 and 3 times its 2019 level. Orange is E-9 workers per workplace, from the Ministry: it went from {PER("2019"):.1f} in 2019 to only {PER("2024"):.1f} in 2024."'),
@@ -330,7 +350,7 @@ QY = ["2015", "2016", "2017", "2018", "2019", "2022", "2023", "2024", "2025"]
 qfill = lambda y: MIN["mfg_new_permits_issued"][y] / MIN["mfg_quota"][y]
 grant = lambda y: MIN["new_permits_all"]["issued"][y] / MIN["new_permits_all"]["applied"][y]
 write("dec8-fact-access", f"""{h2("Fact 4. Access was rationed in 2019; in 2024–25 the quota was not even filled")}
-{fig("fig_quota_fill.png", 1664, 562, "Manufacturing quota against new permits issued, 2015 to 2025")}
+{fig("fig_quota_fill.png", 1664, 505, "Manufacturing quota against new permits issued, 2015 to 2025")}
 {box(f"Up to 2019 the manufacturing quota was used in full: access was rationed. In 2024 and 2025 only {pct(qfill('2024'))} and {pct(qfill('2025'))} of it was used, and about {pct(grant('2024'))} of applications were granted. <b>What limits EPS use today is who can and does apply</b> (eligibility rules, the Korean recruitment test, the effort of hosting foreign workers), not the quota or the cap.", 22)}
 {foot("Ministry reply (Nov 30, 2026), items 4 and 5. Applications cover only plants that applied.")}""",
       [("Chart", '"The Ministry also gave us the manufacturing quota, in light blue, and the permits actually issued, in dark blue. Until 2019 the quota was used in full, so permits were rationed: that is the world our 2019 survey firms lived in. In 2024 and 2025 the quota was far from full."'),
@@ -338,7 +358,7 @@ write("dec8-fact-access", f"""{h2("Fact 4. Access was rationed in 2019; in 2024�
 
 # ------------------------------------------------------------------ 11. fact: hiring
 write("dec8-fact-hiring", f"""{h2("Fact 5. The smaller the plant, the harder it is to hire Korean manual workers")}
-{fig("fig_hiring_bars.png", 1664, 582, "Planned Korean hires left unfilled, by firm size, manual and core jobs")}
+{fig("fig_hiring_bars.png", 1664, 515, "Planned Korean hires left unfilled, by firm size, manual and core jobs")}
 {box("Manual jobs are much harder to fill than core jobs (managers, office staff), and much harder at small plants. This is the main reason a foreign worker is worth more to a small plant than to a large one.", 25)}
 {foot("KDI–World Bank EPS survey 2019, Q4: Korean workers planned vs hired last year; manual = production + elementary jobs, core = managers, professionals, clerical.")}""",
       [("Chart", f'"Our survey splits planned hiring by occupation. Small firms leave {pct(pe["1-5"]["unfilled_manual_aggregate"])} of their planned Korean manual hires unfilled; firms with more than 50 Korean workers about {pct(pe["51-plus"]["unfilled_manual_aggregate"])}. Core jobs, the light bars, are much easier to fill at every size."'),
@@ -346,7 +366,7 @@ write("dec8-fact-hiring", f"""{h2("Fact 5. The smaller the plant, the harder it 
 
 # ------------------------------------------------------------------ 12. fact: wages
 write("dec8-fact-wages", f"""{h2("Fact 6. Small plants do not pay Koreans more; the difficulty shows up as empty jobs")}
-{fig("fig_wage_ratio.png", 1664, 541, "Korean wage relative to EPS wage, by firm size")}
+{fig("fig_wage_ratio.png", 1664, 500, "Korean wage relative to EPS wage, by firm size")}
 {box("If small plants paid Koreans a premium, the ratio would be higher at small plants. It is flat. So the extra cost of a Korean manual worker at a small plant is not higher pay but <b>unfilled positions, recruiting effort and lost output</b>. We model it as a real cost.", 25)}
 {foot("KDI–World Bank EPS survey 2019, Q13: average monthly wage of Korean and EPS workers at each firm; median of the ratio within each size band.")}""",
       [("Chart", '"Korean workers earn about 12 percent more than EPS workers, and that gap is the same at every firm size."'),
