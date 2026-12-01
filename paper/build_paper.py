@@ -351,7 +351,7 @@ households. Finally, we vary $M$ under today's rules.
 We solve the model by value iteration on a grid of {320} points for core workers and {201} for manual work,
 with extra points just past every cap step so plants can bunch at the steps. Productivity uses 24 Pareto
 nodes for $x$ and 11 Tauchen nodes for $z$. The wage solves free entry and the eligible share (or $p$, $L$,
-$A$) solves the E-9 market condition, both by Brent's method. Section 7 shows the results are unchanged on a
+$A$) solves the E-9 market condition, both by Brent's method. Section 7.3 compares the results on a
 finer grid.
 """)
 
@@ -375,7 +375,7 @@ TLAB = dict(avg_size="Average plant size", share_small="Plants with 1–4 worker
             users_size="Workers at EPS firms", use_of_cap="Share of the 2019 cap used", eps_per_user_2019="E-9 workers per EPS plant, 2019",
             eps_per_user="E-9 workers per EPS plant, 2024", share_age_0_4="Plants aged 0–4 (untargeted)")
 free_rows = [["Parameter", "Value", "Most informative target"]] + [
-    [FREE_LAB[k], f"{P[k]:.3f}", TLAB.get(main_t.get(k), "[identification run]")] for k in CFG["free"]]
+    [FREE_LAB[k], f"{P[k]:.3f}", TLAB.get(main_t.get(k), "[identification run]") + (" (weakly identified; see Section 7.3)" if k == "lamA" and main_t else "")] for k in CFG["free"]]
 SRCT = dict(avg_size="Census 2024", share_small="Census 2024", share_50plus="Census 2024", exit_rate="Statistics Korea",
             users="Ministry ÷ census", eps_share_users="Lee, Peri, and Yang", users_size="Lee, Peri, and Yang",
             use_of_cap="EPS survey 2019", eps_per_user_2019="Ministry", eps_per_user="Ministry", share_age_0_4="Census 2024")
@@ -512,15 +512,40 @@ A_LAB = [("A1_redraw_3yr", "Eligibility redrawn every three years"), ("A3_eta_09
 arows = [["Alternative model assumption", "Equal limit", "Permit price", "Users at 2024 cap"]] + [
     [lab, pct(TR[k]["equal"], 3), pct(TR[k]["price"], 2), pct(TR[k]["at_cap_2024"], 1)] for k, lab in A_LAB if k in TR and "equal" in TR[k]]
 if ID and "jacobian" in ID:
+    import numpy as _np
+    TLOW = dict(use_of_cap="the share of the 2019 cap used", eps_per_user_2019="E-9 workers per EPS plant in 2019",
+                eps_per_user="E-9 workers per EPS plant in 2024", users_size="workers at EPS firms", eps_share_users="the E-9 share at EPS firms",
+                share_small="the share of plants with 1–4 workers", share_50plus="the share of plants with 50 or more workers",
+                exit_rate="the exit rate", avg_size="average plant size", users="the share of plants using EPS")
+    WLAB = dict(lamA="the weight of manual work in light plants, $\\lambda_A$")
     jac = ID["jacobian"]
-    sens = sorted(jac["price_sensitivity_per_10pct_target"].items(), key=lambda kv: -abs(kv[1]))[:3]
+    _P, _T = jac["params"], jac["targets"]
+    _G = _np.array(jac["G"])
+    _dP = _np.array([jac["d_price_dlogtheta"][k] for k in _P])
+    _sv, _vt = _np.linalg.svd(_G, full_matrices=False)[1:]
+    weak = _P[int(_np.argmax(_np.abs(_vt[-1])))]                      # parameter behind the smallest singular value
+    _keep = [i for i, k in enumerate(_P) if k != weak]
+    _G2, _dP2 = _G[:, _keep], _dP[_keep]
+    cond2 = _np.linalg.cond(_G2)
+    _s1 = -(_dP2 @ -_np.linalg.solve(_G2.T @ _G2, _G2.T)) * 0.01        # price gain per +1% in each target, weak parameter fixed
+    top = sorted(zip(_T, _s1), key=lambda kv: -abs(kv[1]))[:2]
+    weak_el = max(abs(x) for x in _G[:, _P.index(weak)])
     ident_text = (f"The Jacobian of the targets with respect to the free parameters has full rank ({jac['rank']} of "
-                  f"{len(jac['params'])}). Following Andrews, Gentzkow, and Shapiro (2017), the targets the permit-price gain "
-                  f"is most sensitive to are " + "; ".join(f"{TLAB.get(n, n)} ({100 * v:+.2f} percentage points per 10 percent change)"
-                                                          for n, v in sens) + ".")
+                  f"{len(_P)}), but its condition number is {jac['cond']:,.0f}. Almost all of this comes from one parameter, "
+                  f"{WLAB.get(weak, FREE_LAB[weak])}: a 1 percent change in it moves no target by more than {100 * weak_el * 0.01:.3f} percent, "
+                  f"and it does not affect the results (the derivative of the permit-price gain with respect to it is "
+                  f"{abs(jac['d_price_dlogtheta'][weak]):.5f}). With it held fixed, the condition number is {cond2:,.0f}. "
+                  f"Following Andrews, Gentzkow, and Shapiro (2017), the permit-price gain depends mainly on two targets, "
+                  + " and ".join(f"{TLOW.get(n, n)} ({f'{100 * v:+.2f}'.replace('-', '−')} percentage points per 1 percent increase)" for n, v in top)
+                  + ". The two pull in opposite directions: together they pin down how far below its cap the typical EPS firm "
+                  "stays, and through it the premium and the cost of using EPS. Errors that move both targets together largely "
+                  "cancel; errors that move one without the other change the gain a lot, which is why we report the gain as "
+                  "the range of the refitted alternatives in Table 7 rather than as a point.")
     g = ID.get("grid")
-    grid_text = (f" On a finer productivity grid the permit-price gain is {pct(g[1]['price'], 2)} and the equal limit "
-                 f"{pct(g[1]['equal'], 3)}, against {pct(g[0]['price'], 2)} and {pct(g[0]['equal'], 3)}." if g else "")
+    grid_text = (f" On a finer productivity grid ({g[1]['grid'].get('nx')} Pareto and {g[1]['grid'].get('nz')} Tauchen nodes) "
+                 f"the permit-price gain is {pct(g[1]['price'], 2)} instead of {pct(g[0]['price'], 2)}, and the equal limit "
+                 f"{pct(g[1]['equal'], 3)} instead of {pct(g[0]['equal'], 3)}: the baseline grid slightly understates the "
+                 f"access gain, and the equal-limit effect is within numerical error of zero." if g else "")
 else:
     ident_text, grid_text = TODO("ident_v10.json"), ""
 
