@@ -54,7 +54,7 @@ def pct(x, d=0, sign=False):
 
 def page(i, dark=False):
     return (f'<p style="position:absolute; right:128px; bottom:40px; width:160px; font-family:{SANS}; font-size:24px; '
-            f'text-align:right; color:{MUTED}">{PG[i]} / {TOTAL}</p>')
+            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">{PG[i]} / {TOTAL}</p>')
 
 
 def course():
@@ -183,13 +183,13 @@ surv_tot = SB["by_total_workers"]
 pe = PE["by_korean_workers"]
 
 # ------------------------------------------------------------------ 1. cover
-open(os.path.join(SL, "dec8-cover.html"), "w").write(f'''<section id="dec8-cover" data-transition="fade" style="background:#ffffff">
-<p style="position:absolute; top:120px; left:128px; width:1600px; font-family:{SANS}; font-size:30px; color:#000000">{COURSE}</p>
-<h1 style="position:absolute; top:200px; left:128px; width:1664px; font-family:{SERIF}; font-size:84px; font-weight:600; line-height:1.1; color:#000000">Who should get Korea's<br>guest workers?</h1>
-<p style="position:absolute; top:420px; left:128px; width:1664px; font-family:{SANS}; font-size:36px; line-height:1.4; color:#000000">Plant size, access and output under the Employment Permit System</p>
-<p style="position:absolute; top:520px; left:128px; width:1600px; padding-left:28px; border-left:6px solid {RUST}; font-family:{SERIF}; font-size:38px; line-height:1.3; color:#000000">Does tying EPS workers to plant size distort which plants operate and grow, and how much would output change if the same workers were allocated differently?</p>
-<p style="position:absolute; bottom:96px; left:128px; width:1664px; font-family:{SANS}; font-size:26px; line-height:1.5; color:#000000">Sara Ambre Chekroune · Yitang Donny Chen · Kim Mireu (Mimi) · Julian Henry Raymundo · Zachary Benjamin Yoo<br><span style="color:{MUTED}">Yonsei University GSIS · Kim Mireu (Mimi): ITFM, student ID 2025462112</span></p>
-{page("dec8-cover")}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '"Good afternoon. Korea brings in low-skilled foreign workers through the Employment Permit System. Our project asks a simple question: who should get those workers? In particular, does tying them to plant size, as the law does, cost the economy output?"')])}
+open(os.path.join(SL, "dec8-cover.html"), "w").write(f'''<section id="dec8-cover" data-transition="fade" style="background:#14213d">
+<p style="position:absolute; top:120px; left:128px; width:1600px; font-family:{SANS}; font-size:30px; color:#c9d1de">{COURSE}</p>
+<h1 style="position:absolute; top:200px; left:128px; width:1664px; font-family:{SERIF}; font-size:84px; font-weight:600; line-height:1.1; color:#f7f5f0">Who should get Korea's<br>guest workers?</h1>
+<p style="position:absolute; top:420px; left:128px; width:1664px; font-family:{SANS}; font-size:36px; line-height:1.4; color:#c9d1de">Plant size, access and output under the Employment Permit System</p>
+<p style="position:absolute; top:520px; left:128px; width:1600px; padding-left:28px; border-left:6px solid #e07a5f; font-family:{SERIF}; font-size:38px; line-height:1.3; color:#f7f5f0">Does tying EPS workers to plant size distort which plants operate and grow, and how much would output change if the same workers were allocated differently?</p>
+<p style="position:absolute; bottom:96px; left:128px; width:1664px; font-family:{SANS}; font-size:26px; line-height:1.5; color:#f7f5f0">Sara Ambre Chekroune · Yitang Donny Chen · Kim Mireu (Mimi) · Julian Henry Raymundo · Zachary Benjamin Yoo<br><span style="color:#c9d1de">Yonsei University GSIS · Kim Mireu (Mimi): ITFM, student ID 2025462112</span></p>
+{page("dec8-cover", dark=True)}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '"Good afternoon. Korea brings in low-skilled foreign workers through the Employment Permit System. Our project asks a simple question: who should get those workers? In particular, does tying them to plant size, as the law does, cost the economy output?"')])}
 </section>
 ''')
 
