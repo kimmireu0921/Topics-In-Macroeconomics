@@ -1,6 +1,6 @@
 """Dec 8 final presentation (draft): writes the slides into a deck folder from the v9 results and data files.
 Usage: build.py <deck root> <first page number>. Image URLs come from blobs.json. Every number is read from a file.
-Audience: people who do not know the topic. No presenter labels (to be decided by the team)."""
+Audience: people who do not know the topic. Presenters by part: PARTS below."""
 import json, os, sys
 
 ROOT, FIRST = sys.argv[1], int(sys.argv[2])
@@ -184,9 +184,23 @@ def scale_fonts(body, k):
     return _re.sub(r'<(\w+)([^>]*?)style="([^"]*)"', tag, body)
 
 
+PARTS = [("Julian", "dec8-cover"), ("Mimi", "dec8-data"), ("Benjamin", "dec8-model-map"), ("Sara", "dec8-params"),
+         ("Donny", "dec8-res-price")]                  # presenter of each part, from the slide where the part starts
+PRESENTER = {}
+for _n, (_name, _start) in enumerate(PARTS):
+    _end = PARTS[_n + 1][1] if _n + 1 < len(PARTS) else None
+    for _k in ORDER[ORDER.index(_start):ORDER.index(_end) if _end else None]:
+        PRESENTER[_k] = _name
+
+
+def presenter(i, dark=False):
+    return (f'<p style="position:absolute; top:56px; right:136px; width:480px; font-family:{SANS}; font-size:24px; font-weight:600; '
+            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">Presenter: {PRESENTER[i]}</p>')
+
+
 def write(i, body, blocks, on=None):
     band = on is not None
-    body = scale_fonts(body, SCALE.get(i, 1.0))
+    body = scale_fonts(body, SCALE.get(i, 1.0)) + presenter(i)
     html = (f'<section id="{i}" data-transition="fade" style="display:flex; flex-direction:column; gap:24px; padding:120px 128px {220 if band else 140}px; background:#ffffff">\n'
             f'{body}{eqs(on) if band else ""}{page(i)}{course()}{logo()}{notes(blocks, i)}\n</section>\n')
     open(os.path.join(SL, i + ".html"), "w").write(html)
@@ -230,8 +244,8 @@ open(os.path.join(SL, "dec8-cover.html"), "w").write(f'''<section id="dec8-cover
 <h1 style="position:absolute; top:200px; left:128px; width:1664px; font-family:{SERIF}; font-size:84px; font-weight:600; line-height:1.1; color:#f7f5f0">Who should get Korea's<br>guest workers?</h1>
 <p style="position:absolute; top:420px; left:128px; width:1664px; font-family:{SANS}; font-size:36px; line-height:1.4; color:#c9d1de">Plant size, access and output under the Employment Permit System</p>
 <p style="position:absolute; top:520px; left:128px; width:1600px; padding-left:28px; border-left:6px solid #e07a5f; font-family:{SERIF}; font-size:38px; line-height:1.3; color:#f7f5f0">Does tying EPS workers to plant size distort which plants operate and grow, and how much would output change if the same workers were allocated differently?</p>
-<p style="position:absolute; bottom:96px; left:128px; width:1664px; font-family:{SANS}; font-size:26px; line-height:1.5; color:#f7f5f0">Sara Ambre Chekroune · Yitang Donny Chen · Kim Mireu (Mimi) · Julian Henry Raymundo · Zachary Benjamin Yoo<br><span style="color:#c9d1de">Yonsei University GSIS · Kim Mireu (Mimi): ITFM, student ID 2025462112</span></p>
-<p style="position:absolute; bottom:40px; left:128px; width:1300px; font-family:{SANS}; font-size:16px; color:#9aa6b8">Photo: Banwol industrial complex, Ansan, December 1979 (KOGL Type 1, via Wikimedia Commons)</p>{page("dec8-cover", dark=True)}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '"Good afternoon. Korea brings in low-skilled foreign workers through the Employment Permit System. Our project asks a simple question: who should get those workers? In particular, does tying them to plant size, as the law does, cost the economy output?"')])}
+<p style="position:absolute; bottom:96px; left:128px; width:1664px; font-family:{SANS}; font-size:26px; line-height:1.5; color:#f7f5f0">Sara Ambre Chekroune · Yitang Donny Chen · Kim Mireu (Mimi) · Julian Henry Raymundo · Zachary Benjamin Yoo<br><span style="color:#c9d1de">Yonsei University GSIS</span></p>
+<p style="position:absolute; bottom:40px; left:128px; width:1300px; font-family:{SANS}; font-size:16px; color:#9aa6b8">Photo: Banwol industrial complex, Ansan, December 1979 (KOGL Type 1, via Wikimedia Commons)</p>{presenter("dec8-cover", dark=True)}{page("dec8-cover", dark=True)}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '"Good afternoon. Korea brings in low-skilled foreign workers through the Employment Permit System. Our project asks a simple question: who should get those workers? In particular, does tying them to plant size, as the law does, cost the economy output?"')])}
 </section>
 ''')
 
