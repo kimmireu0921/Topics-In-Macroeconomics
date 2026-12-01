@@ -90,6 +90,25 @@ for title, text, rows in SECTIONS:
     w("")
     w(verdict(title.split(".")[0]))
 
+# R: refitted robustness (recal_v10.py)
+RCP = os.path.join(HERE, "recal_v10.json")
+if os.path.exists(RCP):
+    RC = json.load(open(RCP))
+    RLAB = {"R_xi_0.22": "ξ = 0.22", "R_sigma_1.4": "σ = 1.4", "R_sigma_2.0": "σ = 2.0", "R_delta_0.003": "δ = 0.3%",
+            "R_gamma_ccdf": "γ from the census CCDF slope", "R_productivity_mid": "E-9 workers 86% as productive, full cost",
+            "R_productivity_low": "E-9 workers 74% as productive, full cost", "R_sig_e_0.05": "σ_ε = 0.05", "R_alpha_0.62": "α = 0.62",
+            "R_alpha_0.72": "α = 0.72", "R_no_ministry_targets": "Without the two Ministry targets", "R_rho_s_0.80": "ρ_s = 0.80",
+            "R_rho_s_0.95": "ρ_s = 0.95", "R_age_target": "Age share 0-4 targeted, ρ_s free"}
+    w("## R. Robustness with refitting\n")
+    w("Each row changes one outside parameter, target set or assumption and refits all free parameters to the same targets "
+      "(`recal_v10.py`), so the result reflects the change rather than a worse fit. These rows supersede section S.\n")
+    w("| Check | Fit loss (before refit) | Fit loss | Equal limit | Permit price | Users at 2024 cap |\n|---|---|---|---|---|---|")
+    w(f"| Baseline | | {B['loss']:.3f} | {100 * B['equal']:+.3f}% | {100 * B['price']:+.2f}% | {100 * B['at_cap_2024']:.1f}% |")
+    for k, v in RC.items():
+        w(f"| {RLAB.get(k, k)} | {v.get('loss_before_recal', float('nan')):.3f} | {v['loss']:.3f} | {100 * v['equal']:+.3f}% | "
+          f"{100 * v['price']:+.2f}% | {100 * v.get('at_cap_2024', float('nan')):.1f}% |")
+    w("\n" + verdict("R"))
+
 # A6: fixed cost and the cap-use tails
 w("## A6. The fixed cost of using EPS, and why no plant uses under 30% of its cap\n")
 w("Share of EPS users by share of the 2019 cap used (survey: 21% below 30%, 11% above 100%).\n")

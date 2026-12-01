@@ -43,13 +43,13 @@ for t in CFG["targets"]:
         continue
     rows.append((LAB[t["name"]], m / t["value"] - 1, t.get("weight", 0) > 0))
 rows = rows[::-1]
-fig, ax = plt.subplots(figsize=(15, 0.55 * len(rows) + 1.2))
+fig, ax = plt.subplots(figsize=(11, 0.46 * len(rows) + 1.1))
 ax.axvspan(-10, 10, color="#eef1f5", zorder=0)
 y = np.arange(len(rows))
 ax.barh(y, [100 * g for _, g, _ in rows], color=[BLUE if tg else MUTED for _, _, tg in rows], height=0.6)
 for yi, (_, g, _) in zip(y, rows):
     ax.text(100 * g + (1 if g >= 0 else -1), yi, f"{100 * g:+.0f}%".replace("-", "−"), va="center",
-            ha="left" if g >= 0 else "right", fontsize=13)
+            ha="left" if g >= 0 else "right", fontsize=15)
 ax.set_yticks(y, [r[0] for r in rows]); ax.axvline(0, color=INK, lw=1)
 lim = max(45, 100 * max(abs(g) for _, g, _ in rows) + 12)
 ax.set_xlim(-lim, lim); ax.set_xlabel("Model ÷ data − 1 (%)   ·   shaded: within ±10%"); ax.grid(axis="y", visible=False)
@@ -70,17 +70,17 @@ pts = [("Baseline", R["changes"]["price_vs_2024"]["net_Y"], R["changes"]["equal_
 pts += [(RL.get(k, k), v["price"], v["equal"], "recal") for k, v in RC.items()]
 pts += [(lab, TR[k]["price"], TR[k]["equal"], "model") for k, lab in TL.items() if k in TR and "price" in TR[k]]
 pts = pts[::-1]
-fig, (a, b) = plt.subplots(1, 2, figsize=(16, 0.42 * len(pts) + 1.4), sharey=True, gridspec_kw=dict(width_ratios=[1.5, 1]))
+fig, (a, b) = plt.subplots(1, 2, figsize=(11, 0.34 * len(pts) + 1.3), sharey=True, gridspec_kw=dict(width_ratios=[1.5, 1]))
 y = np.arange(len(pts))
 col = {"base": INK, "recal": BLUE, "model": ORANGE}
-for ax, j, title in ((a, 1, "Permit price: change in net output (%)"), (b, 2, "Equal limit: change in net output (%)")):
+for ax, j, title in ((a, 1, "Permit price: net output (%)"), (b, 2, "Equal limit: net output (%)")):
     ax.scatter([100 * p[j] for p in pts], y, c=[col[p[3]] for p in pts], s=70, zorder=3)
     ax.axvline(100 * pts[-1][j] if pts[-1][3] == "base" else 0, color=INK, lw=1, ls=":")
     ax.axvline(0, color=MUTED, lw=1)
-    ax.set_title(title, loc="left", fontsize=15); ax.grid(axis="y", visible=False)
-a.set_yticks(y, [p[0] for p in pts], fontsize=12.5)
+    ax.set_title(title, loc="left", fontsize=15.5); ax.grid(axis="y", visible=False)
+a.set_yticks(y, [p[0] for p in pts], fontsize=14.5)
 b.set_xlim(-0.5, 0.5)
 a.scatter([], [], c=BLUE, s=70, label="Parameters refit"); a.scatter([], [], c=ORANGE, s=70, label="Model assumption changed")
-fig.legend(loc="lower center", ncol=2, fontsize=12.5, bbox_to_anchor=(0.5, -0.01))
+fig.legend(loc="lower center", ncol=2, fontsize=14.5, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig("fig_robust.png"); plt.close(fig)
 print("figures written;", len(RC), "refit checks,", len([p for p in pts if p[3] == "model"]), "model checks")

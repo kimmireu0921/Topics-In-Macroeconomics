@@ -149,7 +149,7 @@ could use them, since the quota is no longer full.
 The size of the access gain rests on two inputs: the extra cost of hiring Korean manual workers, which we
 treat as a real cost because small plants report unfilled jobs rather than higher pay, and the productivity
 of E-9 workers relative to Koreans. The finding that the size link barely matters holds in every
-alternative we consider; the size of the access gain should be read as a range.
+alternative we consider; the size of the access gain should be read as a range{f", from {pct(min(v['price'] for v in RC.values()), 2)} to {pct(max(v['price'] for v in RC.values()), 2)} across our refitted alternatives" if RC else ""}.
 
 Our work is closest to Lee, Peri, and Yang (2026), who use the 2020–21 stop in E-9 inflows to show that
 firms more reliant on EPS workers were more likely to exit, and to Dong, Lee, and Yang (2024), who find that
@@ -501,9 +501,15 @@ if RC:
     rrows += [[REC_LAB.get(k, k), f"{v['loss']:.3f}", pct(v['equal'], 3), pct(v['price'], 2)] for k, v in RC.items()]
     rec_table = table(rrows) + "\n\n: Table 7. Robustness with recalibration."
     lo = min(v["price"] for v in RC.values()); hi = max(v["price"] for v in RC.values())
-    eqm = max(abs(v["equal"]) for v in RC.values())
+    eqm = max([abs(v["equal"]) for v in RC.values()] + [abs(eq24["net_Y"])])
+    worse = [(k, v["loss"]) for k, v in RC.items() if v["loss"] > 2 * loss]
+    WORSE_LAB = {"R_productivity_low": "the version with E-9 workers 74 percent as productive",
+                 "R_age_target": "the version that targets the age distribution", "R_xi_0.22": "the version with the flatter premium slope"}
     rec_text = (f"Across these alternatives the equal limit never moves net output by more than {pct(eqm, 2)}, while "
-                f"the permit-price gain ranges from {pct(lo, 2, True)} to {pct(hi, 2, True)}.")
+                f"the permit-price gain ranges from {pct(lo, 2, True)} to {pct(hi, 2, True)}. The gain is largest with a flatter "
+                f"premium schedule and smallest when E-9 workers are less productive."
+                + (" Most alternatives fit about as well as the baseline; " + " and ".join(f"{WORSE_LAB.get(k, k)} (loss {l:.3f})" for k, l in worse)
+                   + " fit clearly worse, so we put less weight on them." if worse else ""))
 else:
     rec_table, rec_text = TODO("recal_v10.json"), ""
 A_LAB = [("A1_redraw_3yr", "Eligibility redrawn every three years"), ("A3_eta_095", "Imperfect substitutes, η = 0.95"),
@@ -566,8 +572,9 @@ Table 8 relaxes assumptions of the model itself, holding the other parameters at
 redrawing eligibility over time, imperfect substitution between Korean and E-9 manual workers, cap uplifts,
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
-assumption matters most for the access gain: with E-9 workers 74 percent as productive as Koreans at their
-full cost, the gain falls to {pct(TR.get('A2_productivity_low', {}).get('price', float('nan')), 2)}. In the survey,
+assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
+full cost, the gain falls to {pct(TR.get('A2_productivity_low', {}).get('price', float('nan')), 2)} with the other parameters at their
+baseline values, and to {pct(RC.get('R_productivity_low', {}).get('price', float('nan')), 2) if RC else '[refit]'} when the model is refit to the same targets (Table 7). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 {table(arows)}

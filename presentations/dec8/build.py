@@ -474,8 +474,8 @@ write("dec8-experiments", f"""{kicker("Experiments")}{h2("Four ways to allocate 
 # ------------------------------------------------------------------ 20. parameters
 ext = CFG["external"]
 rows = [["Parameter", "Value", "How it is set"]]
-EXT_LAB = dict(alpha=("α (returns to scale)", "Earlier Hopenhayn calibration to the Korean plant-size distribution"),
-               rho_s=("ρ<sub>s</sub> (productivity persistence)", "Earlier Hopenhayn calibration to the Korean plant-size distribution"),
+EXT_LAB = dict(alpha=("α (returns to scale)", "Asturias, Hur, Kehoe and Ruhl (2023): one technology for the US, Chile and Korea"),
+               rho_s=("ρ<sub>s</sub> (productivity persistence)", "Held at our first calibration to Korean plant sizes; refit at 0.80 and 0.95"),
                beta=("β (discount factor)", "Standard annual value"), sig_e=("σ<sub>ε</sub>", "Smoothing of exit choices only"),
                rho=("ρ (core vs manual work)", "Elasticity of substitution 1.5: Ciccone and Peri (2005)"),
                xi=("ξ (extra cost falls with size)", "Survey: unfilled Korean manual hires fall with size (slope −0.50)"),
@@ -489,9 +489,9 @@ NT = sum(1 for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") 
 rows += [[", ".join(FREE_LAB.get(k, k) for k in CFG["free"]), f"{len(CFG['free'])} values", f"Chosen together to match the {NT} targets (next slide)"]]
 write("dec8-params", f"""{kicker("Calibration")}{h2("Parameters: set from outside, or chosen to match the data")}
 {table(rows, [26, 14, 60], 23)}
-{box(f"Four parameters that v8 chose freely are now set from data or the literature. The fixed cost of using EPS stays chosen: the survey's money costs are far too small to explain why the smallest plants do not use EPS, so we read most of it as management time and paperwork.", 23)}""",
+{box(f"Since v8, ρ, ξ, δ and γ are set from data or the literature instead of chosen, and ρ<sub>s</sub> is held fixed and varied in the robustness checks. The fixed cost of using EPS stays chosen: the survey's money costs are far too small to explain why the smallest plants do not use EPS, so we read most of it as management time and paperwork.", 23)}""",
       [("Table", '"Some parameters are set from outside; the rest are chosen together so the model matches Korean data."'),
-       ("Box", '"We are reducing the number of freely chosen parameters, so that each one is pinned down by a target or a source."')])
+       ("Box", '"We reduced the number of freely chosen parameters, so that each one is pinned down by a target or a source. Returns to scale come from Asturias, Hur, Kehoe and Ruhl, who estimate one technology for the US, Chile and Korea. Persistence we hold fixed, and we show the results do not depend on it."')])
 
 # ------------------------------------------------------------------ 21. fit
 lab = dict(avg_size=("Average plant size", 2), share_small=("Plants with 1–4 workers", "p"), share_50plus=("Plants with 50+ workers", "p"),
@@ -508,7 +508,7 @@ for t in CFG["targets"]:
     if t["name"] in lab and t["weight"] > 0:
         mv = get(B24 if t["caps"] == 2024 else B19, t["moment"])
         rows.append([lab[t["name"]][0], fmt(t["value"], lab[t["name"]][1]), fmt(mv, lab[t["name"]][1]), SRC_LAB.get(t["name"], t["source"].split(",")[0])])
-FIT_BODY = (row(col(fig("fig_fit.png", 1150, 556, "Model against data for every target"), "0 0 1150px"),
+FIT_BODY = (row(col(fig("fig_fit.png", 1150, 644, "Model against data for every target"), "0 0 1150px"),
                 col(box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. Gray: the share of young plants, "
                         "not targeted: the model has no growth with age, so it has too few young plants.", 23)))
             if "fig_fit.png" in BLOB else table(rows, [34, 11, 11, 44], 21))
@@ -596,16 +596,23 @@ B_ROWS = [("Baseline", "base"), ("ξ = 0.22 (survey, firms weighted equally)", "
 ok = [v for v in TR.values() if v and "error" not in v and v.get("equal") == v.get("equal") and v.get("price") == v.get("price") and "equal" in v]
 eq_max = max((abs(v["equal"]) for v in ok), default=float("nan"))
 pr_lo, pr_hi = min((v["price"] for v in ok), default=float("nan")), max((v["price"] for v in ok), default=float("nan"))
+if RC:   # with the refits in, the ranges cover exactly what the robustness chart shows: every refit, the six model checks and the baseline
+    _TLK = ["A1_redraw_3yr", "A3_eta_095", "A4_caps_x1.2_uplifts", "A4_caps_x0.5", "A5_quota_x0.5", "A5_quota_x2"]
+    ok = list(RC.values()) + [TR[k] for k in _TLK if k in TR and "price" in TR[k]] + [dict(price=price["net_Y"], equal=eq24["net_Y"])]
+    eq_max = max(abs(v["equal"]) for v in ok)
+    pr_lo, pr_hi = min(v["price"] for v in ok), max(v["price"] for v in ok)
+PROD_LOW = (RC.get("R_productivity_low") or TR["A2_productivity_low"])["price"]
 HEAD = ["Change (one at a time, others fixed)", "Permit price", "Equal limit", "Users at 2024 cap"]
 if RC and "fig_robust.png" in BLOB:
     rc_lo, rc_hi = min(v["price"] for v in RC.values()), max(v["price"] for v in RC.values())
     rc_eq = max(abs(v["equal"]) for v in RC.values())
-    write("dec8-robust-a", f"""{h2("Robustness: the size result holds everywhere; the price gain is a range")}
-{row(col(fig("fig_robust.png", 1060, 690, "Price gain and equal-limit change under every robustness check"), "0 0 1060px"),
-     col(box(f"<b>Equal limit:</b> never more than {pct(max(rc_eq, eq_max), 2)} of net output.<br><br><b>Permit price:</b> positive in every check, from {pct(min(rc_lo, pr_lo), 2, True)} to {pct(max(rc_hi, pr_hi), 2, True)}. It depends most on how productive E-9 workers are.", 24)))}
+    write("dec8-robust-a", f"""{h2("Robustness: the size link never matters; the price gain is a range")}
+{row(col(fig("fig_robust.png", 900, 690, "Price gain and equal-limit change under every robustness check"), "0 0 920px"),
+     col(box(f"<b>Equal limit:</b> never more than {pct(max(rc_eq, eq_max), 2)} of net output.<br><br><b>Permit price:</b> positive in every check, from {pct(min(rc_lo, pr_lo), 2, True)} to {pct(max(rc_hi, pr_hi), 2, True)}. It depends most on the premium slope and on how productive E-9 workers are.", 24)
+         + h3("Largest changes in the price gain") + bullets([f"{RC_LAB.get(k, k)}: {pct(RC[k]['price'], 2, True)}" for k in sorted(RC, key=lambda k: -abs(RC[k]['price'] - price['net_Y']))[:3]], 24)))}
 {foot("Blue: an outside parameter changed and all free parameters refit to the same targets. Orange: a model assumption changed, other parameters at baseline. Details: TESTS.md.")}""",
           [("Chart", f'"We changed every parameter we set from outside, refitting the model each time, and relaxed the main assumptions. The equal limit never moves net output by more than {pct(max(rc_eq, eq_max), 2)}: the size result holds everywhere."'),
-           ("Price", f'"The price gain is positive in every check, but its size moves, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. The biggest driver is EPS productivity: at 74 percent of a Korean worker, at their full cost, the gain nearly disappears. In the survey that is the first year only; after that firms rate them at 87 to 96 percent."')])
+           ("Price", f'"The price gain is positive in every check, but its size moves, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. The biggest drivers are the premium slope and EPS productivity: at 74 percent of a Korean worker, at their full cost, the gain falls to {pct(PROD_LOW, 2)}. In the survey that is the first year only; after that firms rate them at 87 to 96 percent."')])
     rc_rows = [["Check (all free parameters refit)", "Fit loss", "Permit price", "Equal limit"]] + [
         [RC_LAB.get(n, n), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)] for n, v in RC.items()]
     write("dec8-robust-b", f"""{h2("Robustness checks with refitting: the numbers")}
@@ -641,7 +648,7 @@ write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
        ("Box", '"The size of the gain depends on two things we discussed: that the Korean hiring difficulty is a real cost, and that EPS workers are nearly as productive as Koreans."')])
 write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data that would settle them")}
 {bullets([
-    f"<b>The price gain rests on two numbers</b>: the extra cost of Korean manual workers (its pattern is in the survey, its size is calibrated) and EPS productivity (at 74% of a Korean worker the gain falls to {pct(TR['A2_productivity_low']['price'], 2, True)})",
+    f"<b>The price gain rests on two numbers</b>: the extra cost of Korean manual workers (its pattern is in the survey, its size is calibrated) and EPS productivity (at 74% of a Korean worker the gain falls to {pct(PROD_LOW, 2, True)})",
     f"<b>EPS users rarely close in the model</b>; Lee, Peri and Yang find that exposed firms closed more often",
     "<b>Too few EPS firms far below their cap</b>: the fixed cost of using EPS keeps tiny users out",
     "<b>Eligibility is random</b>; in reality rules and the points system decide. Redrawing it over time changes little",
@@ -650,6 +657,7 @@ write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data th
       [("Bullets", '"We want to be clear about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model understates how fragile EPS firms are. Employment-insurance records by plant would settle most of these; the Ministry does not keep them as tables, so that is the natural next step."')])
 write("dec8-refs", f"""{h2("References")}
 {bullets([
+    "Asturias, J., Hur, S., Kehoe, T. J. and Ruhl, K. J. (2023). Firm entry and exit and aggregate growth. <i>American Economic Journal: Macroeconomics</i> 15(1)",
     "Ciccone, A. and Peri, G. (2005). Long-run substitutability between more and less educated workers: Evidence from U.S. states, 1950–1990. <i>Review of Economics and Statistics</i> 87(4)",
     "Dong, M., Lee, J. and Yang, H.-S. (2024). How does low-skilled immigration affect native wages? Evidence from Employment Permit System in Korea. <i>Oxford Economic Papers</i> 76(2)",
     "Garicano, L., Lelarge, C. and Van Reenen, J. (2016). Firm size distortions and the productivity distribution: Evidence from France. <i>American Economic Review</i> 106(11)",

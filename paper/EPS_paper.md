@@ -60,7 +60,7 @@ could use them, since the quota is no longer full.
 The size of the access gain rests on two inputs: the extra cost of hiring Korean manual workers, which we
 treat as a real cost because small plants report unfilled jobs rather than higher pay, and the productivity
 of E-9 workers relative to Koreans. The finding that the size link barely matters holds in every
-alternative we consider; the size of the access gain should be read as a range.
+alternative we consider; the size of the access gain should be read as a range, from 0.25% to 2.29% across our refitted alternatives.
 
 Our work is closest to Lee, Peri, and Yang (2026), who use the 2020–21 stop in E-9 inflows to show that
 firms more reliant on EPS workers were more likely to exit, and to Dong, Lee, and Yang (2024), who find that
@@ -397,9 +397,27 @@ only a larger quota. Figure 6 puts the experiments side by side.
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit (Table 7). We also refit the
 model without the two Ministry targets, at two other values of productivity persistence, and with the
-census age distribution as an additional target. 
+census age distribution as an additional target. Across these alternatives the equal limit never moves net output by more than 0.06%, while the permit-price gain ranges from +0.25% to +2.29%. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive. Most alternatives fit about as well as the baseline; the version with E-9 workers 74 percent as productive (loss 0.148) and the version that targets the age distribution (loss 0.298) fit clearly worse, so we put less weight on them.
 
-**[To be filled from recal_v10.json when the run finishes.]**
+| Alternative (all free parameters refit) | Fit loss | Equal limit | Permit price |
+|:---|---:|---:|---:|
+| Baseline | 0.060 | −0.064% | 0.72% |
+| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | −0.019% | 2.29% |
+| Elasticity core/manual 1.4 | 0.066 | −0.017% | 0.73% |
+| Elasticity core/manual 2.0 | 0.066 | −0.013% | 0.51% |
+| Exogenous exit δ = 0.3% | 0.071 | −0.030% | 0.68% |
+| Pareto tail from the census CCDF slope | 0.074 | 0.001% | 0.64% |
+| E-9 workers 86% as productive, full cost | 0.075 | −0.012% | 0.52% |
+| E-9 workers 74% as productive, full cost | 0.148 | 0.000% | 0.25% |
+| Exit taste shock σε = 0.05 | 0.061 | −0.053% | 0.83% |
+| Returns to scale α = 0.62 | 0.079 | 0.010% | 0.57% |
+| Returns to scale α = 0.72 | 0.069 | −0.004% | 1.32% |
+| Without the Ministry targets | 0.038 | 0.005% | 0.77% |
+| Persistence ρs = 0.80 | 0.071 | 0.003% | 0.73% |
+| Persistence ρs = 0.95 | 0.069 | −0.009% | 0.81% |
+| Age distribution targeted, ρs free | 0.298 | −0.018% | 0.63% |
+
+: Table 7. Robustness with recalibration.
 
 ## 7.2 Model assumptions
 
@@ -407,18 +425,19 @@ Table 8 relaxes assumptions of the model itself, holding the other parameters at
 redrawing eligibility over time, imperfect substitution between Korean and E-9 manual workers, cap uplifts,
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
-assumption matters most for the access gain: with E-9 workers 74 percent as productive as Koreans at their
-full cost, the gain falls to 0.05%. In the survey,
+assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
+full cost, the gain falls to 0.03% with the other parameters at their
+baseline values, and to 0.25% when the model is refit to the same targets (Table 7). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 | Alternative model assumption | Equal limit | Permit price | Users at 2024 cap |
 |:---|---:|---:|---:|
-| Eligibility redrawn every three years | −0.030% | 0.67% | 1.0% |
-| Imperfect substitutes, η = 0.95 | −0.039% | 0.65% | 1.6% |
-| Caps × 1.2 (industry and regional uplifts) | −0.078% | 0.70% | 0.7% |
-| Caps × 0.5 | 0.035% | 0.70% | 3.8% |
-| E-9 workforce × 0.5 | 0.003% | 0.47% | 1.5% |
-| E-9 workforce × 2 | −0.093% | 1.01% | 1.1% |
+| Eligibility redrawn every three years | −0.067% | 0.74% | 1.2% |
+| Imperfect substitutes, η = 0.95 | −0.032% | 0.70% | 1.7% |
+| Caps × 1.2 (industry and regional uplifts) | −0.022% | 0.78% | 0.7% |
+| Caps × 0.5 | 0.044% | 0.76% | 3.8% |
+| E-9 workforce × 0.5 | −0.011% | 0.33% | 1.0% |
+| E-9 workforce × 2 | −0.072% | 0.85% | 1.1% |
 
 : Table 8. Alternative model assumptions (other parameters at baseline).
 
