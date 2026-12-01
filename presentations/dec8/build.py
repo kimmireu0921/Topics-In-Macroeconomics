@@ -23,6 +23,14 @@ PER = lambda y: WK[y] / WP[y]
 FF = json.load(open(os.path.join(HERE, "figs_v9_facts.json")))
 TP = E + "tests_v9.json"
 TR = json.load(open(TP))["runs"] if os.path.exists(TP) else {}
+RCP = E + "recal_v10.json"
+RC = json.load(open(RCP)) if os.path.exists(RCP) else {}
+RC_LAB = {"R_xi_0.22": "Premium slope ξ = 0.22", "R_sigma_1.4": "Elasticity core/manual 1.4", "R_sigma_2.0": "Elasticity core/manual 2.0",
+          "R_delta_0.003": "Exogenous exit δ = 0.3%", "R_gamma_ccdf": "Pareto tail, census CCDF slope",
+          "R_productivity_mid": "E-9 workers 86% as productive, full cost", "R_productivity_low": "E-9 workers 74% as productive, full cost",
+          "R_sig_e_0.05": "Exit taste shock 0.05", "R_alpha_0.62": "Returns to scale 0.62", "R_alpha_0.72": "Returns to scale 0.72",
+          "R_no_ministry_targets": "Without the two Ministry targets", "R_rho_s_0.80": "Persistence ρ<sub>s</sub> = 0.80",
+          "R_rho_s_0.95": "Persistence ρ<sub>s</sub> = 0.95", "R_age_target": "Plant ages targeted, ρ<sub>s</sub> free"}
 D8N = [d for d in json.load(open(E + "tests_data.json"))["items"] if d.get("numbers")][0]["numbers"]
 P, C = R["params"], R["changes"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
@@ -500,8 +508,12 @@ for t in CFG["targets"]:
     if t["name"] in lab and t["weight"] > 0:
         mv = get(B24 if t["caps"] == 2024 else B19, t["moment"])
         rows.append([lab[t["name"]][0], fmt(t["value"], lab[t["name"]][1]), fmt(mv, lab[t["name"]][1]), SRC_LAB.get(t["name"], t["source"].split(",")[0])])
+FIT_BODY = (row(col(fig("fig_fit.png", 1150, 556, "Model against data for every target"), "0 0 1150px"),
+                col(box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. Gray: the share of young plants, "
+                        "not targeted: the model has no growth with age, so it has too few young plants.", 23)))
+            if "fig_fit.png" in BLOB else table(rows, [34, 11, 11, 44], 21))
 write("dec8-fit", f"""{kicker("Calibration")}{h2("The model matches Korean manufacturing")}
-{table(rows, [34, 11, 11, 44], 21)}
+{FIT_BODY}
 {foot("Census, exit and 2024 EPS targets under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang and 2019 EPS targets under the 2019 caps and workforce.")}""",
       [("Table", f'"{len(rows) - 1} targets: plant sizes and exit from the census and Statistics Korea, how many plants use EPS and how many E-9 workers each has from the Ministry, and how EPS firms look and how much of their cap they use from the survey and Lee, Peri and Yang. {len(CFG["free"])} parameters are chosen to match them."')])
 
@@ -585,16 +597,31 @@ ok = [v for v in TR.values() if v and "error" not in v and v.get("equal") == v.g
 eq_max = max((abs(v["equal"]) for v in ok), default=float("nan"))
 pr_lo, pr_hi = min((v["price"] for v in ok), default=float("nan")), max((v["price"] for v in ok), default=float("nan"))
 HEAD = ["Change (one at a time, others fixed)", "Permit price", "Equal limit", "Users at 2024 cap"]
-write("dec8-robust-a", f"""{kicker("Robustness")}{h2("Robustness 1: relaxing the model's assumptions")}
-{table([HEAD] + [trow(a, b) for a, b in A_ROWS], [52, 16, 16, 16], 21)}
-{foot("Change in net output against today under each assumption. Each row re-solves the economy; other parameters stay at the baseline. Details: TESTS.md in our repository.")}""",
-      [("Table", f'"We relaxed every assumption we flagged. The equal limit never moves output by more than {pct(eq_max, 2)}. Even with caps cut to a quarter, so that many more plants are at their cap, the size link barely matters."'),
-       ("Price", f'"The price gain is positive in every test, but its size moves. It nearly disappears, to {pct(TR['A2_productivity_low']['price'], 2)}, if EPS workers are only 74 percent as productive as Koreans at their full cost. In the survey that is the first year only; after that they reach 87 to 96 percent."')])
-write("dec8-robust-b", f"""{kicker("Robustness")}{h2("Robustness 2: the parameters we set from outside")}
-{table([HEAD] + [trow(a, b) for a, b in B_ROWS] + [["Extra Korean cost treated as pay, not a real cost", pct(C['price_premium_as_pay_vs_2024'], 2, True), "—", "—"]], [52, 16, 16, 16], 21)}
-{box(f"The size result holds in every case. The price gain is always positive but ranges from {pct(min(TR[k]['price'] for _, k in B_ROWS), 2)} to {pct(max(TR[k]['price'] for _, k in B_ROWS), 2)}: it is the one number to read as a range.", 23)}""",
-      [("Table", f'"Next, each parameter we set from data or the literature, at its alternative value. Again the equal limit barely moves output, never more than {pct(max(abs(TR[k]['equal']) for _, k in B_ROWS), 2)}."'),
-       ("Box", '"The price gain moves with the extra cost of Korean manual workers. If that cost were only higher pay, the gain would mostly disappear. Our survey evidence, that small plants do not pay Koreans more but cannot fill the jobs, is why we treat it as a real cost."')])
+if RC and "fig_robust.png" in BLOB:
+    rc_lo, rc_hi = min(v["price"] for v in RC.values()), max(v["price"] for v in RC.values())
+    rc_eq = max(abs(v["equal"]) for v in RC.values())
+    write("dec8-robust-a", f"""{h2("Robustness: the size result holds everywhere; the price gain is a range")}
+{row(col(fig("fig_robust.png", 1060, 690, "Price gain and equal-limit change under every robustness check"), "0 0 1060px"),
+     col(box(f"<b>Equal limit:</b> never more than {pct(max(rc_eq, eq_max), 2)} of net output.<br><br><b>Permit price:</b> positive in every check, from {pct(min(rc_lo, pr_lo), 2, True)} to {pct(max(rc_hi, pr_hi), 2, True)}. It depends most on how productive E-9 workers are.", 24)))}
+{foot("Blue: an outside parameter changed and all free parameters refit to the same targets. Orange: a model assumption changed, other parameters at baseline. Details: TESTS.md.")}""",
+          [("Chart", f'"We changed every parameter we set from outside, refitting the model each time, and relaxed the main assumptions. The equal limit never moves net output by more than {pct(max(rc_eq, eq_max), 2)}: the size result holds everywhere."'),
+           ("Price", f'"The price gain is positive in every check, but its size moves, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. The biggest driver is EPS productivity: at 74 percent of a Korean worker, at their full cost, the gain nearly disappears. In the survey that is the first year only; after that firms rate them at 87 to 96 percent."')])
+    rc_rows = [["Check (all free parameters refit)", "Fit loss", "Permit price", "Equal limit"]] + [
+        [RC_LAB.get(n, n), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)] for n, v in RC.items()]
+    write("dec8-robust-b", f"""{h2("Robustness checks with refitting: the numbers")}
+{table(rc_rows, [52, 14, 17, 17], 19)}""",
+          [("Table", '"The numbers behind the chart, for questions. The fit loss shows how well each refit matches the same targets."')])
+else:
+    write("dec8-robust-a", f"""{kicker("Robustness")}{h2("Robustness 1: relaxing the model's assumptions")}
+    {table([HEAD] + [trow(a, b) for a, b in A_ROWS], [52, 16, 16, 16], 21)}
+    {foot("Change in net output against today under each assumption. Each row re-solves the economy; other parameters stay at the baseline. Details: TESTS.md in our repository.")}""",
+          [("Table", f'"We relaxed every assumption we flagged. The equal limit never moves output by more than {pct(eq_max, 2)}. Even with caps cut to a quarter, so that many more plants are at their cap, the size link barely matters."'),
+           ("Price", f'"The price gain is positive in every test, but its size moves. It nearly disappears, to {pct(TR['A2_productivity_low']['price'], 2)}, if EPS workers are only 74 percent as productive as Koreans at their full cost. In the survey that is the first year only; after that they reach 87 to 96 percent."')])
+    write("dec8-robust-b", f"""{kicker("Robustness")}{h2("Robustness 2: the parameters we set from outside")}
+    {table([HEAD] + [trow(a, b) for a, b in B_ROWS] + [["Extra Korean cost treated as pay, not a real cost", pct(C['price_premium_as_pay_vs_2024'], 2, True), "—", "—"]], [52, 16, 16, 16], 21)}
+    {box(f"The size result holds in every case. The price gain is always positive but ranges from {pct(min(TR[k]['price'] for _, k in B_ROWS), 2)} to {pct(max(TR[k]['price'] for _, k in B_ROWS), 2)}: it is the one number to read as a range.", 23)}""",
+          [("Table", f'"Next, each parameter we set from data or the literature, at its alternative value. Again the equal limit barely moves output, never more than {pct(max(abs(TR[k]['equal']) for _, k in B_ROWS), 2)}."'),
+           ("Box", '"The price gain moves with the extra cost of Korean manual workers. If that cost were only higher pay, the gain would mostly disappear. Our survey evidence, that small plants do not pay Koreans more but cannot fill the jobs, is why we treat it as a real cost."')])
 
 # ------------------------------------------------------------------ 33-36 conclusion
 YF = lambda y: MIN["mfg_new_permits_issued"][y] / MIN["mfg_quota"][y]
