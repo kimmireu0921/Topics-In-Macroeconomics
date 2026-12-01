@@ -272,7 +272,7 @@ VARIANTS = {
     "S_sigma_1.4": dict(params=dict(rho=round(1 - 1 / 1.4, 4))),
     "S_sigma_2.0": dict(params=dict(rho=0.5)),
     "S_delta_0.003": dict(params=dict(delta=0.003)),
-    "S_gamma_5.05": dict(params=dict(gamma=round(1.556 / (1 - 0.6916), 3))),
+    "S_gamma_ccdf": dict(params=dict(gamma=round(1.556 / (1 - FIXED["alpha"]), 3))),
     "S_psi_x0.8": dict(params_scale=dict(psi=0.8)),
     "S_psi_x1.2": dict(params_scale=dict(psi=1.2)),
 }

@@ -45,6 +45,22 @@ def book(mod, r, regime="current"):
     d["share_small"] = float(mu[tot < 5].sum() / W)
     d["share_50plus"] = float(mu[tot >= 50].sum() / W)
     d["exit_rate"] = float(mu @ exit_p / W)
+    # ---- plant age [census-age]: cohort a has mass g_a, g_0 = entrants, g_a = (1 - delta) P' (stay * g_{a-1});
+    # summed over all ages the cohorts give the stationary distribution mu. Census age = year - founding year.
+    if "Me" in out:
+        n_age, w_age = np.zeros(10), np.zeros(10)
+        for B in out["blocks"]:
+            g = out["Me"] * B["share"] * mod.nu
+            tb = B["h"] + B["k"] + B["m"]
+            for a in range(10):
+                n_age[a] += g.sum()
+                w_age[a] += g @ tb
+                g = (1 - mod.delta) * (mod.P.T @ (B["stay"] * g))
+        d["share_age_0_4"] = float(n_age[:5].sum() / W)
+        d["share_age_5_9"] = float(n_age[5:].sum() / W)
+        d["share_age_0"] = float(n_age[0] / W)
+        d["rel_size_age_0_4"] = float(w_age[:5].sum() / n_age[:5].sum() / d["avg_size"])
+        d["rel_size_age_5_9"] = float(w_age[5:].sum() / n_age[5:].sum() / d["avg_size"])
     # ---- EPS use [moel-2], [census]
     d["users"] = float(mu[u].sum() / W)
     d["eps_share_workers"] = float(mu @ m / (mu @ tot))

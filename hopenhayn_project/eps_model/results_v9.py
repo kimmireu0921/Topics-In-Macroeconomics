@@ -27,7 +27,7 @@ H_BINS = [(0, 2), (2, 5), (5, 10), (10, 30), (30, 1e9)]
 def params():
     if PFILE:
         d = json.load(open(PFILE))
-        return dict({k: d[k] for k in NAMES}, **FIXED)
+        return dict({k: v for k, v in d.items() if k != "loss"}, **FIXED)
     return dict(start_params(), **FIXED)
 
 

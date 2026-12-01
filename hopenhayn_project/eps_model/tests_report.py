@@ -13,7 +13,7 @@ VERD = json.load(open(VP)) if os.path.exists(VP) else {}
 verdict = lambda k: f"**Verdict.** {VERD[k]}\n" if k in VERD else "**Verdict.** (to be written after the runs)\n"
 TG = META["targets"]
 LAB = dict(avg_size="Average plant size", share_small="Plants with 1-4 workers", share_50plus="Plants with 50+ workers",
-           exit_rate="Exit rate", users="Plants using EPS", eps_share_users="EPS share at EPS firms",
+           exit_rate="Exit rate", share_age_0_4="Plants aged 0-4 years", users="Plants using EPS", eps_share_users="EPS share at EPS firms",
            users_size="Workers at EPS firms", use_of_cap="Share of the cap used (2019)",
            eps_per_user_2019="E-9 workers per EPS plant (2019)", eps_per_user="E-9 workers per EPS plant (2024)")
 
@@ -77,7 +77,7 @@ SECTIONS = [
     ("S. Externally set parameters", "One at a time, the alternative value named, others fixed (not recalibrated).",
      [("S_xi_0.22", "ξ = 0.22 (survey, firms weighted equally)"), ("S_sigma_1.4", "σ = 1.4 (ρ = 0.286)"),
       ("S_sigma_2.0", "σ = 2.0 (ρ = 0.5)"), ("S_delta_0.003", "δ = 0.3% (2023 exit rate, 50+)"),
-      ("S_gamma_5.05", "γ = 5.05 (census tail from the CCDF slope)"),
+      ("S_gamma_ccdf", "γ from the census CCDF slope (ζ = 1.56)"),
       ("S_psi_x0.8", "ψ × 0.8 (smaller extra cost of Korean manual workers)"), ("S_psi_x1.2", "ψ × 1.2 (larger extra cost)")]),
 ]
 for title, text, rows in SECTIONS:
@@ -128,7 +128,7 @@ for d in EV["items"]:
         w(d["table"] + "\n")
     w(f"**Verdict.** {d['verdict']}\n")
 
-w("## Still waiting for Ministry data\n")
+w("## Not held by the Ministry (reply of November 30, 2026)\n")
 for d in EV["pending"]:
     w(f"- **{d['what']}** — {d['item']}. {d['why']}")
 w("")

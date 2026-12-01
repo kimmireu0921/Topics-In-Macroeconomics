@@ -43,6 +43,24 @@
    "source": "Statistics Korea, business demography 2025 (provisional), manufacturing exit rate 2024 (enterprises)"
   },
   {
+   "name": "share_age_0_4",
+   "moment": "share_age_0_4",
+   "caps": 2024,
+   "value": 0.265,
+   "weight": 1,
+   "status": "sourced",
+   "source": "MDIS business census 2024, manufacturing: plants founded 2020-2024 / plants with a founding year (440,821 of 509,467; bunching/census_age.py, census_age.json). 2019 census: 0.345."
+  },
+  {
+   "name": "rel_size_age_0_4",
+   "moment": "rel_size_age_0_4",
+   "caps": 2024,
+   "value": 0.601,
+   "weight": 0,
+   "status": "check",
+   "source": "MDIS business census 2024: average size of plants aged 0-4 / average size of all plants with a founding year (bunching/census_age.json). 2019 census: 0.637."
+  },
+  {
    "name": "users",
    "moment": "users",
    "caps": 2024,
@@ -225,14 +243,9 @@
  ],
  "external": {
   "alpha": {
-   "value": 0.6916,
-   "source": "Earlier Hopenhayn calibration to the Korean plant-size distribution",
-   "status": "set"
-  },
-  "rho_s": {
-   "value": 0.8975,
-   "source": "Earlier Hopenhayn calibration to the Korean plant-size distribution",
-   "status": "set"
+   "value": 0.67,
+   "status": "set",
+   "source": "Returns to scale 0.67 from Asturias, Hur, Kehoe and Ruhl (2023, AEJ: Macro), Table 4, who apply one technology to the US, Chile and Korea. Was 0.6916 up to v9, from the first (v2) calibration to the older targets."
   },
   "beta": {
    "value": 0.96,
@@ -260,9 +273,9 @@
    "source": "Statistics Korea, 기업생멸행정통계 (Oct 22, 2026 release), table 1.3: enterprises with 50+ workers, 210 exits in 2024p / 35,676 active, 0.6% (all industries; large plants exit only through delta in the model)"
   },
   "gamma": {
-   "value": 4.52,
+   "value": 4.221,
    "status": "set",
-   "source": "MDIS business census 2024, manufacturing plants with 50+ workers: Pareto tail of size zeta = 1.39 (censored MLE, 112 plants above 1,000 as censored); gamma = zeta / (1 - alpha)"
+   "source": "MDIS business census 2024, manufacturing plants with 50+ workers: Pareto tail of size zeta = 1.39 (censored MLE, 112 plants above 1,000 as censored); gamma = zeta / (1 - alpha) = 1.393 / 0.33"
   }
  },
  "free": [
@@ -274,7 +287,8 @@
   "cfB",
   "shB",
   "sigma_s",
-  "ce"
+  "ce",
+  "rho_s"
  ],
  "_todo_external": "Done Nov 25: rho, xi, delta, gamma set externally (sources above); cm kept free (see q21_cost_lower_bound). Free: cm, psi, lamA, cfA, lamB, cfB, shB, sigma_s, ce.",
  "q21_cost_lower_bound": {
@@ -286,5 +300,6 @@
   "eps_share_of_workers": 0.04423,
   "source": "180,335 E-9 workers in manufacturing at the end of 2019 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임4) / 4,077,317 manufacturing workers (MDIS business census 2019, bunching/census_targets.py 2019)",
   "status": "ministry"
- }
+ },
+ "_rho_s_note": "rho_s (persistence of the transitory productivity shock) is calibrated from v10, identified mainly by the age distribution of plants (share aged 0-4). Up to v9 it was fixed at 0.8975 from the first (v2) calibration, which had no source. No Korean plant-level estimate exists; estimates elsewhere range widely."
 }

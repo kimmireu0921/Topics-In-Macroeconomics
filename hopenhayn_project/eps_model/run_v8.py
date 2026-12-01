@@ -36,7 +36,7 @@ def build(p, M_=M, cap=cap_2024, e0=None, **grid):
     types = [dict(lam=p["lamA"], cf=p["cfA"], share=1 - p["shB"]),
              dict(lam=p["lamB"], cf=p["cfB"], share=p["shB"])]
     return EPSModelV8(types, e0=e0, eta=p.get("eta", 1.0), N=N, M=M_, rho=p["rho"], cm=p["cm"], psi=p["psi"], xi=p["xi"],
-                      sig_e=SIG_E, cap=cap, alpha=FIRM["alpha"], rho_s=FIRM["rho_s"],
+                      sig_e=SIG_E, cap=cap, alpha=p.get("alpha", FIRM["alpha"]), rho_s=p.get("rho_s", FIRM["rho_s"]),
                       sigma_s=p["sigma_s"], gamma=p["gamma"], ce=p["ce"], delta=p["delta"], **grid)
 
 

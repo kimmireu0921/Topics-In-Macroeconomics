@@ -98,9 +98,14 @@ items.append(dict(
           "| ρ (core vs manual) | 0.333 | Elasticity of substitution 1.5 between more and less educated workers, Ciccone and Peri (2005) |\n"
           "| ξ (premium falls with size) | 0.50 | Survey Q4 slope (D2) |\n"
           "| δ (exit floor) | 0.6% | Statistics Korea 기업생멸행정통계 (Oct 22, 2026), table 1.3: enterprises with 50+ workers, 210 exits in 2024 out of 35,676 |\n"
-          f"| γ (productivity tail) | 4.52 | Census 2024 size tail of plants with 50+ workers, ζ = {zeta:.2f} (censored maximum likelihood); γ = ζ / (1 − α) |"),
-    verdict=f"Each is now pinned by a source. Free parameters fall from 13 to 9, against 8 targets now and 13 once the Ministry data arrive. "
-            "The v8 calibration had chosen γ = 4.56 by itself, close to the census tail, which supports the earlier fit."))
+          f"| α (returns to scale) | 0.67 | Asturias, Hur, Kehoe and Ruhl (2023), Table 4: one technology for the US, Chile and Korea |\n"
+          f"| γ (productivity tail) | {zeta / 0.33:.2f} | Census 2024 size tail of plants with 50+ workers, ζ = {zeta:.2f} (censored maximum likelihood); γ = ζ / (1 − α) |\n"
+          "| β (discount factor) | 0.96 | Annual real interest rate of 4% |\n"
+          "| σ_ε (exit taste shock) | 0.1 | Smoothing only; 0.05 as robustness |"),
+    verdict=("Each is pinned by a source. Ten parameters are calibrated to eleven targets. α and the persistence of the transitory shock "
+             "were fixed up to v9 at values from the first model version (0.6916 and 0.8975), which had no source; from v10 α comes from "
+             "Asturias, Hur, Kehoe and Ruhl (2023) and the persistence is calibrated to the census age distribution of plants. "
+             "The v8 calibration had chosen γ = 4.56 by itself, close to the census tail."))
 
 # ---- D7 rationing and the quota: Ministry reply
 MIN = json.load(open(os.path.join(HERE, "..", "..", "data_requests", "ministry_response_2026-11-30.json")))
