@@ -28,13 +28,14 @@ P, C = R["params"], R["changes"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
 RUNS = R["runs"]
 
-ORDER = ["dec8-cover", "dec8-answer",
-         "dec8-shortage", "dec8-eps", "dec8-caps", "dec8-question", "dec8-approach",
+ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", "dec8-question",
          "dec8-data", "dec8-fact-users", "dec8-fact-capuse", "dec8-fact-2023", "dec8-fact-access", "dec8-fact-hiring", "dec8-fact-wages",
          "dec8-model-map", "dec8-model-prod", "dec8-model-premium", "dec8-model-rules", "dec8-model-plant", "dec8-model-eq", "dec8-experiments",
-         "dec8-params", "dec8-fit", "dec8-valid-hist", "dec8-valid-size", "dec8-valid-who",
-         "dec8-res-equal", "dec8-res-why", "dec8-res-tilt", "dec8-res-price", "dec8-res-mech", "dec8-res-quota", "dec8-res-summary", "dec8-robust-a", "dec8-robust-b",
-         "dec8-learn", "dec8-limits", "dec8-next", "dec8-refs"]
+         "dec8-params", "dec8-fit", "dec8-valid-hist", "dec8-res-equal", "dec8-res-why", "dec8-res-tilt",
+         "dec8-res-price", "dec8-res-quota", "dec8-res-summary", "dec8-robust-a", "dec8-policy", "dec8-limits", "dec8-refs",
+         # backup slides, for questions
+         "dec8-approach", "dec8-valid-size", "dec8-valid-who", "dec8-res-mech", "dec8-robust-b"]
+BACKUP = ORDER[ORDER.index("dec8-refs") + 1:]
 TOTAL = FIRST - 1 + len(ORDER)
 PG = {k: FIRST + i for i, k in enumerate(ORDER)}
 SERIF, SANS = "'Source Serif 4', Georgia, serif", "'IBM Plex Sans', Arial, sans-serif"
@@ -188,14 +189,16 @@ PARTS = [("Julian", "dec8-cover"), ("Mimi", "dec8-data"), ("Benjamin", "dec8-mod
          ("Donny", "dec8-res-price")]                  # presenter of each part, from the slide where the part starts
 PRESENTER = {}
 for _n, (_name, _start) in enumerate(PARTS):
-    _end = PARTS[_n + 1][1] if _n + 1 < len(PARTS) else None
-    for _k in ORDER[ORDER.index(_start):ORDER.index(_end) if _end else None]:
+    _end = ORDER.index(PARTS[_n + 1][1]) if _n + 1 < len(PARTS) else ORDER.index("dec8-refs") + 1
+    for _k in ORDER[ORDER.index(_start):_end]:
         PRESENTER[_k] = _name
+for _k in BACKUP:
+    PRESENTER[_k] = None
 
 
 def presenter(i, dark=False):
     return (f'<p style="position:absolute; top:56px; right:136px; width:480px; font-family:{SANS}; font-size:24px; font-weight:600; '
-            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">Presenter: {PRESENTER[i]}</p>')
+            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">{"Presenter: " + PRESENTER[i] if PRESENTER[i] else "Backup slide"}</p>')
 
 
 def write(i, body, blocks, on=None):
@@ -311,8 +314,8 @@ write("dec8-approach", f"""{kicker("Approach")}{h2("Four steps: facts, a model, 
 {table([["Step", "What we do", "Slides"],
         ["1. Facts", "Document who uses EPS, how much of their cap they use, what happened when caps rose, and how hard it is to hire Koreans", f"{PG['dec8-data']}–{PG['dec8-fact-wages']}"],
         ["2. Model", "Build a model of manufacturing plants that enter, hire, grow and exit, with the EPS rules", f"{PG['dec8-model-map']}–{PG['dec8-experiments']}"],
-        ["3. Calibration", "Choose parameters so the model matches Korean data, then check it on data it was not fitted to", f"{PG['dec8-params']}–{PG['dec8-valid-who']}"],
-        ["4. Experiments", "Keep the same EPS workers, change the rule; compare output and welfare", f"{PG['dec8-res-equal']}–{PG['dec8-robust-b']}"]], [16, 70, 14], 25)}""",
+        ["3. Calibration", "Choose parameters so the model matches Korean data, then check it on data it was not fitted to", f"{PG['dec8-params']}–{PG['dec8-valid-hist']}"],
+        ["4. Experiments", "Keep the same EPS workers, change the rule; compare output and welfare", f"{PG['dec8-res-equal']}–{PG['dec8-robust-a']}"]], [16, 70, 14], 25)}""",
       [("Table", '"We proceed in four steps. First, facts from the data. Second, a model built to match those facts. Third, we calibrate it to Korea and check it against things it was not fitted to. Fourth, we change the rule and compare."')])
 
 # ------------------------------------------------------------------ 8. data
@@ -594,29 +597,30 @@ write("dec8-robust-b", f"""{kicker("Robustness")}{h2("Robustness 2: the paramete
        ("Box", '"The price gain moves with the extra cost of Korean manual workers. If that cost were only higher pay, the gain would mostly disappear. Our survey evidence, that small plants do not pay Koreans more but cannot fill the jobs, is why we treat it as a real cost."')])
 
 # ------------------------------------------------------------------ 33-36 conclusion
-write("dec8-learn", f"""{kicker("Conclusion")}{h2("What we learn")}
+YF = lambda y: MIN["mfg_new_permits_issued"][y] / MIN["mfg_quota"][y]
+write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
+{row(col(h3("What we learn") + bullets([
+    f"<b>The size rule is not where output is lost.</b> Removing the link to size: {pct(eq24['net_Y'], 2)}; the best reshaping of the caps: {pct(tilt_best, 2, True)}. When caps rose 2.2–3× in 2023, E-9 workers per workplace rose {pct(PER('2024') / PER('2019') - 1)}",
+    f"<b>Access is.</b> Letting any plant buy permits: {pct(price['net_Y'], 2, True)} net output, {pct(price['welfare_korean'], 2, True)} Korean households' consumption, with the same E-9 workforce",
+    f"<b>Quantity matters, through access.</b> 25% more EPS workers: {pct(q125['net_Y'], 1, True)}; but the quota was only {pct(YF('2024'))} used in 2024 and {pct(YF('2025'))} in 2025"], 24)),
+     col(h3("For policy") + bullets([
+    "<b>Raising or reshaping caps is a weak lever</b>: few plants are at their cap",
+    "<b>Reform who can use EPS</b>: eligibility rules, the Korean-recruitment requirement, the points system and the paperwork",
+    "<b>A priced permit</b> (a levy or an auction, with the revenue returned) would send workers to the plants that value them most",
+    "<b>Say who loses</b>: under a price the smallest plants give up EPS workers to mid-sized plants"], 24)))}
+{box(f"The access gain rests on the extra cost of Korean manual workers being a real cost, not pay, and on EPS workers being nearly as productive as Koreans; across our tests it ranges from {pct(pr_lo, 2, True)} to {pct(pr_hi, 2, True)}. Welfare here leaves out the EPS workers themselves.", 23)}""",
+      [("Left", '"Three lessons. The size rule, which looked like the obvious distortion, is not where output is lost, and the 2023 cap increase is a natural check that agrees. Access is what matters. And more workers help, but only if more plants can actually use EPS, because the quota is no longer full."'),
+       ("Right", '"For policy, that means: changing caps will not do much. Reform should focus on who can use EPS. A priced permit is one way to send workers where they save the most, but it moves workers away from the smallest plants, and that has to be said openly."'),
+       ("Box", '"The size of the gain depends on two things we discussed: that the Korean hiring difficulty is a real cost, and that EPS workers are nearly as productive as Koreans."')])
+write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data that would settle them")}
 {bullets([
-    f"<b>The size-based cap is not where output is lost.</b> It rarely binds, in our model and in the data: when caps more than doubled in 2023, E-9 workers per EPS plant rose by less than a fifth. The best reshaping of the schedule we tried adds only {pct(tilt_best, 2)} of net output",
-    f"<b>Access is.</b> Letting any plant buy permits raises net output by about {pct(price['net_Y'], 1)}: workers move from large plants that can hire Koreans to mid-sized plants that cannot",
-    f"<b>The number of EPS workers in use matters most.</b> 25% more raise net output by about {pct(q125['net_Y'], 1)}; since the 2024 quota was not filled, that requires wider access, not only a larger quota",
-    "<b>For policy:</b> debates about EPS should focus on who can use it (eligibility rules, the recruitment test, the points system) more than on the size schedule"], 26)}""",
-      [("Bullets", '"Three lessons. The size rule, which looked like the obvious distortion, is not where output is lost; the 2023 reform is a natural check, and it agrees. Access is what matters: who can use EPS, and a price would send workers where they save the most. And more workers in use matter most of all, which today means wider access."')])
-write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations")}
-{bullets([
-    f"The price gain rests on two numbers: the extra cost of Korean manual workers (ψ; the survey shows its pattern, its size is calibrated) and EPS productivity (at 74% of a Korean worker the gain falls to {pct(TR['A2_productivity_low']['price'], 2)})",
-    f"EPS users rarely close in the model; Lee, Peri and Yang find exposed firms closed more often (slope 0.15; model {B19.get('slope_lpy', 0):.2f})",
-    "The model has too few EPS firms far below their cap: its fixed cost of using EPS keeps tiny users out",
-    "Eligibility is random; in reality the points system decides among applicants. Redrawing eligibility over time changes little",
-    "The Ministry does not hold EPS data by plant size, so 2024 cap use and exits of EPS users are not observed directly",
-    "EPS workers are outside the model: we count their wages but not their wider welfare"], 25)}""",
-      [("Bullets", '"We want to be clear about what the model leaves out. The most important for the numbers are the extra cost of hiring Korean manual workers and how productive EPS workers are. The most important for interpretation is that the model understates how fragile EPS firms are. And the Ministry could not give us data by plant size."')])
-write("dec8-next", f"""{kicker("Conclusion")}{h2("What would sharpen the answer")}
-{table([["Data", "What it would settle"],
-        ["Employment-insurance records of E-9 and Korean workers by plant (2019–2025)", "Cap use by plant size in 2024, and whether the 2023 cap increase reached plants at their cap"],
-        ["Exits of plants by E-9 status", "Whether EPS users really close less often than the model says"],
-        ["Applications and allocations by plant size", "Who is turned away, and so how access depends on size"],
-        ["Korean recruitment before applying, by plant size", "A direct measure of the extra cost of Korean manual workers"]], [45, 55], 24)}""",
-      [("Table", '"The Ministry told us it does not hold these tables. Employment-insurance records exist and would answer most of them; that is the natural next step."')])
+    f"<b>The price gain rests on two numbers</b>: the extra cost of Korean manual workers (its pattern is in the survey, its size is calibrated) and EPS productivity (at 74% of a Korean worker the gain falls to {pct(TR['A2_productivity_low']['price'], 2, True)})",
+    f"<b>EPS users rarely close in the model</b>; Lee, Peri and Yang find that exposed firms closed more often",
+    "<b>Too few EPS firms far below their cap</b>: the fixed cost of using EPS keeps tiny users out",
+    "<b>Eligibility is random</b>; in reality rules and the points system decide. Redrawing it over time changes little",
+    "<b>EPS workers are outside the model</b>: we count their wages, not their wider welfare",
+    "<b>Data that would settle these</b>: employment-insurance records of E-9 and Korean workers by plant, exits by E-9 status, and applications by plant size. The Ministry does not hold them in tables"], 25)}""",
+      [("Bullets", '"We want to be clear about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model understates how fragile EPS firms are. Employment-insurance records by plant would settle most of these; the Ministry does not keep them as tables, so that is the natural next step."')])
 write("dec8-refs", f"""{h2("References")}
 {bullets([
     "Ciccone, A. and Peri, G. (2005). Long-run substitutability between more and less educated workers: Evidence from U.S. states, 1950–1990. <i>Review of Economics and Statistics</i> 87(4)",
@@ -632,7 +636,7 @@ write("dec8-refs", f"""{h2("References")}
 import re as _re
 with open(os.path.join(HERE, "SCRIPT.md"), "w") as f:
     f.write("# Dec 8 talk: speaker script\n\nGenerated by `build.py` from the slide notes, so it always matches the slides. "
-            "Read it as a guide, not word for word. Who presents what is for the team to decide.\n")
+            "Read it as a guide, not word for word. Presenters: " + ", ".join(f"{n} from slide {PG[k]}" for n, k in PARTS) + f"; backup slides from {PG[BACKUP[0]]}.\n")
     for sid in ORDER:
         f.write(f"\n## Slide {PG[sid]}: {sid.replace('dec8-', '')}\n")
         for a, b in SCRIPT.get(sid, []):
