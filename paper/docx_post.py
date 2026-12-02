@@ -108,15 +108,22 @@ def main(path):
     th = rd("word/theme/theme1.xml")
     th = re.sub(r'(<a:(?:major|minor)Font>\s*<a:latin typeface=")[^"]*', r"\1Times New Roman", th)
     wr("word/theme/theme1.xml", th)
-    for p in ("word/footnotes.xml",):
-        if os.path.exists(os.path.join(tmp, p)):
-            wr(p, fonts(rd(p)))
     # links: dark blue, no underline, as in a typeset paper
     st = rd("word/styles.xml")
     st = re.sub(r'(w:styleId="Hyperlink".*?<w:rPr>).*?(</w:rPr>)', r'\1<w:color w:val="1F4E9A" />\2', st, count=1, flags=re.S)
     wr("word/styles.xml", st)
 
     doc = fonts(rd("word/document.xml"))
+    # the acknowledgment footnote on the title is marked with an asterisk, as in economics journals
+    title = re.search(r'<w:pStyle w:val="Title" />.*?</w:p>', doc, flags=re.S)
+    tn = re.search(r'<w:footnoteReference w:id="(\d+)" />', title.group(0)) if title else None
+    if tn:
+        fid = tn.group(1)
+        doc = doc.replace(f'<w:footnoteReference w:id="{fid}" />',
+                          f'<w:footnoteReference w:customMarkFollows="1" w:id="{fid}" /><w:t>*</w:t>', 1)
+        fn = fonts(rd("word/footnotes.xml"))
+        fn = re.sub(rf'(<w:footnote w:id="{fid}">.*?)<w:footnoteRef />', r"\1<w:t>*</w:t>", fn, count=1, flags=re.S)
+        wr("word/footnotes.xml", fn)
     doc, ncap = tables(doc)
 
     # header (watermark) and footer (page n / N)
