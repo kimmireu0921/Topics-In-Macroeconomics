@@ -4,7 +4,9 @@ Group project repository for ISA6327 Topics in Macroeconomics at Yonsei Universi
 
 **Team:** Sara Ambre Chekroune · Yitang Donny Chen · Mireu Kim · Julian Henry Raymundo · Zachary Benjamin Yoo
 
-**Project:** *Who Gets the Guest Workers? Size-Dependent Allocation in Korea’s Employment Permit System and Manufacturing Productivity.*
+**Paper:** *Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System* (`paper/EPS_paper.docx`, December 15, 2026).
+
+**Replication: see [`REPLICATION.md`](REPLICATION.md)** for the steps and the file behind each table and figure.
 
 **Start here: [`PROJECT_LOG.md`](PROJECT_LOG.md)** — day-by-day record of what we did, the results, and what they mean.
 
@@ -38,14 +40,13 @@ the MDIS microdata (licensed; see `PROJECT_LOG.md` for where it is stored).
 
 ## Running the code
 
-Requires Python 3 with NumPy and SciPy:
+Requires Python 3 with NumPy, SciPy, pandas and Matplotlib. The paper's results: see [`REPLICATION.md`](REPLICATION.md).
+The earlier ladder exercises:
 
 ```
-pip install -r course_exercises/aiyagari_replication/requirements.txt
 python3 hopenhayn_project/rung1_hopenhayn/run_rung1.py
 python3 hopenhayn_project/ahkr_model/run_rung2_3.py
 python3 hopenhayn_project/ahkr_model/run_rung4.py
-cd hopenhayn_project/eps_model && python3 run_eps.py eps_results_recal.json recal 150   # ~1.5 h
 ```
 
 ## AI use

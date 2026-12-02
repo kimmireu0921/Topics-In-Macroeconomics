@@ -648,8 +648,15 @@ EPS should focus on who can use the program rather than on the size schedule.
 **Computation.** Plants choose core and manual workers on a grid; for each grid point the largest feasible
 number of E-9 workers under the cap is computed once. Values are found by value iteration and the stationary
 distribution by iterating the law of motion. The free-entry condition pins down the wage and the E-9 market
-condition pins down $e$ (or $p$, $L$, $A$); both are solved by Brent's method. The code and the scripts that
-build every moment from the census and survey are in the project repository; the microdata are not.
+condition pins down $e$ (or $p$, $L$, $A$); both are solved by Brent's method. 
+
+**Replication package.** All code and data we are permitted to share are at
+<https://github.com/kimmireu0921/Topics-In-Macroeconomics>; `REPLICATION.md` lists the steps and the file behind
+each table and figure. The repository contains the model, the calibration and every experiment, the scripts that
+compute each target from the census and the survey, the Ministry's reply as data and in English translation, and the
+scripts that build every table and figure in this paper. The MDIS census and the EPS survey microdata cannot be
+redistributed; the repository includes the aggregates computed from them, so every step after the data step runs
+without the microdata.
 
 # References
 
