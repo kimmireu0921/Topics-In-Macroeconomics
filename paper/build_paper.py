@@ -76,6 +76,35 @@ def fig(name, caption, width="6.3in"):
     return f"![{caption}]({os.path.join(FIG, name)}){{#{fid} width={width}}}"
 
 
+def house_style(text):
+    """Conventions of AEA journals, as in Asturias, Hur, Kehoe, and Ruhl (2023): "percent" spelled out in the text
+    (the % sign stays in table cells), subsection numbers followed by a period, table captions as "Table N:" with the
+    source moved into a note under the table."""
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        h = re.match(r"^(##+) (\d+\.\d+) (.*)$", line)
+        if h:
+            out.append(f"{h.group(1)} {h.group(2)}. {h.group(3)}"); i += 1; continue
+        if re.match(r"^: Table \d+\.", line):
+            block = [line]
+            while i + 1 < len(lines) and lines[i + 1].strip():
+                i += 1; block.append(lines[i])
+            cap = re.sub(r"^: Table (\d+)\.", r": Table \1:", " ".join(block))
+            cap, _, src = cap.partition(" Source: ")
+            out.append(_prose(cap))
+            if src:
+                out += ["", '::: {custom-style="Table Note"}', "Source: " + _prose(src), ":::"]
+            i += 1; continue
+        out.append(line if line.startswith("|") else _prose(line))
+        i += 1
+    return "\n".join(out)
+
+
+def _prose(line):
+    return re.sub(r"(\d)\s?%", r"\1 percent", line)
+
+
 def crossref(text):
     """Headings get ids (#sec7, #sec7-3); every "Section N", "Figure N" and "Table N" in the text links to its target."""
     out = []
@@ -117,17 +146,19 @@ title: "Who Should Get Korea's Guest Workers? Plant Size, Access, and Output und
 author: "Sara Ambre Chekroune, Yitang Donny Chen, Mireu Kim, Julian Henry Raymundo, and Zachary Benjamin Yoo"
 date: "December 15, 2026"
 abstract: |
-  Korea admits low-skilled foreign workers through the Employment Permit System (EPS). An eligible
-  manufacturer may employ them only up to a legal cap that rises with its number of insured Korean
-  workers, a size-dependent rule of the kind that can keep unproductive plants small or alive. Using
-  the 2024 business census, a firm survey of EPS users and new administrative data from the Ministry
-  of Employment and Labor, we document that most EPS firms are far below their cap, that a 2023 reform
-  that raised caps 2.2 to 3 times barely changed E-9 employment per workplace, and that the quota went
-  unfilled in 2024 and 2025. We build a Hopenhayn (1992) model of manufacturing plants with the EPS rules
-  and calibrate it to these facts. Removing the link between the cap and plant size changes net output
-  by {pct(eq24['net_Y'], 2)}. Giving access to any plant willing to pay a permit price, with the same number of
-  foreign workers, raises net output by {pct(price['net_Y'], 2)}. Who can use EPS matters far more than how
-  the cap depends on size.
+  Korea's Employment Permit System (EPS) lets an eligible manufacturer employ foreign workers only up to
+  a cap that rises with its number of Korean workers, a size-dependent rule of the kind that can distort
+  which plants operate and how large they grow. Using the 2024 business census, a survey of EPS firms,
+  and new administrative data, we find that most EPS firms are far below their cap and that a 2023
+  reform that more than doubled the caps barely changed foreign employment per workplace. We build a
+  Hopenhayn (1992) model with the EPS rules and calibrate it to these facts. Removing the link between
+  the cap and plant size changes net output by {pct(eq24['net_Y'], 2)}; giving access to any plant willing to pay a
+  permit price, with the same number of foreign workers, raises it by {pct(price['net_Y'], 2)}. Who can use the
+  EPS matters far more than how the cap depends on size.
+
+  *Keywords:* guest workers, Employment Permit System, size-dependent policies, misallocation, firm dynamics
+
+  *JEL codes:* D24, F22, J61, L25
 ---
 """)
 
@@ -660,42 +691,42 @@ without the microdata.
 
 # References
 
-Andrews, I., M. Gentzkow, and J. M. Shapiro (2017). Measuring the sensitivity of parameter estimates to
-estimation moments. *Quarterly Journal of Economics* 132(4), 1553–1592.
+Andrews, I., M. Gentzkow, and J. M. Shapiro. 2017. "Measuring the Sensitivity of Parameter Estimates to
+Estimation Moments." *Quarterly Journal of Economics* 132 (4): 1553–92.
 
-Asturias, J., S. Hur, T. J. Kehoe, and K. J. Ruhl (2023). Firm entry and exit and aggregate growth.
-*American Economic Journal: Macroeconomics* 15(1), 48–105.
+Asturias, J., S. Hur, T. J. Kehoe, and K. J. Ruhl. 2023. "Firm Entry and Exit and Aggregate Growth."
+*American Economic Journal: Macroeconomics* 15 (1): 48–105.
 
-Cheremukhin, A., S. Hur, R. Mau, K. Mertens, A. W. Richter, and X. Zhou (2025). The postpandemic U.S.
-immigration surge: New facts and inflationary implications. Federal Reserve Bank of Dallas Working Paper
-2407 (revised September 2025).
+Cheremukhin, A., S. Hur, R. Mau, K. Mertens, A. W. Richter, and X. Zhou. 2025. "The Postpandemic U.S.
+Immigration Surge: New Facts and Inflationary Implications." Working Paper 2407, Federal Reserve Bank of
+Dallas (revised September 2025).
 
-Ciccone, A., and G. Peri (2005). Long-run substitutability between more and less educated workers:
-Evidence from U.S. states, 1950–1990. *Review of Economics and Statistics* 87(4), 652–663.
+Ciccone, A., and G. Peri. 2005. "Long-Run Substitutability between More and Less Educated Workers:
+Evidence from U.S. States, 1950–1990." *Review of Economics and Statistics* 87 (4): 652–63.
 
-Dong, M., J. Lee, and H.-S. Yang (2024). How does low-skilled immigration affect native wages? Evidence
-from Employment Permit System in Korea. *Oxford Economic Papers* 76(2), 433–450.
+Dong, M., J. Lee, and H.-S. Yang. 2024. "How Does Low-Skilled Immigration Affect Native Wages? Evidence
+from Employment Permit System in Korea." *Oxford Economic Papers* 76 (2): 433–50.
 
-Garicano, L., C. Lelarge, and J. Van Reenen (2016). Firm size distortions and the productivity
-distribution: Evidence from France. *American Economic Review* 106(11), 3439–3479.
+Garicano, L., C. Lelarge, and J. Van Reenen. 2016. "Firm Size Distortions and the Productivity
+Distribution: Evidence from France." *American Economic Review* 106 (11): 3439–79.
 
-Guner, N., G. Ventura, and Y. Xu (2008). Macroeconomic implications of size-dependent policies.
-*Review of Economic Dynamics* 11(4), 721–744.
+Guner, N., G. Ventura, and Y. Xu. 2008. "Macroeconomic Implications of Size-Dependent Policies."
+*Review of Economic Dynamics* 11 (4): 721–44.
 
-Hopenhayn, H. A. (1992). Entry, exit, and firm dynamics in long run equilibrium. *Econometrica* 60(5),
-1127–1150.
+Hopenhayn, H. A. 1992. "Entry, Exit, and Firm Dynamics in Long Run Equilibrium." *Econometrica* 60 (5):
+1127–50.
 
-Hopenhayn, H. A., and R. Rogerson (1993). Job turnover and policy evaluation: A general equilibrium
-analysis. *Journal of Political Economy* 101(5), 915–938.
+Hopenhayn, H. A., and R. Rogerson. 1993. "Job Turnover and Policy Evaluation: A General Equilibrium
+Analysis." *Journal of Political Economy* 101 (5): 915–38.
 
-Hsieh, C.-T., and P. J. Klenow (2009). Misallocation and manufacturing TFP in China and India.
-*Quarterly Journal of Economics* 124(4), 1403–1448.
+Hsieh, C.-T., and P. J. Klenow. 2009. "Misallocation and Manufacturing TFP in China and India."
+*Quarterly Journal of Economics* 124 (4): 1403–48.
 
-Lee, J., G. Peri, and H.-S. Yang (2026). The effects of a sudden stop in low-skilled immigration:
-Evidence from Korea's guest worker program. NBER Working Paper 34927.
+Lee, J., G. Peri, and H.-S. Yang. 2026. "The Effects of a Sudden Stop in Low-Skilled Immigration:
+Evidence from Korea's Guest Worker Program." Working Paper 34927, National Bureau of Economic Research.
 
-Restuccia, D., and R. Rogerson (2008). Policy distortions and aggregate productivity with heterogeneous
-establishments. *Review of Economic Dynamics* 11(4), 707–720.
+Restuccia, D., and R. Rogerson. 2008. "Policy Distortions and Aggregate Productivity with Heterogeneous
+Establishments." *Review of Economic Dynamics* 11 (4): 707–20.
 
 **Data.** MDIS business census (전국사업체조사) 2024; KDI–World Bank EPS survey 2019; Ministry of Employment
 and Labor, reply to our disclosure request (November 30, 2026); Statistics Korea, business demography
@@ -703,7 +734,7 @@ and Labor, reply to our disclosure request (November 30, 2026); Statistics Korea
 establishments (직종별사업체노동력조사), first half of 2026.
 """)
 
-text = crossref("\n".join(md))
+text = house_style(crossref("\n".join(md)))
 out_md = os.path.join(HERE, "EPS_paper.md")
 open(out_md, "w").write(text)
 ref = os.path.join(HERE, "reference.docx")

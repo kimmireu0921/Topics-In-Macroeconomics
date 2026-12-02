@@ -86,7 +86,7 @@ def tables(doc):
     n = [0]
 
     def cap(m):
-        num = re.search(r"<w:t[^>]*>\s*Table (\d+)\.", m.group(0))
+        num = re.search(r"<w:t[^>]*>\s*Table (\d+)[.:]", m.group(0))
         if not num:
             return m.group(0)
         n[0] += 1
@@ -108,6 +108,13 @@ def main(path):
     th = rd("word/theme/theme1.xml")
     th = re.sub(r'(<a:(?:major|minor)Font>\s*<a:latin typeface=")[^"]*', r"\1Times New Roman", th)
     wr("word/theme/theme1.xml", th)
+    # notes under tables ("Source: ..."): 9 pt, small gap above, as in AHKR's "Notes:" lines
+    st = rd("word/styles.xml")
+    st = re.sub(r'(<w:style [^>]*w:styleId="TableNote"[^>]*>.*?)(</w:style>)',
+                lambda m: re.sub(r"<w:pPr>.*?</w:pPr>|<w:rPr>.*?</w:rPr>", "", m.group(1), flags=re.S)
+                + '<w:pPr><w:spacing w:before="60" w:after="200" /></w:pPr><w:rPr><w:sz w:val="18" /></w:rPr>' + m.group(2),
+                st, count=1, flags=re.S)
+    wr("word/styles.xml", st)
     # links: dark blue, no underline, as in a typeset paper
     st = rd("word/styles.xml")
     st = re.sub(r'(w:styleId="Hyperlink".*?<w:rPr>).*?(</w:rPr>)', r'\1<w:color w:val="1F4E9A" />\2', st, count=1, flags=re.S)
