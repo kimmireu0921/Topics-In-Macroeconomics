@@ -16,7 +16,7 @@ abstract: |
   the cap depends on size.
 ---
 
-# 1. Introduction
+# 1. Introduction {#sec1}
 
 Korea's manufacturers, especially small ones, have trouble hiring Korean workers for manual jobs. Since
 2004 the Employment Permit System (EPS) has filled part of that gap with foreign workers on E-9 visas. At the
@@ -73,11 +73,11 @@ Lelarge, and Van Reenen 2016). Relative to the macroeconomic literature on immig
 Cheremukhin et al. 2025), we study how foreign workers are allocated across plants rather than how many
 arrive.
 
-Section 2 describes the EPS. Section 3 presents the data and the facts. Section 4 lays out the model, and
-Section 5 its calibration. Section 6 reports the experiments, Section 7 the robustness checks, and Section 8
-discusses policy implications and limitations. Section 9 concludes.
+[Section 2](#sec2) describes the EPS. [Section 3](#sec3) presents the data and the facts. [Section 4](#sec4) lays out the model, and
+[Section 5](#sec5) its calibration. [Section 6](#sec6) reports the experiments, [Section 7](#sec7) the robustness checks, and [Section 8](#sec8)
+discusses policy implications and limitations. [Section 9](#sec9) concludes.
 
-# 2. The Employment Permit System
+# 2. The Employment Permit System {#sec2}
 
 The EPS admits low-skilled foreign workers on E-9 visas for fixed-term contracts. The government sets a
 yearly quota by sector. Plants apply for permits, applications are ranked by a points system, and workers
@@ -87,7 +87,7 @@ first try to recruit Korean workers, and only plants below a size threshold (few
 manufacturing, or small capital) are eligible.
 
 An eligible plant may employ E-9 workers only up to a cap that depends on its number of insured Korean
-workers $n$. Table 1 shows the base schedules. Until September 2022 the cap rose in steps from 5 to 30 for
+workers $n$. [Table 1](#tbl1) shows the base schedules. Until September 2022 the cap rose in steps from 5 to 30 for
 eligible plants; since September 2023 a plant with up to 10 Korean workers may employ $n + 10$, a plant
 with 11 to 50 may employ $\min(30, 2n)$, and the cap rises to 60 for the largest eligible plants. Caps are
 20 percent higher in listed industries and outside the capital area, and the two uplifts stack. The cap
@@ -95,7 +95,7 @@ favors small plants: it allows 3 E-9 workers per Korean worker at a plant with 5
 4 at a plant with 200.
 
 | Insured Korean workers | 1–5 | 6–10 | 11–30 | 31–50 | 51–100 | 101–150 | 151–200 | 201–299 |
-|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+|:----------------------|----------:|----------:|-----------:|----------:|----------:|----------:|----------:|----------:|
 | Until Sept. 2022 | 5 | 7 | 10 | 12 | 15 | 20 | 25 | 30 |
 | From Sept. 2023 | n + 10 | n + 10 | min(30, 2n) | 30 | 35 | 40 | 50 | 60 |
 
@@ -103,11 +103,11 @@ favors small plants: it allows 3 E-9 workers per Korean worker at a plant with 5
 reply to our disclosure request (November 30, 2026), annex 1. Between September 2022 and September 2023 an
 intermediate schedule applied.
 
-E-9 workers are concentrated around Seoul and in the industrial southeast (Figure A1 in the appendix shows
+E-9 workers are concentrated around Seoul and in the industrial southeast ([Figure A1](#figA1) in the appendix shows
 workplaces with E-9 workers by region): Gyeonggi Province alone had 22,128 of the
 59,669 such workplaces across all industries at the end of 2025.
 
-# 3. Data and Facts
+# 3. Data and Facts {#sec3}
 
 We use five sources. The **2024 business census** (MDIS) covers all 509,467 manufacturing plants and
 gives the size distribution; masked headcounts are imputed within their reported bands. The **KDI–World
@@ -128,13 +128,13 @@ make up 52% of their workforce, against
 
 **Fact 2. Most EPS firms are below their legal cap.** In the survey the median EPS firm uses
 60% of its 2019 cap and the mean is 62.4%; 18% are at
-or above it (Figure 1). Most of those above it are legal: 78%
+or above it ([Figure 1](#fig1)). Most of those above it are legal: 78%
 lie within the industry and regional uplifts. Yet 44% of firms say they would
 hire more E-9 workers if they could, and firms below half their cap want more almost as often
 (41%) as firms at or above it
 (50%). Something other than the cap limits most firms.
 
-**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** Figure 2 plots
+**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** [Figure 2](#fig2) plots
 the cap for plants with 1 to 50 Korean workers against E-9 workers per manufacturing workplace. The caps
 rose 2.2 to 3 times; E-9 workers per workplace rose from 4.58 in 2019 to 5.39 in
 2024 (+18%). Permits last about three years, so the stock adjusts
@@ -143,7 +143,7 @@ slowly, but a cap that bound for most firms would have produced a much larger re
 **Fact 4. Access was rationed in 2019; in 2024 and 2025 the quota was not filled.** Permits issued in
 manufacturing equaled the quota from 2015 to 2019 (100% to 104%). In 2024 and
 2025 only 58% and 42% of the quota was used, and about 81%
-of applications across sectors were granted (Figure 3). What limits EPS use today is who can and does
+of applications across sectors were granted ([Figure 3](#fig3)). What limits EPS use today is who can and does
 apply.
 
 **Fact 5. The smaller the plant, the harder it is to hire Korean manual workers.** Among survey firms that
@@ -158,18 +158,18 @@ Core jobs (managers, professionals, clerical staff) are much easier to fill at e
 1.07 at firms with more than 50. The difficulty of hiring
 Koreans at small plants shows up as empty jobs, recruiting effort, and lost output, not as higher pay.
 
-![Figure 1. Share of the 2019 legal cap used by EPS firms: survey (772 firms) and the model.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_capuse.png){width=6.3in}
+![Figure 1. Share of the 2019 legal cap used by EPS firms: survey (772 firms) and the model.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_capuse.png){#fig1 width=6.3in}
 
-![Figure 2. Legal caps for plants with 1–50 Korean workers against E-9 workers per manufacturing workplace, index 2019 = 100. Source: Ministry reply (November 30, 2026).](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_cap_rise.png){width=6.3in}
+![Figure 2. Legal caps for plants with 1–50 Korean workers against E-9 workers per manufacturing workplace, index 2019 = 100. Source: Ministry reply (November 30, 2026).](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_cap_rise.png){#fig2 width=6.3in}
 
-![Figure 3. Manufacturing quota and new permits issued, 2015–2025 (thousands). Labels: issued ÷ quota. Source: Ministry reply.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_quota_fill.png){width=6.3in}
+![Figure 3. Manufacturing quota and new permits issued, 2015–2025 (thousands). Labels: issued ÷ quota. Source: Ministry reply.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_quota_fill.png){#fig3 width=6.3in}
 
-# 4. Model
+# 4. Model {#sec4}
 
 Time is discrete and annual, and we study stationary equilibria. There is one good. Korean labor $N$ is
 supplied inelastically at wage $w$, and the stock of E-9 workers $M$ is fixed by policy.
 
-## 4.1 Plants
+## 4.1 Plants {#sec4-1}
 
 A plant draws three permanent characteristics at entry, independently: a type $t$, light ($A$) or
 manual-intensive ($B$), with $\Pr(B) = \pi_B$; a permanent productivity level $x$ drawn from a Pareto
@@ -193,18 +193,18 @@ and 6). It is a resource cost: unfilled positions, recruiting effort, and lost o
 $w$, and using any E-9 workers costs a fixed $c_m$ per year (management time, the housing obligation, and
 paperwork). Operating costs a fixed $c_{f,t}$ per year.
 
-## 4.2 EPS rules
+## 4.2 EPS rules {#sec4-2}
 
 A plant with $\iota = 0$ cannot hire E-9 workers. A plant with $\iota = 1$ may hire
 
 $$0 \le m \le q(h + k) \qquad \text{if } h \ge 1 \text{ and } h + k < 300,$$
 
-where $q$ is the legal cap of Table 1, counted on all insured Korean workers. Eligibility is random and
+where $q$ is the legal cap of [Table 1](#tbl1), counted on all insured Korean workers. Eligibility is random and
 stands in for everything that decides which plants can and do use EPS: eligibility rules, the recruitment
 requirement, the points ranking, and, in 2019, the rationed quota. The eligible share $e$ is an equilibrium
 object that adjusts so that total E-9 employment equals $M$.
 
-## 4.3 The plant's problem
+## 4.3 The plant's problem {#sec4-3}
 
 For type $t$, eligibility $\iota$, and productivity $s$, static profit is
 
@@ -223,7 +223,7 @@ $$\sum_t \Pr(t)\Big[e \int V_{t,1}\, d\nu + (1 - e) \int V_{t,0}\, d\nu\Big] = c
 
 where $\nu$ is the entrants' distribution of $s$.
 
-## 4.4 Equilibrium and output
+## 4.4 Equilibrium and output {#sec4-4}
 
 For each $(t, \iota)$ the measure of plants satisfies
 
@@ -240,9 +240,9 @@ $$Y^{net} = \int y\, d\mu - \int \big[w \psi (1 + h)^{-\xi} k + c_m \mathbb{1}[m
 Wages are transfers to households and are not subtracted. Korean households' consumption equals net output
 less the wages paid to E-9 workers. E-9 workers are outside the model's welfare calculation.
 
-## 4.5 Experiments
+## 4.5 Experiments {#sec4-5}
 
-Each experiment holds $N$ and $M$ fixed and compares steady states (Table 2). The **equal limit** keeps the
+Each experiment holds $N$ and $M$ fixed and compares steady states ([Table 2](#tbl2)). The **equal limit** keeps the
 same eligible plants and replaces the size-based cap with one limit $L$ for all; it removes only the link
 to size. The **cap tilt** replaces the schedule with $A\,n^{S}$ for a range of tilts $S$, keeping the same
 eligible plants; today's schedule is close to $S = 0.32$. The **permit price** lets any
@@ -250,7 +250,7 @@ plant with $h \ge 1$ hire E-9 workers at cost $w + p$, with the permit revenue $
 households. Finally, we vary $M$ under today's rules.
 
 |  | Who may hire E-9 workers | How many | Clears the E-9 market |
-|:---|:---|:---|:---|
+|:------------|:-------------------------|:---------------------|:---------------------|
 | Today | Eligible plants (share $e$) | Up to $q(h + k)$ | $e$ |
 | Equal limit | The same eligible plants | Up to $L$, same for all | $L$ |
 | Cap tilt | The same eligible plants | Up to $A\,n^S$ | $A$ |
@@ -261,20 +261,20 @@ households. Finally, we vary $M$ under today's rules.
 We solve the model by value iteration on a grid of 320 points for core workers and 201 for manual work,
 with extra points just past every cap step so plants can bunch at the steps. Productivity uses 24 Pareto
 nodes for $x$ and 11 Tauchen nodes for $z$. The wage solves free entry and the eligible share (or $p$, $L$,
-$A$) solves the E-9 market condition, both by Brent's method. Section 7.3 compares the results on a
+$A$) solves the E-9 market condition, both by Brent's method. [Section 7.3](#sec7-3) compares the results on a
 finer grid.
 
-# 5. Calibration
+# 5. Calibration {#sec5}
 
-We set 8 parameters outside the model (Table 3) and choose the remaining
+We set 8 parameters outside the model ([Table 3](#tbl3)) and choose the remaining
 9 to minimize the sum of squared percentage gaps between 10
-model moments and their data counterparts, with equal weights (Table 4). Census, exit, and 2024 E-9 moments
+model moments and their data counterparts, with equal weights ([Table 4](#tbl4)). Census, exit, and 2024 E-9 moments
 are computed under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang, and 2019 E-9 moments under the
 2019 caps and workforce, the rules those firms faced. The search combines 400 random starting points, a
 local random search from the best five, and a Nelder–Mead refinement.
 
 | Parameter | Value | Source |
-|:---|---:|:---|
+|:----------------------------------|----------:|:----------------------------------------|
 | Returns to scale, $\alpha$ | 0.67 | Asturias, Hur, Kehoe, and Ruhl (2023) |
 | Pareto tail, $\gamma$ | 4.221 | Census 2024 size tail of plants with 50+ workers, $\zeta/(1-\alpha)$ |
 | Substitution core/manual, $\rho$ | 0.3333 | Elasticity 1.5, Ciccone and Peri (2005) |
@@ -287,10 +287,10 @@ local random search from the best five, and a Nelder–Mead refinement.
 : Table 3. Parameters set outside the model.
 
 | Parameter | Value | Most informative target |
-|:---|---:|:---|
+|:----------------------------------------|----------:|:----------------------------------------|
 | EPS fixed cost, $c_m$ | 1.144 | Share of the 2019 cap used |
 | Premium level, $\psi$ | 2.649 | Share of the 2019 cap used |
-| Manual weight, light, $\lambda_A$ | 0.025 | Plants using EPS (weakly identified; see Section 7.3) |
+| Manual weight, light, $\lambda_A$ | 0.025 | Plants using EPS (weakly identified; see [Section 7.3](#sec7-3)) |
 | Operating cost, light, $c_{f,A}$ | 0.670 | Average plant size |
 | Manual weight, manual-intensive, $\lambda_B$ | 0.635 | Exit rate |
 | Operating cost, manual-intensive, $c_{f,B}$ | 1.640 | Exit rate |
@@ -299,7 +299,7 @@ local random search from the best five, and a Nelder–Mead refinement.
 | Entry cost, $c_e$ | 6.667 | Exit rate |
 
 : Table 4. Calibrated parameters. The last column is the target whose model value moves most with the
-parameter (Section 7.2).
+parameter ([Section 7.3](#sec7-3)).
 
 The returns to scale follow Asturias, Hur, Kehoe, and Ruhl (2023), who calibrate the same technology for
 Korea, and the Pareto tail is set so that the model's employment tail matches the census tail exponent
@@ -309,12 +309,12 @@ firm size with an elasticity of about one half. Its level, $\psi$, is calibrated
 firms and the E-9 share of their workforce. A plant with no core Korean workers pays
 3.65 times the wage for a Korean manual worker and one with 150 core workers 1.22 times.
 
-Table 5 reports the fit (loss 0.060). The model matches the size distribution, the exit rate, how many
+[Table 5](#tbl5) reports the fit (loss 0.060). The model matches the size distribution, the exit rate, how many
 plants use EPS, and how many E-9 workers they employ in both years. It understates the size of EPS firms and
 the E-9 share of their workforce somewhat.
 
 | Moment | Data | Model | Source |
-|:---|---:|---:|:---|
+|:-------------------------------|----------:|----------:|:-------------------|
 | Average plant size | 8.14 | 8.40 | Census 2024 |
 | Plants with 1–4 workers | 71.3% | 65.8% | Census 2024 |
 | Plants with 50+ workers | 2.1% | 2.0% | Census 2024 |
@@ -330,35 +330,35 @@ the E-9 share of their workforce somewhat.
 : Table 5. Targeted moments and the untargeted share of young plants.
 
 **Untargeted checks.** The model reproduces the survey's mean cap use (targeted) and much of its spread
-(Figure 1): its median EPS firm uses 51% of its 2019 cap, against
+([Figure 1](#fig1)): its median EPS firm uses 51% of its 2019 cap, against
 60% in the survey. It has too few firms far below the cap, because the fixed cost of using
 EPS keeps very small users out. Only 1.1% of E-9 users are at their
 2024 cap, consistent with Fact 3. The share of plants aged 0 to 4 is
 10.7% in the model against 26.5% in
 the census. In our model a plant's productivity does not grow with age, so most exit happens right after
 entry; targeting the age distribution pulls the other moments away from the data, and we report it as a
-check instead. Section 7 shows the results when the model is fit to it.
+check instead. [Section 7](#sec7) shows the results when the model is fit to it.
 
-# 6. Results
+# 6. Results {#sec6}
 
-## 6.1 The size link
+## 6.1 The size link {#sec6-1}
 
 Replacing the size-based cap with one limit for every eligible plant, $L = 51$ E-9 workers, changes net
 output by −0.064% and Korean households' consumption by −0.067%. Under
 the 2019 caps the change is 0.015%. The reason is that caps rarely bind. A manual-intensive
 plant wants about 0.51 E-9 workers per core Korean worker; the 2024 cap binds only for plants with
-more than about 70 core Korean workers, and few eligible plants are that large (Figure 4).
+more than about 70 core Korean workers, and few eligible plants are that large ([Figure 4](#fig4)).
 
-![Figure 4. E-9 workers a manual-intensive plant wants against the 2019 and 2024 legal caps, by core Korean workers.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_why_caps.png){width=6.3in}
+![Figure 4. E-9 workers a manual-intensive plant wants against the 2019 and 2024 legal caps, by core Korean workers.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_why_caps.png){#fig4 width=6.3in}
 
-Reshaping the schedule does not change this conclusion (Figure 5). Tilting the cap toward small plants or
+Reshaping the schedule does not change this conclusion ([Figure 5](#fig5)). Tilting the cap toward small plants or
 toward large ones, with the same eligible plants and E-9 workforce, moves net output by between
 −0.18% and −0.01%; no tilt we tried raises output above today's schedule, and the closest, $S = 1$, changes it by −0.01%. Steep tilts toward large plants lose output because they squeeze the small plants that
 gain most from E-9 workers.
 
-![Figure 5. Change in net output against the tilt S of the cap schedule (cap = A·n^S), same eligible plants and E-9 workforce.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_tilt.png){width=6.3in}
+![Figure 5. Change in net output against the tilt S of the cap schedule (cap = A·n^S), same eligible plants and E-9 workforce.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_tilt.png){#fig5 width=6.3in}
 
-## 6.2 Access
+## 6.2 Access {#sec6-2}
 
 Letting any plant hire E-9 workers at a permit price changes the allocation more. The price that uses
 exactly the E-9 workforce is 36% of the wage. Net output rises by 0.72%,
@@ -366,11 +366,11 @@ gross output by 0.36%, the number of plants by 2.6%, and Korean households'
 consumption by 0.79%. E-9 workers move away from the largest plants, which can hire
 Koreans at little extra cost, toward mid-sized plants where Korean manual workers are scarcest. Plants
 with 10 to 29 core Korean workers employ 34% of E-9 workers today and
-90% under the price. Table 6 follows three eligible manual-intensive
+90% under the price. [Table 6](#tbl6) follows three eligible manual-intensive
 plants: the largest replaces its E-9 workers with Korean manual workers, for whom it pays little extra.
 
 | Eligible manual-intensive plant | E-9 workers: today → price | Korean manual workers: today → price |
-|:---|---:|---:|
+|:-------------------------------|--------------------------:|------------------------------------:|
 | Small (10th percentile) | 0 → 0 | 0 → 0 |
 | Median | 2 → 0 | 0 → 1 |
 | Top 1 percent | 34 → 0 | 0 → 28 |
@@ -381,26 +381,26 @@ The gain is the extra
 cost of Korean manual workers that E-9 workers save. If that cost were higher pay rather than a real cost,
 the gain would be −0.04%; Facts 5 and 6 are why we treat it as a real cost.
 
-## 6.3 Quantity
+## 6.3 Quantity {#sec6-3}
 
 Under today's rules, 25 percent more E-9 workers would raise net output by 1.6% and Korean
 households' consumption by 0.6%; the difference is the E-9 workers' wages. Because
 the quota went unfilled in 2024 and 2025, more E-9 workers would require more plants able to use them, not
-only a larger quota. Figure 6 puts the experiments side by side.
+only a larger quota. [Figure 6](#fig6) puts the experiments side by side.
 
-![Figure 6. Change in net output and Korean households' consumption under each experiment.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_summary.png){width=6.3in}
+![Figure 6. Change in net output and Korean households' consumption under each experiment.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_summary.png){#fig6 width=6.3in}
 
-# 7. Robustness
+# 7. Robustness {#sec7}
 
-## 7.1 Parameters and targets
+## 7.1 Parameters and targets {#sec7-1}
 
 For each externally set parameter we take an alternative value and refit all free parameters to the same
-targets, so that the result reflects the assumption rather than a worse fit (Table 7). We also refit the
+targets, so that the result reflects the assumption rather than a worse fit ([Table 7](#tbl7)). We also refit the
 model without the two Ministry targets, at two other values of productivity persistence, and with the
 census age distribution as an additional target. Across these alternatives the equal limit never moves net output by more than 0.06%, while the permit-price gain ranges from +0.25% to +2.29%. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive. Most alternatives fit about as well as the baseline; the version with E-9 workers 74 percent as productive (loss 0.148) and the version that targets the age distribution (loss 0.298) fit clearly worse, so we put less weight on them.
 
 | Alternative (all free parameters refit) | Fit loss | Equal limit | Permit price |
-|:---|---:|---:|---:|
+|:----------------------------------------|----------:|-----------:|------------:|
 | Baseline | 0.060 | −0.064% | 0.72% |
 | Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | −0.019% | 2.29% |
 | Elasticity core/manual 1.4 | 0.066 | −0.017% | 0.73% |
@@ -419,19 +419,19 @@ census age distribution as an additional target. Across these alternatives the e
 
 : Table 7. Robustness with recalibration.
 
-## 7.2 Model assumptions
+## 7.2 Model assumptions {#sec7-2}
 
-Table 8 relaxes assumptions of the model itself, holding the other parameters at their baseline values:
+[Table 8](#tbl8) relaxes assumptions of the model itself, holding the other parameters at their baseline values:
 redrawing eligibility over time, imperfect substitution between Korean and E-9 manual workers, cap uplifts,
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
 assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
 full cost, the gain falls to 0.03% with the other parameters at their
-baseline values, and to 0.25% when the model is refit to the same targets (Table 7). In the survey,
+baseline values, and to 0.25% when the model is refit to the same targets ([Table 7](#tbl7)). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 | Alternative model assumption | Equal limit | Permit price | Users at 2024 cap |
-|:---|---:|---:|---:|
+|:----------------------------------------|-----------:|------------:|-----------------:|
 | Eligibility redrawn every three years | −0.067% | 0.74% | 1.2% |
 | Imperfect substitutes, η = 0.95 | −0.032% | 0.70% | 1.7% |
 | Caps × 1.2 (industry and regional uplifts) | −0.022% | 0.78% | 0.7% |
@@ -441,11 +441,11 @@ firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first 
 
 : Table 8. Alternative model assumptions (other parameters at baseline).
 
-## 7.3 Identification and numerical accuracy
+## 7.3 Identification and numerical accuracy {#sec7-3}
 
-The Jacobian of the targets with respect to the free parameters has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.010 percent, and it does not affect the results (the derivative of the permit-price gain with respect to it is 0.00006). With it held fixed, the condition number is 330. Following Andrews, Gentzkow, and Shapiro (2017), the permit-price gain depends mainly on two targets, the share of the 2019 cap used (−1.17 percentage points per 1 percent increase) and E-9 workers per EPS plant in 2019 (+1.07 percentage points per 1 percent increase). The two pull in opposite directions: together they pin down how far below its cap the typical EPS firm stays, and through it the premium and the cost of using EPS. Errors that move both targets together largely cancel; errors that move one without the other change the gain a lot, which is why we report the gain as the range of the refitted alternatives in Table 7 rather than as a point. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83% instead of 0.72%, and the equal limit −0.003% instead of −0.064%: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero.
+The Jacobian of the targets with respect to the free parameters has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.010 percent, and it does not affect the results (the derivative of the permit-price gain with respect to it is 0.00006). With it held fixed, the condition number is 330. Following Andrews, Gentzkow, and Shapiro (2017), the permit-price gain depends mainly on two targets, the share of the 2019 cap used (−1.17 percentage points per 1 percent increase) and E-9 workers per EPS plant in 2019 (+1.07 percentage points per 1 percent increase). The two pull in opposite directions: together they pin down how far below its cap the typical EPS firm stays, and through it the premium and the cost of using EPS. Errors that move both targets together largely cancel; errors that move one without the other change the gain a lot, which is why we report the gain as the range of the refitted alternatives in [Table 7](#tbl7) rather than as a point. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83% instead of 0.72%, and the equal limit −0.003% instead of −0.064%: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero.
 
-# 8. Policy Implications and Limitations
+# 8. Policy Implications and Limitations {#sec8}
 
 Four implications follow. First, raising or reshaping the size-based caps is a weak lever: few plants are
 at their cap, and the 2023 reform, which more than doubled the caps of small plants, barely changed E-9
@@ -465,7 +465,7 @@ Korean labor supply is fixed, so the model is silent on native wage effects. Fin
 hold E-9 data by plant size; employment insurance records linking E-9 and Korean workers by plant would
 measure cap use, exits by EPS status, and the cost of Korean recruitment directly.
 
-# 9. Conclusion
+# 9. Conclusion {#sec9}
 
 Korea ties the number of foreign workers a manufacturer may employ to its size. The data and our model agree
 that this link is not where output is lost: caps rarely bind, a large increase in caps barely changed E-9
@@ -474,9 +474,9 @@ Allocating the same foreign workers to any plant willing to pay for them raises 
 0.72%, and expanding their number helps only if more plants can use them. Debates over the
 EPS should focus on who can use the program rather than on the size schedule.
 
-# Appendix
+# Appendix {#appendix}
 
-![Figure A1. Workplaces with E-9 workers by region, end of 2025, all industries (Gwangju and Jeollanam-do reported together). Source: Ministry reply (November 30, 2026), annex 2.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_map.png){width=3.6in}
+![Figure A1. Workplaces with E-9 workers by region, end of 2025, all industries (Gwangju and Jeollanam-do reported together). Source: Ministry reply (November 30, 2026), annex 2.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_map.png){#figA1 width=3.6in}
 
 **Computation.** Plants choose core and manual workers on a grid; for each grid point the largest feasible
 number of E-9 workers under the cap is computed once. Values are found by value iteration and the stationary
@@ -484,7 +484,7 @@ distribution by iterating the law of motion. The free-entry condition pins down 
 condition pins down $e$ (or $p$, $L$, $A$); both are solved by Brent's method. The code and the scripts that
 build every moment from the census and survey are in the project repository; the microdata are not.
 
-# References
+# References {#references}
 
 Andrews, I., M. Gentzkow, and J. M. Shapiro (2017). Measuring the sensitivity of parameter estimates to
 estimation moments. *Quarterly Journal of Economics* 132(4), 1553–1592.

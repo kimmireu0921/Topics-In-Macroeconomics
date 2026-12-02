@@ -8,7 +8,9 @@ Sections whose run has not finished yet print a bracketed placeholder instead of
 """
 import json
 import os
+import re
 import subprocess
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -60,14 +62,38 @@ def get(d, key):
 def table(rows, align=None):
     head, body = rows[0], rows[1:]
     al = align or ["l"] + ["r"] * (len(head) - 1)
-    sep = ["|:---" if a == "l" else "|---:" for a in al]
+    # dash counts set pandoc's relative column widths: proportional to the longest cell, so short columns stay narrow
+    w = [max(len(re.sub(r"[*$\\{}]", "", str(r[j]))) for r in rows) for j in range(len(head))]
+    w = [min(max(x, 10), 40) for x in w]
+    sep = ["|:" + "-" * x if a == "l" else "|" + "-" * x + ":" for a, x in zip(al, w)]
     out = ["| " + " | ".join(head) + " |", "".join(sep) + "|"]
     out += ["| " + " | ".join(str(c) for c in r) + " |" for r in body]
     return "\n".join(out)
 
 
 def fig(name, caption, width="6.3in"):
-    return f"![{caption}]({os.path.join(FIG, name)}){{width={width}}}"
+    fid = "fig" + re.match(r"Figure (A?\d+)\.", caption).group(1)
+    return f"![{caption}]({os.path.join(FIG, name)}){{#{fid} width={width}}}"
+
+
+def crossref(text):
+    """Headings get ids (#sec7, #sec7-3); every "Section N", "Figure N" and "Table N" in the text links to its target."""
+    out = []
+    for line in text.split("\n"):
+        h = re.match(r"^(#{1,3}) (\d+)(?:\.(\d+))?\.? (.+)$", line)
+        if h:
+            out.append(f"{line} {{#sec{h.group(2)}{'-' + h.group(3) if h.group(3) else ''}}}")
+            continue
+        if re.match(r"^# (Appendix|References)$", line):
+            out.append(f"{line} {{#{line[2:].lower()}}}")
+            continue
+        if not line.startswith(("#", "title:", "author:", "date:")):
+            line = re.sub(r"(?<![\[#])\bSection (\d+)(?:\.(\d+))?",
+                          lambda m: f"[{m.group(0)}](#sec{m.group(1)}{'-' + m.group(2) if m.group(2) else ''})", line)
+            line = re.sub(r"(?<!!\[)(?<![\[#])\bFigure (A?\d+)\b", lambda m: f"[{m.group(0)}](#fig{m.group(1)})", line)
+            line = re.sub(r"(?<!: )(?<![\[#])\bTable (\d+)\b", lambda m: f"[{m.group(0)}](#tbl{m.group(1)})", line)
+        out.append(line)
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------------------------------------------ numbers
@@ -406,7 +432,7 @@ local random search from the best five, and a Nelder–Mead refinement.
 {table(free_rows, ["l", "r", "l"])}
 
 : Table 4. Calibrated parameters. The last column is the target whose model value moves most with the
-parameter (Section 7.2).
+parameter (Section 7.3).
 
 The returns to scale follow Asturias, Hur, Kehoe, and Ruhl (2023), who calibrate the same technology for
 Korea, and the Pareto tail is set so that the model's employment tail matches the census tail exponent
@@ -670,11 +696,12 @@ and Labor, reply to our disclosure request (November 30, 2026); Statistics Korea
 establishments (직종별사업체노동력조사), first half of 2026.
 """)
 
-text = "\n".join(md)
+text = crossref("\n".join(md))
 out_md = os.path.join(HERE, "EPS_paper.md")
 open(out_md, "w").write(text)
 ref = os.path.join(HERE, "reference.docx")
 subprocess.run(["pandoc", out_md, "-o", os.path.join(HERE, "EPS_paper.docx"), "--reference-doc", ref,
                 "--resource-path", FIG], check=True)
+subprocess.run([sys.executable, os.path.join(HERE, "docx_post.py"), os.path.join(HERE, "EPS_paper.docx")], check=True)
 words = len([w for w in text.split() if w.isalpha() or w[:1].isalpha()])
 print("written", out_md, "words ~", words, "| placeholders:", text.count("[To be filled"))
