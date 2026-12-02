@@ -1,5 +1,5 @@
 ---
-title: "Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System^[We thank Professor Sewon Hur (Yonsei University GSIS) for his guidance and comments throughout the project, our peers in Topics in Macroeconomics for their feedback and active engagement with the paper, the Ministry of Employment and Labor for its reply to our disclosure request (November 30, 2026), and Statistics Korea's MDIS for access to the 2024 business census. We used Claude, an AI assistant by Anthropic, to help write and run the code for the regressions and the model calibration; all modeling choices, results, and remaining errors are our own.]"
+title: "Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System^[We thank Professor Sewon Hur (Yonsei University GSIS) for his guidance and comments throughout the project, our peers in Topics in Macroeconomics for their feedback and active engagement with the paper, the Ministry of Employment and Labor for its reply to our disclosure request (November 30, 2026), and Statistics Korea's MDIS for access to the 2024 business census. We used Claude, an AI assistant by Anthropic, to help write and run the code for the regressions and the model calibration, and in drafting the text; all modeling choices, results, and remaining errors are our own.]"
 author: "Sara Ambre Chekroune, Yitang Donny Chen, Mireu Kim, Julian Henry Raymundo, and Zachary Benjamin Yoo"
 date: "December 15, 2026"
 abstract: |
@@ -403,7 +403,7 @@ census age distribution as an additional target. Across these alternatives the e
 |:----------------------------------------|----------:|-----------:|------------:|
 | Baseline | 0.060 | −0.064% | 0.72% |
 | Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | −0.019% | 2.29% |
-| Elasticity core/manual 1.4 | 0.066 | −0.017% | 0.73% |
+| Elasticity core/manual 1.4 | 0.064 | −0.050% | 0.81% |
 | Elasticity core/manual 2.0 | 0.066 | −0.013% | 0.51% |
 | Exogenous exit δ = 0.3% | 0.071 | −0.030% | 0.68% |
 | Pareto tail from the census CCDF slope | 0.074 | 0.001% | 0.64% |

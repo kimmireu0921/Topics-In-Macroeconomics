@@ -113,7 +113,7 @@ md = []
 A = md.append
 
 A(f"""---
-title: "Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System^[We thank Professor Sewon Hur (Yonsei University GSIS) for his guidance and comments throughout the project, our peers in Topics in Macroeconomics for their feedback and active engagement with the paper, the Ministry of Employment and Labor for its reply to our disclosure request (November 30, 2026), and Statistics Korea's MDIS for access to the 2024 business census. We used Claude, an AI assistant by Anthropic, to help write and run the code for the regressions and the model calibration; all modeling choices, results, and remaining errors are our own.]"
+title: "Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System^[We thank Professor Sewon Hur (Yonsei University GSIS) for his guidance and comments throughout the project, our peers in Topics in Macroeconomics for their feedback and active engagement with the paper, the Ministry of Employment and Labor for its reply to our disclosure request (November 30, 2026), and Statistics Korea's MDIS for access to the 2024 business census. We used Claude, an AI assistant by Anthropic, to help write and run the code for the regressions and the model calibration, and in drafting the text; all modeling choices, results, and remaining errors are our own.]"
 author: "Sara Ambre Chekroune, Yitang Donny Chen, Mireu Kim, Julian Henry Raymundo, and Zachary Benjamin Yoo"
 date: "December 15, 2026"
 abstract: |
