@@ -7,7 +7,7 @@ to fit the same data under the alternative value, so the result reflects the ass
 Reads v9_best.json (the baseline solution) and targets_v9.json. Uses the variant builder of tests_v9.py.
 """
 import json
-import os
+import os, time
 import sys
 from multiprocessing import Pool
 
@@ -22,6 +22,11 @@ import tests_v9 as T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROUNDS = int(os.environ.get("ROUNDS", 30))
+# RESUME=1: start each variant from its saved solution in recal_v10.json and search until it settles (CONVERGE
+# consecutive rounds with no improvement at the smallest step), up to MAX_ROUNDS. The 30-round results are kept in
+# recal_v10_r30.json.
+RESUME = os.environ.get("RESUME") == "1"
+CONVERGE, MAX_ROUNDS, MIN_STEP = 15, 200, 0.015
 ZETA_CCDF = 1.556          # census 2024 CCDF slope above 50 workers (tests_data.py, D6), the alternative tail estimate
 
 VARIANTS = {
@@ -92,18 +97,24 @@ def experiments(p, v):
                 e=e0, at_cap_2024=b24.get("at_or_above_cap"), permit_price=float(rp["out"]["x"]))
 
 
-def recalibrate(name, v, pool, say):
+def recalibrate(name, v, pool, say, saved=None):
     base = dict(start_params(), **FIXED)
     if "start_file" in v:
         base = dict(base, **{k: x for k, x in json.load(open(os.path.join(HERE, v["start_file"]))).items() if k != "loss"})
+    if saved:
+        base = dict(base, **saved)
     base = dict(base, **v.get("params", {}))
     free = [k for k in FREE if k not in v.get("fix", [])] + v.get("free_extra", [])
-    rng = np.random.default_rng(sum(map(ord, name)))
+    rng = np.random.default_rng(sum(map(ord, name)) + (7919 if saved else 0))
     best = dict(base)
     best_L, mo = fit(best, v)
     say(f"[{name}] start loss {best_L:.4f}")
-    start_L, step, stall = best_L, 0.10, 0
-    for i in range(v.get("rounds", ROUNDS)):
+    start_L, step, stall = best_L, (0.03 if saved else 0.10), 0
+    flat = 0                                   # rounds in a row without improvement at the smallest step
+    for i in range(MAX_ROUNDS if saved else v.get("rounds", ROUNDS)):
+        if saved and flat >= CONVERGE:
+            say(f"[{name}] settled after {i} rounds")
+            break
         cands = []
         for _ in range(8):
             c = dict(best)
@@ -115,10 +126,11 @@ def recalibrate(name, v, pool, say):
         res = pool.map(_fit_item, [(c, v) for c in cands])
         j = int(np.argmin([L for L, _ in res]))
         if res[j][0] < best_L:
-            best_L, best, mo, stall = res[j][0], cands[j], res[j][1], 0
+            best_L, best, mo, stall, flat = res[j][0], cands[j], res[j][1], 0, 0
             say(f"[{name}] round {i} (step {step:.3f}): loss {best_L:.4f}")
         else:
             stall += 1
+            flat += step <= MIN_STEP
             if stall >= 5:
                 step, stall = max(step / 2, 0.015), 0
     return best, best_L, start_L, mo
@@ -129,14 +141,35 @@ if __name__ == "__main__":
     path = os.path.join(HERE, "recal_v10.json")
     out = json.load(open(path)) if os.path.exists(path) else {}
     log = open(os.path.join(HERE, "recal_v10.log"), "a")
-    say = lambda s: (print(s, flush=True), log.write(s + "\n"), log.flush())
+    def say(s):
+        print(s, flush=True)
+        try:
+            log.write(s + "\n"); log.flush()
+        except OSError:
+            pass                                          # shared folder unreachable: stdout still has it
+    def save(out):
+        # The repo sits on a shared folder that can time out when the connection drops.
+        # Keep a local copy first, then retry the shared-folder write for up to an hour.
+        json.dump(out, open(os.path.expanduser(os.environ.get("RECAL_BACKUP", "~/recal_v10_backup.json")), "w"),
+                  indent=1, default=float)
+        for _ in range(60):
+            try:
+                json.dump(out, open(path + ".tmp", "w"), indent=1, default=float)
+                os.replace(path + ".tmp", path)
+                return
+            except OSError as e:
+                print(f"save failed ({e}); retrying in 60 s", flush=True)
+                time.sleep(60)
     with Pool(8) as pool:
         for name in names:
             v = VARIANTS[name]
-            p, L, L0, mo = recalibrate(name, v, pool, say)
+            saved = out.get(name, {}).get("params") if RESUME else None
+            p, L, L0, mo = recalibrate(name, v, pool, say, saved)
             ex = experiments(p, v)
+            if saved:
+                L0 = out[name].get("loss_before_recal", L0)      # keep the loss before any refit
             out[name] = dict(variant={k: val for k, val in v.items()}, loss=L, loss_before_recal=L0, fit=mo,
                              params={k: p[k] for k in FREE + v.get("free_extra", [])}, **ex)
             say(f"[{name}] DONE loss {L0:.3f} -> {L:.3f} | price {100 * ex['price']:+.3f}% equal {100 * ex['equal']:+.4f}%")
-            json.dump(out, open(path, "w"), indent=1, default=float)
+            save(out)
     say("ALL DONE")

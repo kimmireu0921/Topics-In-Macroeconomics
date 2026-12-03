@@ -1,0 +1,99 @@
+[R_sigma_1.4] start loss 0.0663
+[R_sigma_1.4] round 5 (step 0.015): loss 0.0662
+[R_sigma_1.4] round 11 (step 0.015): loss 0.0647
+[R_sigma_1.4] round 16 (step 0.015): loss 0.0644
+[R_sigma_1.4] round 17 (step 0.015): loss 0.0644
+[R_sigma_1.4] round 18 (step 0.015): loss 0.0641
+[R_sigma_1.4] settled after 34 rounds
+[R_sigma_1.4] DONE loss 0.213 -> 0.064 | price +0.806% equal -0.0499%
+[R_sigma_2.0] start loss 0.0665
+[R_sigma_2.0] settled after 20 rounds
+[R_sigma_2.0] DONE loss 0.704 -> 0.066 | price +0.507% equal -0.0125%
+[R_delta_0.003] start loss 0.0709
+[R_delta_0.003] round 0 (step 0.030): loss 0.0684
+[R_delta_0.003] round 1 (step 0.030): loss 0.0676
+[R_delta_0.003] round 6 (step 0.030): loss 0.0675
+[R_delta_0.003] round 10 (step 0.030): loss 0.0642
+[R_delta_0.003] round 13 (step 0.030): loss 0.0631
+[R_delta_0.003] round 14 (step 0.030): loss 0.0628
+[R_delta_0.003] round 19 (step 0.030): loss 0.0624
+[R_delta_0.003] round 26 (step 0.015): loss 0.0614
+[R_delta_0.003] round 31 (step 0.015): loss 0.0613
+[R_delta_0.003] round 35 (step 0.015): loss 0.0608
+/opt/anaconda3/lib/python3.13/multiprocessing/resource_tracker.py:324: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown: {'/mp-qc1xdp9j', '/mp-mlm6i_fy', '/mp-7acwfj5f', '/mp-55slm6wi', '/mp-81_tr19n', '/mp-w8qbbfdo'}
+  warnings.warn(
+[R_delta_0.003] start loss 0.0709
+[R_delta_0.003] round 0 (step 0.030): loss 0.0684
+[R_delta_0.003] round 1 (step 0.030): loss 0.0676
+[R_delta_0.003] round 6 (step 0.030): loss 0.0675
+[R_delta_0.003] round 10 (step 0.030): loss 0.0642
+[R_delta_0.003] round 13 (step 0.030): loss 0.0631
+[R_delta_0.003] round 14 (step 0.030): loss 0.0628
+[R_delta_0.003] round 19 (step 0.030): loss 0.0624
+[R_delta_0.003] round 26 (step 0.015): loss 0.0614
+[R_delta_0.003] round 31 (step 0.015): loss 0.0613
+[R_delta_0.003] round 35 (step 0.015): loss 0.0608
+[R_delta_0.003] round 40 (step 0.015): loss 0.0606
+[R_delta_0.003] round 48 (step 0.015): loss 0.0604
+[R_delta_0.003] round 49 (step 0.015): loss 0.0599
+[R_delta_0.003] settled after 65 rounds
+[R_delta_0.003] DONE loss 0.283 -> 0.060 | price +0.841% equal -0.0351%
+[R_gamma_ccdf] start loss 0.0738
+[R_gamma_ccdf] round 1 (step 0.030): loss 0.0737
+[R_gamma_ccdf] round 4 (step 0.030): loss 0.0733
+[R_gamma_ccdf] round 14 (step 0.015): loss 0.0731
+[R_gamma_ccdf] round 18 (step 0.015): loss 0.0717
+[R_gamma_ccdf] round 19 (step 0.015): loss 0.0717
+[R_gamma_ccdf] round 20 (step 0.015): loss 0.0699
+[R_gamma_ccdf] settled after 36 rounds
+[R_gamma_ccdf] DONE loss 0.166 -> 0.070 | price +0.500% equal +0.0005%
+Traceback (most recent call last):
+  File "/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/hopenhayn_project/eps_model/recal_v10.py", line 156, in <module>
+TimeoutError: [Errno 60] Operation timed out: '/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/hopenhayn_project/eps_model/recal_v10.json'
+[R_gamma_ccdf] start loss 0.0738
+[R_gamma_ccdf] round 1 (step 0.030): loss 0.0737
+[R_gamma_ccdf] round 4 (step 0.030): loss 0.0733
+[R_gamma_ccdf] round 14 (step 0.015): loss 0.0731
+[R_gamma_ccdf] round 18 (step 0.015): loss 0.0717
+[R_gamma_ccdf] round 19 (step 0.015): loss 0.0717
+[R_gamma_ccdf] round 20 (step 0.015): loss 0.0699
+[R_gamma_ccdf] settled after 36 rounds
+[R_gamma_ccdf] DONE loss 0.166 -> 0.070 | price +0.500% equal +0.0005%
+[R_productivity_mid] start loss 0.0749
+[R_productivity_mid] round 2 (step 0.030): loss 0.0736
+[R_productivity_mid] round 3 (step 0.030): loss 0.0725
+[R_productivity_mid] round 7 (step 0.030): loss 0.0722
+[R_productivity_mid] round 16 (step 0.015): loss 0.0719
+[R_productivity_mid] round 21 (step 0.015): loss 0.0716
+[R_productivity_mid] round 23 (step 0.015): loss 0.0716
+[R_productivity_mid] round 33 (step 0.015): loss 0.0706
+[R_productivity_mid] settled after 49 rounds
+[R_productivity_mid] DONE loss 0.094 -> 0.071 | price +0.439% equal -0.0155%
+[R_productivity_low] start loss 0.1485
+[R_productivity_low] round 15 (step 0.015): loss 0.1445
+[R_productivity_low] round 17 (step 0.015): loss 0.1440
+[R_productivity_low] settled after 33 rounds
+[R_productivity_low] DONE loss 0.182 -> 0.144 | price +0.346% equal +0.0000%
+[R_alpha_0.62] start loss 0.0791
+[R_alpha_0.62] round 6 (step 0.015): loss 0.0771
+[R_alpha_0.62] round 7 (step 0.015): loss 0.0765
+[R_alpha_0.62] round 9 (step 0.015): loss 0.0755
+[R_alpha_0.62] round 12 (step 0.015): loss 0.0752
+[R_alpha_0.62] settled after 28 rounds
+[R_alpha_0.62] DONE loss 0.396 -> 0.075 | price +0.515% equal -0.0005%
+[R_alpha_0.72] start loss 0.0687
+[R_alpha_0.72] round 2 (step 0.030): loss 0.0680
+[R_alpha_0.72] round 12 (step 0.015): loss 0.0677
+[R_alpha_0.72] round 21 (step 0.015): loss 0.0677
+[R_alpha_0.72] round 23 (step 0.015): loss 0.0653
+[R_alpha_0.72] settled after 39 rounds
+[R_alpha_0.72] DONE loss 1.298 -> 0.065 | price +1.025% equal +0.0075%
+[R_no_ministry_targets] start loss 0.0376
+[R_no_ministry_targets] round 0 (step 0.030): loss 0.0374
+[R_no_ministry_targets] settled after 21 rounds
+[R_no_ministry_targets] DONE loss 0.053 -> 0.037 | price +0.671% equal +0.0043%
+[R_rho_s_0.80] start loss 0.0711
+[R_rho_s_0.80] settled after 20 rounds
+[R_rho_s_0.80] DONE loss 0.077 -> 0.071 | price +0.733% equal +0.0029%
+ALL DONE
+[R_xi_0.22] start loss 0.0835
