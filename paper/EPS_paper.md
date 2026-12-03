@@ -10,7 +10,7 @@ abstract: |
   reform that more than doubled the caps barely changed foreign employment per workplace. We build a
   Hopenhayn (1992) model with the EPS rules and calibrate it to these facts. Removing the link between
   the cap and plant size changes net output by −0.06 percent; giving access to any plant willing to pay a
-  permit price, with the same number of foreign workers, raises it by 0.72 percent. Who can use the
+  permit price, with the same number of foreign workers, raises it by 0.67 percent. Who can use the
   EPS matters far more than how the cap depends on size.
 
   *Keywords:* guest workers, Employment Permit System, size-dependent policies, misallocation, firm dynamics
@@ -53,8 +53,8 @@ the number of Korean and foreign workers fixed and change only the allocation ru
 Removing the link between the cap and plant size, by giving every eligible plant the same limit, changes
 net output by −0.06 percent. Reshaping the cap schedule in either direction moves net output by at
 most 0.18 percent. In contrast, letting any plant hire E-9 workers at a
-market-clearing permit price raises net output by 0.72 percent and Korean households'
-consumption by 0.79 percent. Workers move from large plants, which find Korean workers
+market-clearing permit price raises net output by 0.67 percent and Korean households'
+consumption by 0.74 percent. Workers move from large plants, which find Korean workers
 easily, to mid-sized plants, where Korean manual workers are scarcest. For comparison, 25 percent more
 E-9 workers under today's rules would raise net output by 1.6 percent, but only if more plants
 could use them, since the quota is no longer full.
@@ -62,7 +62,7 @@ could use them, since the quota is no longer full.
 The size of the access gain rests on two inputs: the extra cost of hiring Korean manual workers, which we
 treat as a real cost because small plants report unfilled jobs rather than higher pay, and the productivity
 of E-9 workers relative to Koreans. The finding that the size link barely matters holds in every
-alternative we consider; the size of the access gain should be read as a range, from 0.35 percent to 2.29 percent across our refitted alternatives.
+alternative we consider; the size of the access gain should be read as a range, from 0.24 percent to 2.29 percent across our refitted alternatives.
 
 Our work is closest to Lee, Peri, and Yang (2026), who use the 2020–21 stop in E-9 inflows to show that
 firms more reliant on EPS workers were more likely to exit, and to Dong, Lee, and Yang (2024), who find that
@@ -364,12 +364,12 @@ gain most from E-9 workers.
 ## 6.2. Access {#sec6-2}
 
 Letting any plant hire E-9 workers at a permit price changes the allocation more. The price that uses
-the E-9 workforce (to within 1 percent; [Appendix B.4](#appB-4)) is 36 percent of the wage. Net output rises by 0.72 percent,
-gross output by 0.36 percent, the number of plants by 2.6 percent, and Korean households'
-consumption by 0.79 percent. E-9 workers move away from the largest plants, which can hire
+exactly the E-9 workforce ([Appendix B.4](#appB-4)) is 36 percent of the wage. Net output rises by 0.67 percent,
+gross output by 0.31 percent, the number of plants by 2.5 percent, and Korean households'
+consumption by 0.74 percent. E-9 workers move away from the largest plants, which can hire
 Koreans at little extra cost, toward mid-sized plants where Korean manual workers are scarcest. Plants
 with 10 to 29 core Korean workers employ 34 percent of E-9 workers today and
-90 percent under the price. [Table 6](#tbl6) follows three eligible manual-intensive
+91 percent under the price. [Table 6](#tbl6) follows three eligible manual-intensive
 plants: the largest replaces its E-9 workers with Korean manual workers, for whom it pays little extra.
 
 | Eligible manual-intensive plant | E-9 workers: today → price | Korean manual workers: today → price |
@@ -382,7 +382,7 @@ plants: the largest replaces its E-9 workers with Korean manual workers, for who
 
 The gain is the extra
 cost of Korean manual workers that E-9 workers save. If that cost were higher pay rather than a real cost,
-the gain would be −0.04 percent; Facts 5 and 6 are why we treat it as a real cost.
+the gain would be −0.08 percent; Facts 5 and 6 are why we treat it as a real cost.
 
 ## 6.3. Quantity {#sec6-3}
 
@@ -400,25 +400,25 @@ only a larger quota. [Figure 6](#fig6) puts the experiments side by side.
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit ([Table 7](#tbl7)). We also refit the
 model without the two Ministry targets ([Appendix F](#appF) gives the refitted parameters), at two other values of productivity persistence, and with the
-census age distribution as an additional target. Across these alternatives the equal limit never moves net output by more than 0.06 percent, while the permit-price gain ranges from +0.35 percent to +2.29 percent. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive. Most alternatives fit about as well as the baseline; the version with E-9 workers 74 percent as productive (loss 0.144) and the version that targets the age distribution (loss 0.298) fit clearly worse, so we put less weight on them.
+census age distribution as an additional target. Across these alternatives the equal limit never moves net output by more than 0.06 percent, while the permit-price gain ranges from +0.24 percent to +2.29 percent. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive. Most alternatives fit about as well as the baseline; the version with E-9 workers 74 percent as productive (loss 0.144) and the version that targets the age distribution (loss 0.298) fit clearly worse, so we put less weight on them.
 
 | Alternative (all free parameters refit) | Fit loss | Equal limit | Permit price |
 |:----------------------------------------|----------:|-----------:|------------:|
-| Baseline | 0.060 | −0.064% | 0.72% |
+| Baseline | 0.060 | −0.064% | 0.67% |
 | Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | −0.019% | 2.29% |
-| Elasticity core/manual 1.4 | 0.064 | −0.050% | 0.81% |
-| Elasticity core/manual 2.0 | 0.066 | −0.013% | 0.51% |
-| Exogenous exit δ = 0.3% | 0.060 | −0.035% | 0.84% |
-| Pareto tail from the census CCDF slope | 0.070 | 0.000% | 0.50% |
+| Elasticity core/manual 1.4 | 0.064 | −0.050% | 0.80% |
+| Elasticity core/manual 2.0 | 0.066 | −0.013% | 0.52% |
+| Exogenous exit δ = 0.3% | 0.060 | −0.035% | 0.77% |
+| Pareto tail from the census CCDF slope | 0.070 | 0.000% | 0.53% |
 | E-9 workers 86% as productive, full cost | 0.071 | −0.015% | 0.44% |
-| E-9 workers 74% as productive, full cost | 0.144 | 0.000% | 0.35% |
-| Exit taste shock σε = 0.05 | 0.061 | −0.053% | 0.83% |
-| Returns to scale α = 0.62 | 0.075 | −0.001% | 0.52% |
-| Returns to scale α = 0.72 | 0.065 | 0.007% | 1.03% |
-| Without the Ministry targets | 0.037 | 0.004% | 0.67% |
-| Persistence ρs = 0.80 | 0.071 | 0.003% | 0.73% |
-| Persistence ρs = 0.95 | 0.069 | −0.009% | 0.81% |
-| Age distribution targeted, ρs free | 0.298 | −0.018% | 0.63% |
+| E-9 workers 74% as productive, full cost | 0.144 | 0.000% | 0.24% |
+| Exit taste shock σε = 0.05 | 0.061 | −0.053% | 0.77% |
+| Returns to scale α = 0.62 | 0.075 | 0.000% | 0.57% |
+| Returns to scale α = 0.72 | 0.065 | 0.007% | 1.11% |
+| Without the Ministry targets | 0.037 | 0.004% | 0.68% |
+| Persistence ρs = 0.80 | 0.071 | 0.003% | 0.78% |
+| Persistence ρs = 0.95 | 0.066 | 0.002% | 0.86% |
+| Age distribution targeted, ρs free | 0.298 | −0.017% | 0.66% |
 
 : Table 7: Robustness with recalibration.
 
@@ -429,24 +429,24 @@ redrawing eligibility over time, imperfect substitution between Korean and E-9 m
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
 assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
-full cost, the gain falls to 0.03 percent with the other parameters at their
-baseline values, and to 0.35 percent when the model is refit to the same targets ([Table 7](#tbl7)). In the survey,
+full cost, the gain falls to 0.09 percent with the other parameters at their
+baseline values, and to 0.24 percent when the model is refit to the same targets ([Table 7](#tbl7)). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 | Alternative model assumption | Equal limit | Permit price | Users at 2024 cap |
 |:----------------------------------------|-----------:|------------:|-----------------:|
-| Eligibility redrawn every three years | −0.067% | 0.74% | 1.2% |
-| Imperfect substitutes, η = 0.95 | −0.032% | 0.70% | 1.7% |
-| Caps × 1.2 (industry and regional uplifts) | −0.022% | 0.78% | 0.7% |
-| Caps × 0.5 | 0.044% | 0.76% | 3.8% |
-| E-9 workforce × 0.5 | −0.011% | 0.33% | 1.0% |
-| E-9 workforce × 2 | −0.072% | 0.85% | 1.1% |
+| Eligibility redrawn every three years | −0.067% | 0.68% | 1.2% |
+| Imperfect substitutes, η = 0.95 | −0.033% | 0.68% | 1.7% |
+| Caps × 1.2 (industry and regional uplifts) | −0.022% | 0.72% | 0.7% |
+| Caps × 0.5 | 0.044% | 0.70% | 3.8% |
+| E-9 workforce × 0.5 | −0.011% | 0.29% | 1.0% |
+| E-9 workforce × 2 | −0.080% | 0.85% | 1.1% |
 
 : Table 8: Alternative model assumptions (other parameters at baseline).
 
 ## 7.3. Identification and numerical accuracy {#sec7-3}
 
-The Jacobian of the targets with respect to the free parameters has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.010 percent, and it does not affect the results (the derivative of the permit-price gain with respect to it is 0.00006). With it held fixed, the condition number is 330. Following Andrews, Gentzkow, and Shapiro (2017), the permit-price gain depends mainly on two targets, the share of the 2019 cap used (−1.17 percentage points per 1 percent increase) and E-9 workers per EPS plant in 2019 (+1.07 percentage points per 1 percent increase). The two pull in opposite directions: together they pin down how far below its cap the typical EPS firm stays, and through it the premium and the cost of using EPS. Errors that move both targets together largely cancel; errors that move one without the other change the gain a lot, which is why we report the gain as the range of the refitted alternatives in [Table 7](#tbl7) rather than as a point. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83 percent instead of 0.72 percent, and the equal limit −0.003 percent instead of −0.064 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. One more accuracy issue concerns the permit price: many grid plants switch at the same price, so no single price uses exactly $M$ E-9 workers, and the baseline run uses 0.85 percent too many. Splitting the indifferent plants so that the market clears exactly gives a gain of 0.67 percent instead of 0.72 percent ([Appendix B.4](#appB-4)).
+The Jacobian of the targets with respect to the free parameters ([Appendix D](#appD)) has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.09 percent. With it held fixed, the condition number is 330. The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either direction moves the gain between 0.48 percent and 0.90 percent, so it is a range rather than a point, as in the refitted alternatives of [Table 7](#tbl7). On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83 percent instead of 0.67 percent, and the equal limit −0.003 percent instead of −0.064 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ exactly ([Appendix B.4](#appB-4)).
 
 # 8. Policy Implications and Limitations {#sec8}
 
@@ -455,7 +455,7 @@ at their cap, and the 2023 reform, which more than doubled the caps of small pla
 employment per workplace. Second, reforms should focus on who can use EPS: the eligibility rules, the
 Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. Third, a
 priced permit, such as a levy or an auction with the revenue returned, would send workers to the plants
-that value them most; in our model it raises net output by 0.72 percent with the same E-9 workforce.
+that value them most; in our model it raises net output by 0.67 percent with the same E-9 workforce.
 Fourth, such a reform has losers: under a price the smallest plants give up E-9 workers to mid-sized plants,
 and the distributional consequences should be weighed.
 
@@ -474,7 +474,7 @@ Korea ties the number of foreign workers a manufacturer may employ to its size. 
 that this link is not where output is lost: caps rarely bind, a large increase in caps barely changed E-9
 employment, and removing the size link changes net output by −0.06 percent. What matters is access.
 Allocating the same foreign workers to any plant willing to pay for them raises net output by
-0.72 percent, and expanding their number helps only if more plants can use them. Debates over the
+0.67 percent, and expanding their number helps only if more plants can use them. Debates over the
 EPS should focus on who can use the program rather than on the size schedule.
 
 # References {#references}
@@ -688,20 +688,13 @@ for $z$ over three standard deviations. Eligible and ineligible plants of each t
 
 ## B.4. Clearing the E-9 market {#appB-4}
 
-Today's rule and the equal limit clear the E-9 market almost exactly: E-9 use differs from $M$ by less than
-0.001 percent. The permit price does not, because demand jumps. Many grid plants share the same productivity, and they
-all switch at the same price, so at the clearing price of 0.4122 E-9 use is 0.8 percent above $M$ on one side and
-4.5 percent below it on the other. Brent's method stops at the first, so the results in Sections 1 to 7, which use a gain of
-+0.72 percent, are computed with 0.85 percent too many E-9 workers. The equilibrium has the indifferent plants
-split so that E-9 use equals $M$ exactly. Aggregates are linear in the measure of plants and the wage is the same on both sides,
-so mixing the two sides in the right proportion is exact.
-
-The exactly cleared gain is +0.67 percent in net output and +0.74 percent in Korean
-consumption, instead of +0.72 percent and +0.79 percent. Under the 2019 caps the exact gain is
-+0.66 percent instead of +0.74 percent. On the finer grid of [Section 7.3](#sec7-3) the jump is small and the exact gain is +0.83 percent.
-[Table A14](#tblA14) gives the exact gain for every refitted alternative. The adjustment is small next to the spread across
-alternatives. It is largest for the lowest gain, with E-9 workers 74 percent as productive: +0.35 percent as
-computed and +0.24 percent with exact clearing.
+Under today's rule and the equal limit a value of $e$ or $L$ uses exactly $M$ E-9 workers. Under the permit price, and
+under some cap tilts, E-9 demand jumps: many grid plants share the same productivity and switch at the same price. At the clearing
+price of 0.4122, E-9 use is 0.8 percent above $M$ if the indifferent plants use EPS and 4.5 percent below $M$
+if they do not. In equilibrium they split so that E-9 use equals $M$. We compute both sides of the jump and mix them in the
+proportion that does this. Aggregates are linear in the measure of plants and the wage is the same on both sides, so the mix is
+exact.
+On the finer grid of [Section 7.3](#sec7-3) the jump is close to zero.
 
 # Appendix C. The Baseline Economy {#appC}
 
@@ -760,6 +753,11 @@ The calibrated parameters come from a local random search from the previous cali
 parameters, for 40 rounds, and a Nelder–Mead refinement of 120 steps. Each candidate solves the economy twice, under the 2024 and the 2019 rules. The
 loss fell from 0.17 to 0.060.
 
+We then ran the baseline through the stopping rule of the refitted alternatives ([Section 7.1](#sec7-1), [Appendix F](#appF)), starting from the reported
+parameters: at least 15 rounds in a row without improvement at a step of 0.015. The loss went from 0.0604 to 0.0604 and the
+permit-price gain from +0.67 percent to +0.67 percent with the equal limit at −0.064 percent.
+
+
 **[To be filled from multistart_check.json when the run finishes.]**
 
 | Target ↓ / Parameter → | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ |
@@ -781,8 +779,9 @@ loss fell from 0.17 to 0.060.
 
 [Table A8](#tblA8) is the Jacobian of the targets: the percent change in each target from a 1 percent increase in each parameter, from central
 differences. Rows differ enough to have full rank, but no parameter is tied to one target. [Table 4](#tbl4) lists the target that responds
-most to each parameter, which is a guide and not a one-to-one match. The share of the cap used and E-9 workers per plant respond to
-every parameter with the same sign and similar size, which is why the permit-price gain is sensitive to the gap between them ([Section 7.3](#sec7-3)).
+most to each parameter, which is a guide and not a one-to-one match. The column is based on a 2 percent step. For
+$\lambda_A$, $\lambda_B$, and $c_{f,B}$ the target that responds most is a different one at some of the other step sizes we tried (1, 5, and 10
+percent), and at 10 percent this is also true of $c_m$ and $\psi$. The share of the cap used and E-9 workers per plant respond to every parameter with the same sign and similar size.
 
 ## D.3. Fit {#appD-3}
 
@@ -800,8 +799,8 @@ Eight of the 10 targets are within 10 percent of the data. The largest gaps are 
 |:------------------|----------------:|----------:|---------------:|----------:|------------------:|
 | Today, 2024 caps | Eligible share $e$ | 0.2117 | 0.0001% | 1.1699 | +0.0000% |
 | Today, 2019 caps | Eligible share $e$ | 0.2063 | 0.0000% | 1.1684 | +0.0000% |
-| Permit price, 2024 | Price $p$ | 0.4122 | 0.8496% | 1.1590 | +0.7236% |
-| Permit price, 2019 | Price $p$ | 0.4350 | 1.4440% | 1.1581 | +0.7446% |
+| Permit price, 2024 | Price $p$ | 0.4122 | 0.0000% | 1.1590 | +0.6691% |
+| Permit price, 2019 | Price $p$ | 0.4350 | 0.0000% | 1.1581 | +0.6595% |
 | Equal limit, 2024 | Limit $L$ | 50.5220 | 0.0000% | 1.1700 | −0.0641% |
 | Equal limit, 2019 | Limit $L$ | 15.6540 | 0.0000% | 1.1683 | +0.0149% |
 
@@ -815,30 +814,30 @@ output falls by 0.064 percent, which is close to the numerical accuracy of the g
 | Core Korean workers | 2–4 | 5–9 | 10–29 | 30 or more |
 |:---------------------------|----------:|----------:|----------:|----------:|
 | Share of E-9 workers, today | 15% | 20% | 34% | 31% |
-| Under the permit price | 0% | 10% | 90% | 0% |
+| Under the permit price | 0% | 9% | 91% | 0% |
 | Under the equal limit | 15% | 20% | 34% | 31% |
 
 : Table A10: Distribution of E-9 workers by plant size.
 
 Plants with fewer than 5 core workers employ 15 percent of E-9 workers today and none under the price, and plants with 5 to 9 fall from
-20 percent to 10 percent. Small eligible plants hire few E-9 workers each, and once they pay the price
+20 percent to 9 percent. Small eligible plants hire few E-9 workers each, and once they pay the price
 their savings no longer cover the fixed cost of using EPS. The
-number of plants rises by 2.6 percent.
+number of plants rises by 2.5 percent.
 
 ## E.3. Cap tilts {#appE-3}
 
 | Tilt $S$ | Net output | Korean households' consumption |
 |:----------|----------:|------------------------------:|
-| −1 | −0.067% | −0.070% |
+| −1 | −0.049% | −0.051% |
 | −0.5 | −0.061% | −0.064% |
-| −0.25 | −0.057% | −0.059% |
+| −0.25 | −0.056% | −0.059% |
 | 0 | −0.064% | −0.067% |
-| 0.15 | −0.064% | −0.067% |
-| 0.32 | −0.033% | −0.035% |
+| 0.15 | −0.064% | −0.066% |
+| 0.32 | −0.035% | −0.036% |
 | 0.5 | −0.035% | −0.037% |
-| 0.75 | −0.060% | −0.062% |
-| 1 | −0.014% | −0.015% |
-| 1.25 | −0.126% | −0.131% |
+| 0.75 | −0.060% | −0.063% |
+| 1 | −0.013% | −0.014% |
+| 1.25 | −0.122% | −0.126% |
 | 1.5 | −0.027% | −0.028% |
 | 2 | −0.179% | −0.185% |
 
@@ -873,31 +872,31 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
 ## F.1. How the refits were run {#appF-1}
 
-Each alternative is refit from the baseline parameters by the local search of [Appendix D](#appD). Our first run used a limit of 30 rounds per
+Each alternative is refit from the baseline parameters by the local search of [Appendix D](#appD). The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. [Table A14](#tblA14) shows the first and the final results. The settled fit is better by construction. It moves the
-permit-price gain in several checks by more than a tenth of a point, although the loss changes little, so the gain is less
-precise than the fit. The equal limit moves little.
+improvement, or 200 rounds. [Table A14](#tblA14) shows the loss at both points and the results at the settled parameters. 9 of the
+14 checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 
-| Alternative | Loss, 30 rounds | Loss, settled | Price, 30 rounds | Price, settled | Price, exact | Equal limit, settled |
-|:----------------------------------------|---------------:|-------------:|----------------:|--------------:|------------:|--------------------:|
-| Baseline | 0.060 | 0.060 | +0.72% | +0.72% | +0.67% | −0.064% |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | 0.084 | +2.29% | +2.29% | +2.29% | −0.019% |
-| Elasticity core/manual 1.4 | 0.066 | 0.064 | +0.73% | +0.81% | +0.80% | −0.050% |
-| Elasticity core/manual 2.0 | 0.066 | 0.066 | +0.51% | +0.51% | +0.52% | −0.013% |
-| Exogenous exit δ = 0.3% | 0.071 | 0.060 | +0.68% | +0.84% | +0.77% | −0.035% |
-| Pareto tail from the census CCDF slope | 0.074 | 0.070 | +0.64% | +0.50% | +0.53% | +0.000% |
-| E-9 workers 86% as productive, full cost | 0.075 | 0.071 | +0.52% | +0.44% | +0.44% | −0.015% |
-| E-9 workers 74% as productive, full cost | 0.148 | 0.144 | +0.25% | +0.35% | +0.24% | +0.000% |
-| Exit taste shock σε = 0.05 | 0.061 | 0.061 | +0.83% | +0.83% | +0.77% | −0.053% |
-| Returns to scale α = 0.62 | 0.079 | 0.075 | +0.57% | +0.52% | +0.57% | −0.001% |
-| Returns to scale α = 0.72 | 0.069 | 0.065 | +1.32% | +1.03% | +1.11% | +0.007% |
-| Without the Ministry targets | 0.038 | 0.037 | +0.77% | +0.67% | +0.68% | +0.004% |
-| Persistence ρs = 0.80 | 0.071 | 0.071 | +0.73% | +0.73% | +0.78% | +0.003% |
-| Persistence ρs = 0.95 | 0.069 | 0.069 | +0.81% | +0.81% | +0.83% | −0.009% |
-| Age distribution targeted, ρs free | 0.298 | 0.298 | +0.63% | +0.63% | +0.66% | −0.018% |
+| Alternative | Loss, 30 rounds | Loss, settled | Permit price | Equal limit |
+|:----------------------------------------|---------------:|-------------:|------------:|-----------:|
+| Baseline | 0.060 | 0.060 | +0.67% | −0.064% |
+| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | 0.084 | +2.29% | −0.019% |
+| Elasticity core/manual 1.4 | 0.066 | 0.064 | +0.80% | −0.050% |
+| Elasticity core/manual 2.0 | 0.066 | 0.066 | +0.52% | −0.013% |
+| Exogenous exit δ = 0.3% | 0.071 | 0.060 | +0.77% | −0.035% |
+| Pareto tail from the census CCDF slope | 0.074 | 0.070 | +0.53% | +0.000% |
+| E-9 workers 86% as productive, full cost | 0.075 | 0.071 | +0.44% | −0.015% |
+| E-9 workers 74% as productive, full cost | 0.148 | 0.144 | +0.24% | +0.000% |
+| Exit taste shock σε = 0.05 | 0.061 | 0.061 | +0.77% | −0.053% |
+| Returns to scale α = 0.62 | 0.079 | 0.075 | +0.57% | +0.000% |
+| Returns to scale α = 0.72 | 0.069 | 0.065 | +1.11% | +0.007% |
+| Without the Ministry targets | 0.038 | 0.037 | +0.68% | +0.004% |
+| Persistence ρs = 0.80 | 0.071 | 0.071 | +0.78% | +0.003% |
+| Persistence ρs = 0.95 | 0.069 | 0.066 | +0.86% | +0.002% |
+| Age distribution targeted, ρs free | 0.298 | 0.298 | +0.66% | −0.017% |
 
-: Table A14: Robustness with refitting: results after 30 rounds and after the search settled, and the gain with exact clearing of the E-9 market ([Appendix B.4](#appB-4)).
+: Table A14: Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.
 
 ![Figure A4. Permit-price gain and equal-limit change under every robustness check.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_robust.png){#figA4 width=6.3in}
 
@@ -918,7 +917,7 @@ precise than the fit. The equal limit moves little.
 | Returns to scale α = 0.72 | 0.945 | 3.30 | 0.023 | 0.447 | 0.642 | 1.36 | 0.254 | 0.089 | 6.00 |
 | Without the Ministry targets | 1.22 | 2.58 | 0.029 | 0.621 | 0.647 | 1.87 | 0.356 | 0.070 | 6.90 |
 | Persistence ρs = 0.80 | 1.27 | 2.59 | 0.024 | 0.698 | 0.640 | 1.66 | 0.378 | 0.074 | 6.47 |
-| Persistence ρs = 0.95 | 1.19 | 2.78 | 0.034 | 0.727 | 0.633 | 1.17 | 0.266 | 0.059 | 7.21 |
+| Persistence ρs = 0.95 | 1.13 | 2.88 | 0.033 | 0.722 | 0.642 | 1.18 | 0.263 | 0.059 | 7.33 |
 | Age distribution targeted, ρs free | 0.869 | 2.40 | 0.019 | 0.547 | 0.587 | 1.73 | 0.316 | 0.074 | 8.56 |
 
 : Table A15: Free parameters in each refitted alternative.
@@ -929,12 +928,12 @@ precise than the fit. The equal limit moves little.
 
 | Assumption | Fit loss | Permit price | Equal limit | Users at 2024 cap |
 |:----------------------------------------|----------:|------------:|-----------:|-----------------:|
-| Eligibility redrawn every year | 0.064 | +0.74% | −0.067% | 1.2% |
-| E-9 workers 86% as productive, full cost | 0.094 | +0.45% | −0.020% | 2.0% |
-| E-9 workers 74% as productive, full cost | 0.182 | +0.03% | +0.000% | 0.0% |
-| Caps × 0.25 | 1.113 | +0.64% | +0.040% | 5.7% |
+| Eligibility redrawn every year | 0.064 | +0.68% | −0.067% | 1.2% |
+| E-9 workers 86% as productive, full cost | 0.094 | +0.38% | −0.019% | 2.0% |
+| E-9 workers 74% as productive, full cost | 0.182 | +0.09% | +0.000% | 0.0% |
+| Caps × 0.25 | 1.113 | +0.58% | +0.040% | 5.7% |
 | Premium level × 0.8 | 0.109 | +0.49% | −0.059% | 1.3% |
-| Premium level × 1.2 | 0.073 | +1.11% | −0.027% | 1.7% |
+| Premium level × 1.2 | 0.073 | +0.97% | −0.027% | 1.7% |
 
 : Table A16: Other model checks, other parameters at baseline.
 

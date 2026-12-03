@@ -168,20 +168,13 @@ for $z$ over three standard deviations. Eligible and ineligible plants of each t
 """)
     if PC and "base_2024" in PC:
         b, b9, bf = PC["base_2024"], PC["base_2019"], PC.get("base_fine")
-        A(f"""Today's rule and the equal limit clear the E-9 market almost exactly: E-9 use differs from $M$ by less than
-0.001 percent. The permit price does not, because demand jumps. Many grid plants share the same productivity, and they
-all switch at the same price, so at the clearing price of {num(b['p'], 4)} E-9 use is {pct(b['jump_low'], 1)} above $M$ on one side and
-{pct(-b['jump_high'], 1)} below it on the other. Brent's method stops at the first, so the results in Sections 1 to 7, which use a gain of
-{pct(price, 2, True)}, are computed with {pct(b['jump_low'], 2)} too many E-9 workers. The equilibrium has the indifferent plants
-split so that E-9 use equals $M$ exactly. Aggregates are linear in the measure of plants and the wage is the same on both sides,
-so mixing the two sides in the right proportion is exact.
-
-The exactly cleared gain is {pct(b['price_exact'], 2, True)} in net output and {pct(b['welfare_korean_exact'], 2, True)} in Korean
-consumption, instead of {pct(price, 2, True)} and {pct(C['price_vs_2024']['welfare_korean'], 2, True)}. Under the 2019 caps the exact gain is
-{pct(b9['price_exact'], 2, True)} instead of {pct(C['price_vs_2019']['net_Y'], 2, True)}. {f"On the finer grid of Section 7.3 the jump is small and the exact gain is {pct(bf['price_exact'], 2, True)}." if bf and 'price_exact' in bf else ""}
-<<refits>> gives the exact gain for every refitted alternative. The adjustment is small next to the spread across
-alternatives. It is largest for the lowest gain, with E-9 workers 74 percent as productive: {pct(RC['R_productivity_low']['price'], 2, True)} as
-computed and {pct(PC['R_productivity_low']['price_exact'], 2, True)} with exact clearing.
+        A(f"""Under today's rule and the equal limit a value of $e$ or $L$ uses exactly $M$ E-9 workers. Under the permit price, and
+under some cap tilts, E-9 demand jumps: many grid plants share the same productivity and switch at the same price. At the clearing
+price of {num(b['p'], 4)}, E-9 use is {pct(b['jump_low'], 1)} above $M$ if the indifferent plants use EPS and {pct(-b['jump_high'], 1)} below $M$
+if they do not. In equilibrium they split so that E-9 use equals $M$. We compute both sides of the jump and mix them in the
+proportion that does this. Aggregates are linear in the measure of plants and the wage is the same on both sides, so the mix is
+exact.
+{f"On the finer grid of Section 7.3 the jump is close to zero." if bf and abs(bf['jump_low']) < 1e-3 else ""}
 """)
     else:
         A(TODO("price_clear.json"))
@@ -267,8 +260,9 @@ parameters, which are the best of the points we found, and the parameters of the
 
 <<jac>> is the Jacobian of the targets: the percent change in each target from a 1 percent increase in each parameter, from central
 differences. Rows differ enough to have full rank, but no parameter is tied to one target. Table 4 lists the target that responds
-most to each parameter, which is a guide and not a one-to-one match. The share of the cap used and E-9 workers per plant respond to
-every parameter with the same sign and similar size, which is why the permit-price gain is sensitive to the gap between them (Section 7.3).
+most to each parameter, which is a guide and not a one-to-one match. The column is based on a 2 percent step. For
+$\\lambda_A$, $\\lambda_B$, and $c_{{f,B}}$ the target that responds most is a different one at some of the other step sizes we tried (1, 5, and 10
+percent), and at 10 percent this is also true of $c_m$ and $\\psi$. The share of the cap used and E-9 workers per plant respond to every parameter with the same sign and similar size.
 """)
     get = g["get"]
     gaps = [abs(get(B24 if t["caps"] == 2024 else B19, t["moment"]) / t["value"] - 1) for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value")]
@@ -332,24 +326,23 @@ The grid of productivity makes plant sizes take few values, so the share at the 
     tab([["Count", *steps]] + [[lab] + [pct(bu[k][s]["share_of_group"], 2) for s in steps] for lab, k in GL], "Share of plants at each cap step in the model.", key="bunch")
 
     # ------------------------------------------------------------------------------------------------ F. Robustness
+    n_better = sum(R30[k]["loss"] - v["loss"] > 5e-5 for k, v in RC.items()) if RC and R30 else 0
     A(f"""# Appendix F. Robustness Details
 
 ## F.1. How the refits were run
 
-Each alternative is refit from the baseline parameters by the local search of Appendix D. Our first run used a limit of 30 rounds per
+Each alternative is refit from the baseline parameters by the local search of Appendix D. The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. <<refits>> shows the first and the final results. The settled fit is better by construction. It moves the
-permit-price gain in several checks by more than a tenth of a point, although the loss changes little, so the gain is less
-precise than the fit. The equal limit moves little.
+improvement, or 200 rounds. <<refits>> shows the loss at both points and the results at the settled parameters. {n_better} of the
+{len(RC)} checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 """)
     if RC and R30:
-        rows = [["Alternative", "Loss, 30 rounds", "Loss, settled", "Price, 30 rounds", "Price, settled", "Price, exact", "Equal limit, settled"],
-                ["Baseline", f"{loss:.3f}", f"{loss:.3f}", pct(price, 2, True), pct(price, 2, True), pct(PC["base_2024"]["price_exact"], 2, True) if PC else "—", pct(eq24, 3, True)]]
+        rows = [["Alternative", "Loss, 30 rounds", "Loss, settled", "Permit price", "Equal limit"],
+                ["Baseline", f"{loss:.3f}", f"{loss:.3f}", pct(price, 2, True), pct(eq24, 3, True)]]
         for k, v in RC.items():
-            ex = (PC or {}).get(k, {})
-            rows.append([REC_LAB.get(k, k), f"{R30[k]['loss']:.3f}", f"{v['loss']:.3f}", pct(R30[k]["price"], 2, True), pct(v["price"], 2, True),
-                         pct(ex["price_exact"], 2, True) if "price_exact" in ex else "—", pct(v["equal"], 3, True)])
-        tab(rows, "Robustness with refitting: results after 30 rounds and after the search settled, and the gain with exact clearing of the E-9 market (Appendix B.4).", key="refits")
+            rows.append([REC_LAB.get(k, k), f"{R30[k]['loss']:.3f}", f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)])
+        tab(rows, "Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.", key="refits")
     A(f"""{fig('fig_robust.png', 'Figure A4. Permit-price gain and equal-limit change under every robustness check.', '6.3in')}
 
 ## F.2. Refitted parameters

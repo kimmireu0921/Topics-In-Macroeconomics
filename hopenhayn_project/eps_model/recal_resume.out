@@ -97,3 +97,20 @@ TimeoutError: [Errno 60] Operation timed out: '/Users/mimi/Desktop/동ᄀ�
 [R_rho_s_0.80] DONE loss 0.077 -> 0.071 | price +0.733% equal +0.0029%
 ALL DONE
 [R_xi_0.22] start loss 0.0835
+[R_xi_0.22] settled after 20 rounds
+[R_xi_0.22] DONE loss 0.097 -> 0.084 | price +2.291% equal -0.0192%
+[R_rho_s_0.95] start loss 0.0685
+[R_rho_s_0.95] round 9 (step 0.015): loss 0.0680
+[R_rho_s_0.95] round 22 (step 0.015): loss 0.0680
+[R_rho_s_0.95] round 24 (step 0.015): loss 0.0670
+[R_rho_s_0.95] round 38 (step 0.015): loss 0.0658
+[R_rho_s_0.95] settled after 54 rounds
+[R_rho_s_0.95] DONE loss 0.210 -> 0.066 | price +0.931% equal +0.0094%
+[R_age_target] start loss 0.2978
+[R_age_target] settled after 20 rounds
+[R_age_target] DONE loss 0.298 -> 0.298 | price +0.634% equal -0.0176%
+ALL DONE
+[baseline_settle] start loss 0.0604
+[baseline_settle] settled after 20 rounds
+[baseline_settle] DONE loss 0.0604 -> 0.0604 | price +0.669% equal -0.0641%
+BASELINE DONE

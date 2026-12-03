@@ -525,7 +525,7 @@ gain most from E-9 workers.
 ## 6.2 Access
 
 Letting any plant hire E-9 workers at a permit price changes the allocation more. The price that uses
-the E-9 workforce (to within 1 percent; Appendix B.4) is {pct(p_price / w_price, 0)} of the wage. Net output rises by {pct(price['net_Y'], 2)},
+exactly the E-9 workforce (Appendix B.4) is {pct(p_price / w_price, 0)} of the wage. Net output rises by {pct(price['net_Y'], 2)},
 gross output by {pct(price['Y'], 2)}, the number of plants by {pct(price['firms'], 1)}, and Korean households'
 consumption by {pct(price['welfare_korean'], 2)}. E-9 workers move away from the largest plants, which can hire
 Koreans at little extra cost, toward mid-sized plants where Korean manual workers are scarcest. Plants
@@ -582,34 +582,26 @@ arows = [["Alternative model assumption", "Equal limit", "Permit price", "Users 
     [lab, pct(TR[k]["equal"], 3), pct(TR[k]["price"], 2), pct(TR[k]["at_cap_2024"], 1)] for k, lab in A_LAB if k in TR and "equal" in TR[k]]
 if ID and "jacobian" in ID:
     import numpy as _np
-    TLOW = dict(use_of_cap="the share of the 2019 cap used", eps_per_user_2019="E-9 workers per EPS plant in 2019",
-                eps_per_user="E-9 workers per EPS plant in 2024", users_size="workers at EPS firms", eps_share_users="the E-9 share at EPS firms",
-                share_small="the share of plants with 1–4 workers", share_50plus="the share of plants with 50 or more workers",
-                exit_rate="the exit rate", avg_size="average plant size", users="the share of plants using EPS")
-    WLAB = dict(lamA="the weight of manual work in light plants, $\\lambda_A$")
     jac = ID["jacobian"]
-    _P, _T = jac["params"], jac["targets"]
+    IS = J("hopenhayn_project/eps_model/ident_steps.json")
+    _P = jac["params"]
     _G = _np.array(jac["G"])
-    _dP = _np.array([jac["d_price_dlogtheta"][k] for k in _P])
-    _sv, _vt = _np.linalg.svd(_G, full_matrices=False)[1:]
+    _vt = _np.linalg.svd(_G, full_matrices=False)[2]
     weak = _P[int(_np.argmax(_np.abs(_vt[-1])))]                      # parameter behind the smallest singular value
     _keep = [i for i, k in enumerate(_P) if k != weak]
-    _G2, _dP2 = _G[:, _keep], _dP[_keep]
-    cond2 = _np.linalg.cond(_G2)
-    _s1 = -(_dP2 @ -_np.linalg.solve(_G2.T @ _G2, _G2.T)) * 0.01        # price gain per +1% in each target, weak parameter fixed
-    top = sorted(zip(_T, _s1), key=lambda kv: -abs(kv[1]))[:2]
-    weak_el = max(abs(x) for x in _G[:, _P.index(weak)])
-    ident_text = (f"The Jacobian of the targets with respect to the free parameters has full rank ({jac['rank']} of "
-                  f"{len(_P)}), but its condition number is {jac['cond']:,.0f}. Almost all of this comes from one parameter, "
-                  f"{WLAB.get(weak, FREE_LAB[weak])}: a 1 percent change in it moves no target by more than {100 * weak_el * 0.01:.3f} percent, "
-                  f"and it does not affect the results (the derivative of the permit-price gain with respect to it is "
-                  f"{abs(jac['d_price_dlogtheta'][weak]):.5f}). With it held fixed, the condition number is {cond2:,.0f}. "
-                  f"Following Andrews, Gentzkow, and Shapiro (2017), the permit-price gain depends mainly on two targets, "
-                  + " and ".join(f"{TLOW.get(n, n)} ({f'{100 * v:+.2f}'.replace('-', '−')} percentage points per 1 percent increase)" for n, v in top)
-                  + ". The two pull in opposite directions: together they pin down how far below its cap the typical EPS firm "
-                  "stays, and through it the premium and the cost of using EPS. Errors that move both targets together largely "
-                  "cancel; errors that move one without the other change the gain a lot, which is why we report the gain as "
-                  "the range of the refitted alternatives in Table 7 rather than as a point.")
+    cond2 = _np.linalg.cond(_G[:, _keep])
+    weak_el = max(_np.abs(_np.array(v["G"])[:, _P.index(weak)]).max() for v in IS["steps"].values())
+    _ten = IS["steps"]["0.1"]["price_minus_plus"]
+    _all10 = [x for k, pm in _ten.items() for x in pm]
+    ident_text = (f"The Jacobian of the targets with respect to the free parameters (Appendix D) has full rank ({jac['rank']} of "
+                  f"{len(_P)}), but its condition number is {jac['cond']:,.0f}. Almost all of this comes from one parameter, the weight of "
+                  f"manual work in light plants, $\\lambda_A$: a 1 percent change in it moves no target by more than {weak_el:.2f} "
+                  f"percent. With it held fixed, the condition number is {cond2:,.0f}. "
+                  f"The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in "
+                  f"Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 "
+                  f"percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either "
+                  f"direction moves the gain between {pct(min(_all10), 2)} and {pct(max(_all10), 2)}, so it is a range rather than "
+                  f"a point, as in the refitted alternatives of Table 7.")
     g = ID.get("grid")
     grid_text = (f" On a finer productivity grid ({g[1]['grid'].get('nx')} Pareto and {g[1]['grid'].get('nz')} Tauchen nodes) "
                  f"the permit-price gain is {pct(g[1]['price'], 2)} instead of {pct(g[0]['price'], 2)}, and the equal limit "
@@ -619,10 +611,8 @@ else:
     ident_text, grid_text = TODO("ident_v10.json"), ""
 
 PC = opt("hopenhayn_project/eps_model/price_clear.json")
-clear_text = (f" One more accuracy issue concerns the permit price: many grid plants switch at the same price, so no single price "
-              f"uses exactly $M$ E-9 workers, and the baseline run uses {pct(PC['base_2024']['jump_low'], 2)} too many. Splitting the indifferent plants so that the "
-              f"market clears exactly gives a gain of {pct(PC['base_2024']['price_exact'], 2)} instead of {pct(price['net_Y'], 2)} (Appendix B.4)."
-              if PC else "")
+clear_text = (" At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ "
+              "exactly (Appendix B.4).")
 
 A(f"""# 7. Robustness
 

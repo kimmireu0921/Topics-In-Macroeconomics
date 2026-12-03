@@ -1,0 +1,57 @@
+== ident Thu Dec  3 14:31:51 KST 2026
+cond 6574.067183234706 rank 9 of 9
+avg_size              +0.02   +0.14   +0.01   +0.90   +0.36   +0.66   +0.54   +0.24   -0.00
+share_small           +0.02   -0.00   -0.00   -0.36   -0.44   -0.09   -0.51   -0.18   +0.46
+share_50plus          -0.06   +0.16   +0.01   +0.62   +0.73   +0.60   +1.46   +0.56   -1.34
+exit_rate             -0.06   +0.19   +0.01   +0.66   +0.87   +0.67   +0.87   +0.61   -1.47
+users                 -0.13   -0.18   +0.01   +0.48   -0.46   +0.06   +1.05   +0.34   -0.55
+eps_share_users       +0.16   +0.30   -0.00   +0.34   +0.49   +0.24   -0.17   -0.05   -0.13
+users_size            +0.08   +0.17   -0.00   +0.18   +0.07   +0.27   -0.30   -0.12   +0.45
+use_of_cap            +0.25   +0.50   -0.01   +0.59   +0.59   +0.60   -0.59   -0.26   +0.59
+eps_per_user_2019     +0.17   +0.42   -0.00   +0.54   +0.54   +0.57   -0.55   -0.21   +0.54
+eps_per_user          +0.16   +0.34   -0.00   +0.40   +0.87   +0.61   -0.58   -0.12   +0.60
+params: ['cm', 'psi', 'lamA', 'cfA', 'lamB', 'cfB', 'shB', 'sigma_s', 'ce']
+price gain per +10% in each target (pp): {'avg_size': 1.175, 'share_small': -0.009, 'share_50plus': -0.499, 'exit_rate': -1.314, 'users': 0.498, 'eps_share_users': 2.519, 'users_size': -2.693, 'use_of_cap': -1.571, 'eps_per_user_2019': 0.008, 'eps_per_user': 1.398}
+== grid Thu Dec  3 14:44:54 KST 2026
+[{'grid': {}, 'price': 0.0066908296302918835, 'equal': -0.0006408748527459984}, {'grid': {'nx': 36, 'nz': 15}, 'price': 0.008270463595903887, 'equal': -2.5013097546655594e-05}]
+== tests Thu Dec  3 14:50:41 KST 2026
+base                     loss 0.060 e 0.212 price +0.669% equal -0.0641% at-cap24 0.010864499675230422 slope 0.000
+A1_redraw_3yr            loss 0.064 e 0.218 price +0.684% equal -0.0667% at-cap24 0.011520357486305996 slope 0.000
+A1_redraw_1yr            loss 0.064 e 0.218 price +0.684% equal -0.0667% at-cap24 0.01152098334609503 slope 0.000
+A2_productivity_mid      loss 0.094 e 0.243 price +0.379% equal -0.0189% at-cap24 0.02046261217087081 slope -0.000
+A2_productivity_low      loss 0.182 e 0.457 price +0.086% equal +0.0000% at-cap24 0.0 slope 0.000
+A3_eta_095               loss 0.061 e 0.212 price +0.682% equal -0.0326% at-cap24 0.01690229141769735 slope 0.000
+A4_caps_x1.2_uplifts     loss 0.106 e 0.206 price +0.722% equal -0.0220% at-cap24 0.006815103303380488 slope 0.000
+A4_caps_x0.5             loss 0.379 e 0.240 price +0.702% equal +0.0441% at-cap24 0.038466567698736756 slope 0.000
+A4_caps_x0.25            loss 1.113 e 0.290 price +0.584% equal +0.0397% at-cap24 0.057333022835196215 slope 0.000
+A5_quota_x0.5            loss 0.322 e 0.108 price +0.286% equal -0.0113% at-cap24 0.009935597627035716 slope 0.000
+A5_quota_x2              loss 0.991 e 0.409 price +0.849% equal -0.0805% at-cap24 0.010902991991413296 slope 0.000
+A6_cm_x0.5               loss 0.338 e 0.192 price +nan% equal +nan% at-cap24 0.007789172840359282 slope 0.003
+A6_cm_x0.25              loss 0.692 e 0.176 price +nan% equal +nan% at-cap24 0.006144316300175145 slope 0.002
+A6_cm_survey_money       loss 2.191 e 0.167 price +nan% equal +nan% at-cap24 0.004133667730903527 slope 0.004
+S_xi_0.22                loss 0.097 e 0.171 price +2.083% equal -0.0136% at-cap24 0.014635801420137156 slope 0.003
+S_sigma_1.4              loss 0.213 e 0.169 price +0.849% equal -0.0309% at-cap24 0.008976575892884347 slope 0.003
+S_sigma_2.0              loss 0.704 e 0.511 price +0.381% equal +0.0434% at-cap24 0.027962556103464105 slope 0.000
+S_delta_0.003            loss 0.283 e 0.203 price +0.824% equal -0.0213% at-cap24 0.011408848554118238 slope 0.000
+S_gamma_ccdf             loss 0.166 e 0.204 price +0.747% equal -0.0085% at-cap24 0.012284105735522334 slope 0.000
+S_psi_x0.8               loss 0.109 e 0.228 price +0.494% equal -0.0590% at-cap24 0.013398768725146448 slope -0.000
+S_psi_x1.2               loss 0.073 e 0.204 price +0.970% equal -0.0270% at-cap24 0.016902505220280296 slope 0.000
+DONE
+age run resumed Thu Dec  3 15:00:00 KST 2026
+== refits Thu Dec  3 15:44:48 KST 2026
+[R_delta_0.003] price +0.841% -> +0.765% | equal -0.0351% -> -0.0351%
+[R_sigma_1.4] price +0.806% -> +0.803% | equal -0.0499% -> -0.0499%
+[R_sigma_2.0] price +0.507% -> +0.520% | equal -0.0125% -> -0.0125%
+[R_xi_0.22] price +2.291% -> +2.292% | equal -0.0192% -> -0.0192%
+[R_sig_e_0.05] price +0.825% -> +0.774% | equal -0.0534% -> -0.0534%
+[R_productivity_low] price +0.346% -> +0.245% | equal +0.0000% -> +0.0000%
+[R_gamma_ccdf] price +0.500% -> +0.532% | equal +0.0005% -> +0.0005%
+[R_productivity_mid] price +0.439% -> +0.445% | equal -0.0155% -> -0.0155%
+[R_alpha_0.72] price +1.025% -> +1.115% | equal +0.0075% -> +0.0075%
+[R_no_ministry_targets] price +0.671% -> +0.681% | equal +0.0043% -> +0.0043%
+[R_alpha_0.62] price +0.515% -> +0.568% | equal -0.0005% -> +0.0000%
+[R_rho_s_0.80] price +0.733% -> +0.777% | equal +0.0029% -> +0.0029%
+[R_rho_s_0.95] price +0.931% -> +0.859% | equal +0.0094% -> +0.0018%
+[R_age_target] price +0.634% -> +0.659% | equal -0.0176% -> -0.0167%
+RECAL EVAL DONE
+== EXACT DONE Thu Dec  3 16:01:38 KST 2026
