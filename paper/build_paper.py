@@ -86,11 +86,11 @@ def house_style(text):
         h = re.match(r"^(##+) (\d+\.\d+) (.*)$", line)
         if h:
             out.append(f"{h.group(1)} {h.group(2)}. {h.group(3)}"); i += 1; continue
-        if re.match(r"^: Table \d+\.", line):
+        if re.match(r"^: Table A?\d+\.", line):
             block = [line]
             while i + 1 < len(lines) and lines[i + 1].strip():
                 i += 1; block.append(lines[i])
-            cap = re.sub(r"^: Table (\d+)\.", r": Table \1:", " ".join(block))
+            cap = re.sub(r"^: Table (A?\d+)\.", r": Table \1:", " ".join(block))
             cap, _, src = cap.partition(" Source: ")
             out.append(_prose(cap))
             if src:
@@ -113,14 +113,20 @@ def crossref(text):
         if h:
             out.append(f"{line} {{#sec{h.group(2)}{'-' + h.group(3) if h.group(3) else ''}}}")
             continue
-        if re.match(r"^# (Appendix|References)$", line):
-            out.append(f"{line} {{#{line[2:].lower()}}}")
+        if line == "# References":
+            out.append(line + " {#references}")
+            continue
+        ap = re.match(r"^# Appendix ([A-G])\. |^## ([A-G])\.(\d+)\. ", line)
+        if ap:
+            out.append(line + (f" {{#app{ap.group(1)}}}" if ap.group(1) else f" {{#app{ap.group(2)}-{ap.group(3)}}}"))
             continue
         if not line.startswith(("#", "title:", "author:", "date:")):
             line = re.sub(r"(?<![\[#])\bSection (\d+)(?:\.(\d+))?",
                           lambda m: f"[{m.group(0)}](#sec{m.group(1)}{'-' + m.group(2) if m.group(2) else ''})", line)
+            line = re.sub(r"(?<![\[#])\bAppendix ([A-G])(?:\.(\d+))?\b",
+                          lambda m: f"[{m.group(0)}](#app{m.group(1)}{'-' + m.group(2) if m.group(2) else ''})", line)
             line = re.sub(r"(?<!!\[)(?<![\[#])\bFigure (A?\d+)\b", lambda m: f"[{m.group(0)}](#fig{m.group(1)})", line)
-            line = re.sub(r"(?<!: )(?<![\[#])\bTable (\d+)\b", lambda m: f"[{m.group(0)}](#tbl{m.group(1)})", line)
+            line = re.sub(r"(?<!: )(?<![\[#])\bTable (A?\d+)\b", lambda m: f"[{m.group(0)}](#tbl{m.group(1)})", line)
         out.append(line)
     return "\n".join(out)
 
@@ -249,7 +255,7 @@ favors small plants: it allows 3 E-9 workers per Korean worker at a plant with 5
 reply to our disclosure request (November 30, 2026), annex 1. Between September 2022 and September 2023 an
 intermediate schedule applied.
 
-E-9 workers are concentrated around Seoul and in the industrial southeast (Figure A1 in the appendix shows
+E-9 workers are concentrated around Seoul and in the industrial southeast (Figure A1 shows
 workplaces with E-9 workers by region): Gyeonggi Province alone had {REG['workplaces']['경기']['2025']:,} of the
 {REG['workplaces_total']['2025']:,} such workplaces across all industries at the end of 2025.
 """)
@@ -453,8 +459,8 @@ We set {len([k for k in ORDER_EXT if k in EXT])} parameters outside the model (T
 {len(CFG['free'])} to minimize the sum of squared percentage gaps between {len([t for t in CFG['targets'] if t.get('weight', 0) > 0 and t.get('value') is not None])}
 model moments and their data counterparts, with equal weights (Table 4). Census, exit, and 2024 E-9 moments
 are computed under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang, and 2019 E-9 moments under the
-2019 caps and workforce, the rules those firms faced. The search combines 400 random starting points, a
-local random search from the best five, and a Nelder–Mead refinement.
+2019 caps and workforce, the rules those firms faced. The search is a local random search from our
+previous calibration followed by a Nelder–Mead refinement; Appendix D reports the search and the checks on it.
 
 {table(ext_rows, ["l", "r", "l"])}
 
@@ -519,7 +525,7 @@ gain most from E-9 workers.
 ## 6.2 Access
 
 Letting any plant hire E-9 workers at a permit price changes the allocation more. The price that uses
-exactly the E-9 workforce is {pct(p_price / w_price, 0)} of the wage. Net output rises by {pct(price['net_Y'], 2)},
+the E-9 workforce (to within 1 percent; Appendix B.4) is {pct(p_price / w_price, 0)} of the wage. Net output rises by {pct(price['net_Y'], 2)},
 gross output by {pct(price['Y'], 2)}, the number of plants by {pct(price['firms'], 1)}, and Korean households'
 consumption by {pct(price['welfare_korean'], 2)}. E-9 workers move away from the largest plants, which can hire
 Koreans at little extra cost, toward mid-sized plants where Korean manual workers are scarcest. Plants
@@ -612,13 +618,19 @@ if ID and "jacobian" in ID:
 else:
     ident_text, grid_text = TODO("ident_v10.json"), ""
 
+PC = opt("hopenhayn_project/eps_model/price_clear.json")
+clear_text = (f" One more accuracy issue concerns the permit price: many grid plants switch at the same price, so no single price "
+              f"uses exactly $M$ E-9 workers, and the baseline run uses {pct(PC['base_2024']['jump_low'], 2)} too many. Splitting the indifferent plants so that the "
+              f"market clears exactly gives a gain of {pct(PC['base_2024']['price_exact'], 2)} instead of {pct(price['net_Y'], 2)} (Appendix B.4)."
+              if PC else "")
+
 A(f"""# 7. Robustness
 
 ## 7.1 Parameters and targets
 
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit (Table 7). We also refit the
-model without the two Ministry targets, at two other values of productivity persistence, and with the
+model without the two Ministry targets (Appendix F gives the refitted parameters), at two other values of productivity persistence, and with the
 census age distribution as an additional target. {rec_text}
 
 {rec_table}
@@ -640,7 +652,7 @@ firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first 
 
 ## 7.3 Identification and numerical accuracy
 
-{ident_text}{grid_text}
+{ident_text}{grid_text}{clear_text}
 """)
 
 A(f"""# 8. Policy Implications and Limitations
@@ -671,23 +683,6 @@ employment, and removing the size link changes net output by {pct(eq24['net_Y'],
 Allocating the same foreign workers to any plant willing to pay for them raises net output by
 {pct(price['net_Y'], 2)}, and expanding their number helps only if more plants can use them. Debates over the
 EPS should focus on who can use the program rather than on the size schedule.
-
-# Appendix
-
-{fig('fig_map.png', 'Figure A1. Workplaces with E-9 workers by region, end of 2025, all industries (Gwangju and Jeollanam-do reported together). Source: Ministry reply (November 30, 2026), annex 2.', '3.6in')}
-
-**Computation.** Plants choose core and manual workers on a grid; for each grid point the largest feasible
-number of E-9 workers under the cap is computed once. Values are found by value iteration and the stationary
-distribution by iterating the law of motion. The free-entry condition pins down the wage and the E-9 market
-condition pins down $e$ (or $p$, $L$, $A$); both are solved by Brent's method. 
-
-**Replication package.** All code and data we are permitted to share are at
-<https://github.com/kimmireu0921/Topics-In-Macroeconomics>; `REPLICATION.md` lists the steps and the file behind
-each table and figure. The repository contains the model, the calibration and every experiment, the scripts that
-compute each target from the census and the survey, the Ministry's reply as data and in English translation, and the
-scripts that build every table and figure in this paper. The MDIS census and the EPS survey microdata cannot be
-redistributed; the repository includes the aggregates computed from them, so every step after the data step runs
-without the microdata.
 
 # References
 
@@ -732,6 +727,20 @@ Establishments." *Review of Economic Dynamics* 11 (4): 707–20.
 and Labor, reply to our disclosure request (November 30, 2026); Statistics Korea, business demography
 (기업생멸행정통계), October 2026 release; Ministry of Employment and Labor, occupational labor force survey at
 establishments (직종별사업체노동력조사), first half of 2026.
+""")
+
+import appendix
+A("```{=openxml}\n<w:p><w:r><w:br w:type=\"page\"/></w:r></w:p>\n```\n")
+A(appendix.build(globals()))
+A("""## G.3. Replication package
+
+All code and data we are permitted to share are at
+<https://github.com/kimmireu0921/Topics-In-Macroeconomics>; `REPLICATION.md` lists the steps and the file behind
+each table and figure. The repository contains the model, the calibration and every experiment, the scripts that
+compute each target from the census and the survey, the Ministry's reply as data and in English translation, and the
+scripts that build every table and figure in this paper. The MDIS census and the EPS survey microdata cannot be
+redistributed; the repository includes the aggregates computed from them, so every step after the data step runs
+without the microdata.
 """)
 
 text = house_style(crossref("\n".join(md)))

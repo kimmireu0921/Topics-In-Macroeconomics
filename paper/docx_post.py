@@ -81,12 +81,24 @@ def tables(doc):
             r2 = re.sub(r"<w:p>(?!<w:pPr>)", "<w:p><w:pPr><w:keepNext /></w:pPr>", r2)
             t = t.replace(r, r2, 1)
         return t
-    doc = re.sub(r"<w:tbl>.*?</w:tbl>", keep, doc, flags=re.S)
+    # wide tables (7 or more columns): 8.5 pt and narrow cell margins; long ones may break across pages between rows
+    def wide(m):
+        t = m.group(0)
+        if len(re.findall(r"<w:gridCol\b", t)) < 7:
+            return t
+        t = re.sub(r"<w:r>(?:<w:rPr>(.*?)</w:rPr>)?(?=<w:t\b)", lambda q: "<w:r><w:rPr>" + (q.group(1) or "") + '<w:sz w:val="17" /></w:rPr>', t, flags=re.S)
+        mar = '<w:tblCellMar><w:left w:w="50" w:type="dxa" /><w:right w:w="50" w:type="dxa" /></w:tblCellMar>'
+        t = re.sub(r"<w:tblCellMar>.*?</w:tblCellMar>", "", t, count=1, flags=re.S)
+        return re.sub(r"(<w:tblLook|</w:tblPr>)", mar + r"\1", t, count=1)
+    doc = re.sub(r"<w:tbl>.*?</w:tbl>", wide, doc, flags=re.S)
+    doc = re.sub(r"<w:tbl>.*?</w:tbl>", lambda m: m.group(0) if m.group(0).count("<w:tr>") > 14 else keep(m), doc, flags=re.S)
+    # a little air between a table and the paragraph under it
+    doc = re.sub(r'(</w:tbl>\s*<w:p><w:pPr><w:pStyle w:val="(?:FirstParagraph|BodyText)" />)', r'\1<w:spacing w:before="160" />', doc)
     # bookmark tblN on the caption paragraph "Table N. ..." so that links to #tblN land on the table
     n = [0]
 
     def cap(m):
-        num = re.search(r"<w:t[^>]*>\s*Table (\d+)[.:]", m.group(0))
+        num = re.search(r"<w:t[^>]*>\s*Table (A?\d+)[.:]", m.group(0))
         if not num:
             return m.group(0)
         n[0] += 1

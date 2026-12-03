@@ -9,6 +9,8 @@ counted, and given the mean (and the 1-4 / 50+ shares) of unmasked plants in the
 Layout for 2010-2024 except 2013-14: industry letter in column 9, total workers in column 13.
 """
 import glob
+import json
+import os
 import sys
 import zipfile
 
@@ -43,3 +45,8 @@ print(f"{YEAR}: plants {plants:,}, masked {int(mk.sum()):,} {dict(mk)}")
 print(f"workers {workers:,.0f} | average size {workers / plants:.2f} | share 1-4 workers {small / plants:.3f} | "
       f"share 50+ {large / plants:.4f}")
 print(f"unmasked only: plants {len(v):,}, average {v.mean():.2f}, share 1-4 {(v <= 4).mean():.3f}, share 50+ {(v >= 50).mean():.4f}")
+
+out = dict(year=int(YEAR), plants=plants, masked=int(mk.sum()), masked_by_code={k: int(c) for k, c in mk.items()}, workers=float(workers),
+           average_size=float(workers / plants), share_1_4=float(small / plants), share_50plus=float(large / plants),
+           unmasked=dict(plants=len(v), average_size=float(v.mean()), share_1_4=float((v <= 4).mean()), share_50plus=float((v >= 50).mean())))
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"census_targets_{YEAR}.json"), "w"), indent=1)
