@@ -2,7 +2,7 @@
  "items": [
   {
    "title": "D1. The extra cost of Korean manual workers is a real cost, not higher pay (survey Q4, Q6, Q13)",
-   "text": "If small plants paid Korean workers more, the premium would be a transfer and the permit-price gain would mostly vanish (+0.02% when the premium is treated as pay). The survey shows the opposite pattern: the unfilled share falls steeply with size while the Korean-to-EPS wage ratio is flat. 77% of firms that tried to hire Koreans had difficulty; the main reason was no applicants (49%), not cost (21%).",
+   "text": "If small plants paid Korean workers more, the premium would be a transfer and the permit-price gain would mostly vanish (-0.08% when the premium is treated as pay). The survey shows the opposite pattern: the unfilled share falls steeply with size while the Korean-to-EPS wage ratio is flat. 77% of firms that tried to hire Koreans had difficulty; the main reason was no applicants (49%), not cost (21%).",
    "table": "| Korean workers | 1-5 | 6-10 | 11-30 | 31-50 | 51-plus |\n|---|---|---|---|---|---|\n| Planned Korean manual hires not filled | 56% | 44% | 39% | 19% | 11% |\n| Korean ÷ EPS monthly wage (median) | 1.12 | 1.12 | 1.12 | 1.12 | 1.07 |",
    "verdict": "Supported. The difficulty shows up as empty jobs, not wages, so treating the premium as a resource cost is consistent with the data. Its money size (ψ) is not measured directly and stays calibrated."
   },
@@ -29,8 +29,8 @@
   },
   {
    "title": "D6. Parameters now set from outside the model",
-   "text": "| Parameter | Value | Source |\n|---|---|---|\n| ρ (core vs manual) | 0.333 | Elasticity of substitution 1.5 between more and less educated workers, Ciccone and Peri (2005) |\n| ξ (premium falls with size) | 0.50 | Survey Q4 slope (D2) |\n| δ (exit floor) | 0.6% | Statistics Korea 기업생멸행정통계 (Oct 22, 2026), table 1.3: enterprises with 50+ workers, 210 exits in 2024 out of 35,676 |\n| γ (productivity tail) | 4.52 | Census 2024 size tail of plants with 50+ workers, ζ = 1.39 (censored maximum likelihood); γ = ζ / (1 − α) |",
-   "verdict": "Each is now pinned by a source. Free parameters fall from 13 to 9, against 8 targets now and 13 once the Ministry data arrive. The v8 calibration had chosen γ = 4.56 by itself, close to the census tail, which supports the earlier fit."
+   "text": "| Parameter | Value | Source |\n|---|---|---|\n| ρ (core vs manual) | 0.333 | Elasticity of substitution 1.5 between more and less educated workers, Ciccone and Peri (2005) |\n| ξ (premium falls with size) | 0.50 | Survey Q4 slope (D2) |\n| δ (exit floor) | 0.6% | Statistics Korea 기업생멸행정통계 (Oct 22, 2026), table 1.3: enterprises with 50+ workers, 210 exits in 2024 out of 35,676 |\n| α (returns to scale) | 0.67 | Asturias, Hur, Kehoe and Ruhl (2023), Table 4: one technology for the US, Chile and Korea |\n| γ (productivity tail) | 4.22 | Census 2024 size tail of plants with 50+ workers, ζ = 1.39 (censored maximum likelihood); γ = ζ / (1 − α) |\n| β (discount factor) | 0.96 | Standard annual value |\n| σ_ε (exit taste shock) | 0.1 | Smoothing only; 0.05 as robustness |",
+   "verdict": "Each has a source except the persistence of the transitory shock, which is held at 0.8975, the value of our first calibration to Korea's size distribution; section R refits the model at 0.80 and 0.95. Nine parameters are calibrated to ten targets. The v8 calibration had chosen γ = 4.56 by itself, close to the census tail."
   },
   {
    "title": "D7. Is EPS rationed? (Ministry reply, Nov 30, 2026, items 4 and 5)",

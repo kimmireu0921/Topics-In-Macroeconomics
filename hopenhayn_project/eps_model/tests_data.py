@@ -14,6 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 df = pd.read_stata(os.path.expanduser("~/EPS_data/eps.dta"), convert_categoricals=False)
 num = lambda c: pd.to_numeric(df[c], errors="coerce")
 PE = json.load(open(os.path.join(HERE, "..", "..", "bunching", "premium_evidence.json")))
+PAY = json.load(open(os.path.join(HERE, "results_v9.json")))["changes"]["price_premium_as_pay_vs_2024"]
 items = []
 
 # ---- D1 premium is a cost, not pay
@@ -24,7 +25,7 @@ tab += "\n| Korean ÷ EPS monthly wage (median) | " + " | ".join(f"{r['wage_rati
 items.append(dict(
     title="D1. The extra cost of Korean manual workers is a real cost, not higher pay (survey Q4, Q6, Q13)",
     text=(f"If small plants paid Korean workers more, the premium would be a transfer and the permit-price gain would mostly vanish "
-          f"(+0.02% when the premium is treated as pay). The survey shows the opposite pattern: the unfilled share falls steeply with "
+          f"({100 * PAY:+.2f}% when the premium is treated as pay). The survey shows the opposite pattern: the unfilled share falls steeply with "
           f"size while the Korean-to-EPS wage ratio is flat. {100 * PE['share_with_difficulty']:.0f}% of firms that tried to hire Koreans had "
           f"difficulty; the main reason was no applicants ({100 * PE['reason_no_applicants']:.0f}%), not cost ({100 * PE['reason_labor_cost']:.0f}%)."),
     table=tab,
@@ -100,12 +101,11 @@ items.append(dict(
           "| δ (exit floor) | 0.6% | Statistics Korea 기업생멸행정통계 (Oct 22, 2026), table 1.3: enterprises with 50+ workers, 210 exits in 2024 out of 35,676 |\n"
           f"| α (returns to scale) | 0.67 | Asturias, Hur, Kehoe and Ruhl (2023), Table 4: one technology for the US, Chile and Korea |\n"
           f"| γ (productivity tail) | {zeta / 0.33:.2f} | Census 2024 size tail of plants with 50+ workers, ζ = {zeta:.2f} (censored maximum likelihood); γ = ζ / (1 − α) |\n"
-          "| β (discount factor) | 0.96 | Annual real interest rate of 4% |\n"
+          "| β (discount factor) | 0.96 | Standard annual value |\n"
           "| σ_ε (exit taste shock) | 0.1 | Smoothing only; 0.05 as robustness |"),
-    verdict=("Each is pinned by a source. Ten parameters are calibrated to eleven targets. α and the persistence of the transitory shock "
-             "were fixed up to v9 at values from the first model version (0.6916 and 0.8975), which had no source; from v10 α comes from "
-             "Asturias, Hur, Kehoe and Ruhl (2023) and the persistence is calibrated to the census age distribution of plants. "
-             "The v8 calibration had chosen γ = 4.56 by itself, close to the census tail."))
+    verdict=("Each has a source except the persistence of the transitory shock, which is held at 0.8975, the value of our first calibration "
+             "to Korea's size distribution; section R refits the model at 0.80 and 0.95. Nine parameters are calibrated to ten targets. "
+             "The v8 calibration had chosen γ = 4.56 by itself, close to the census tail.")))
 
 # ---- D7 rationing and the quota: Ministry reply
 MIN = json.load(open(os.path.join(HERE, "..", "..", "data_requests", "ministry_response_2026-11-30.json")))

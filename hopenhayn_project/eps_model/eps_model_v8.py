@@ -223,6 +223,27 @@ class EPSModelV8(EPSModelV5):
             B["mu"] = Me * B["mu1"]
         return dict(w=w, x=x, Me=Me, blocks=out_blocks, regime=regime)
 
+    def _exact(self, cache, out):
+        """Exact clearing (Dec 3, 2026). On the grid many identical plants switch at the same x, so E-9 use can jump
+        there and no single x uses exactly M. The indifferent plants then split: mix the two sides of the jump so that
+        E-9 use is M. Aggregates are linear in the measure, and w differs between the sides only by rounding."""
+        use = {v: self._eps_use(o) - self.M for v, o in cache.items()}
+        if abs(use.get(out["x"], 1.0)) < 1e-7 * self.M:
+            return out
+        vs = sorted(use)
+        pairs = [(b - a, a, b) for a, b in zip(vs, vs[1:]) if use[a] * use[b] < 0]
+        if not pairs:
+            return out
+        _, a, b = min(pairs)
+        hi, lo = (a, b) if use[a] > 0 else (b, a)              # hi: too many E-9 workers, lo: too few
+        wt = -use[lo] / (use[hi] - use[lo])
+        Me = wt * cache[hi]["Me"] + (1 - wt) * cache[lo]["Me"]
+        blocks = []
+        for o, q in ((cache[hi], wt), (cache[lo], 1 - wt)):
+            blocks += [dict(B, mu=q * B["mu"], share=B["share"] * q * o["Me"] / Me) for B in o["blocks"]]
+        return dict(w=wt * cache[hi]["w"] + (1 - wt) * cache[lo]["w"], x=cache[hi]["x"], Me=Me, blocks=blocks, regime=out["regime"],
+                    mix=dict(weight=wt, x_hi=hi, x_lo=lo, over=use[hi] / self.M, under=use[lo] / self.M))
+
     def solve(self, regime):
         cache = {}
 
@@ -247,14 +268,14 @@ class EPSModelV8(EPSModelV5):
                 L = hi
             else:
                 L = brentq(excess, lo, hi, xtol=1e-6)
-            out = cache.get(L) or self.solve_given_x(L, regime)
+            out = self._exact(cache, cache.get(L) or self.solve_given_x(L, regime))
         else:                                            # permit price p clears the quota
             if excess(0.0) > 0:
                 lo, hi = 0.0, 1.0
                 while hi < 1e4 and excess(hi) > 0:
                     lo, hi = hi, hi * 4
-                p = brentq(excess, lo, hi, xtol=1e-7)
-                out = cache.get(p) or self.solve_given_x(p, regime)
+                p = brentq(excess, lo, hi, xtol=1e-9)
+                out = self._exact(cache, cache.get(p) or self.solve_given_x(p, regime))
             else:
                 out = cache[0.0]
         res = self.summarize(out, regime)

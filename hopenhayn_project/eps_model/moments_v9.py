@@ -109,13 +109,15 @@ def book(mod, r, regime="current"):
         d["applicants"] = float(would / W)
         d["allocation_rate"] = float(d["users"] / max(d["applicants"], 1e-300))
     # ---- groups by type and eligibility
-    groups = {}
+    acc = {}                                    # a mixed economy (exact clearing) has two blocks per type and eligibility
     for B in out["blocks"]:
         key = f"{'manual' if B['type'] else 'light'}_{'eligible' if B['eligible'] else 'not'}"
-        bm = B["mu"].sum()
-        groups[key] = dict(plants=float(bm / W), user_rate=float(B["mu"][B["m"] > 0].sum() / max(bm, 1e-300)),
-                           size=float(B["mu"] @ (B["h"] + B["k"] + B["m"]) / max(bm, 1e-300)),
-                           exit=float(B["mu"] @ (1 - (1 - mod.delta) * B["stay"]) / max(bm, 1e-300)))
+        x = acc.setdefault(key, [0.0, 0.0, 0.0, 0.0])
+        for i, v in enumerate((B["mu"].sum(), B["mu"][B["m"] > 0].sum(), B["mu"] @ (B["h"] + B["k"] + B["m"]),
+                               B["mu"] @ (1 - (1 - mod.delta) * B["stay"]))):
+            x[i] += float(v)
+    groups = {key: dict(plants=x[0] / float(W), user_rate=x[1] / max(x[0], 1e-300), size=x[2] / max(x[0], 1e-300),
+                        exit=x[3] / max(x[0], 1e-300)) for key, x in acc.items()}
     d["groups"] = groups
     d["eligible_share_entrants"] = float(out["x"]) if regime == "current" else None
     d["wage"] = float(out["w"])
