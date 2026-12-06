@@ -242,7 +242,8 @@ permit-price gain from {pct(price, 2, True)} to {pct(BS['price'], 2, True)} with
         A(f"""
 As a check that the search did not stop at a local optimum, we drew {MS['draws']} random points over the parameter box ({MS['solved']} of them solve) and ran
 the local search from the best {len(MS['starts'])}. <<multi>> lists them. The starts end at losses between {lo:.3f} and {hi:.3f}, against {loss:.3f} for the reported
-parameters, which are the best of the points we found, and the parameters of the others differ from them.
+parameters, which are the best of the points we found. The other fits sit at different parameters and give permit-price gains from
+{pct(min(x['price'] for x in MS['starts']), 2, True)} to {pct(max(x['price'] for x in MS['starts']), 2, True)}; the equal limit stays small in all of them. A search from more starting points might find a fit as good as ours with a different gain, which is why we read the gain as a range.
 """)
         tab([["Start", "Loss at start", "Loss at end", "$\\lambda_B$", "$c_m$", "$\\psi$", "Permit price", "Equal limit"],
              ["Reported parameters", "", f"{loss:.3f}", num(P["lamB"]), num(P["cm"]), num(P["psi"]), pct(price, 2, True), pct(eq24, 3, True)]]

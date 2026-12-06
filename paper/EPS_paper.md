@@ -446,7 +446,7 @@ firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first 
 
 ## 7.3. Identification and numerical accuracy {#sec7-3}
 
-The Jacobian of the targets with respect to the free parameters ([Appendix D](#appD)) has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.09 percent. With it held fixed, the condition number is 330. The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either direction moves the gain between 0.48 percent and 0.90 percent, so it is a range rather than a point, as in the refitted alternatives of [Table 7](#tbl7). On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83 percent instead of 0.67 percent, and the equal limit −0.003 percent instead of −0.064 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ exactly ([Appendix B.4](#appB-4)).
+The Jacobian of the targets with respect to the free parameters ([Appendix D](#appD)) has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.09 percent. With it held fixed, the condition number is 330. The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either direction moves the gain between 0.48 percent and 0.90 percent, so it is a range rather than a point, as in the refitted alternatives of [Table 7](#tbl7). Calibrations started from random points ([Appendix D](#appD)) end at worse fits than ours (losses 0.075 to 0.198, against 0.060) but at different parameters, and their permit-price gains range from 0.44 percent to 5.68 percent, while the equal limit stays within 0.06 percent. The targets therefore support the ranking of the two reforms more firmly than the size of the access gain. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83 percent instead of 0.67 percent, and the equal limit −0.003 percent instead of −0.064 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ exactly ([Appendix B.4](#appB-4)).
 
 # 8. Policy Implications and Limitations {#sec8}
 
@@ -758,7 +758,21 @@ parameters: at least 15 rounds in a row without improvement at a step of 0.015. 
 permit-price gain from +0.67 percent to +0.67 percent with the equal limit at −0.064 percent.
 
 
-**[To be filled from multistart_check.json when the run finishes.]**
+As a check that the search did not stop at a local optimum, we drew 400 random points over the parameter box (306 of them solve) and ran
+the local search from the best 5. [Table A8](#tblA8) lists them. The starts end at losses between 0.075 and 0.198, against 0.060 for the reported
+parameters, which are the best of the points we found. The other fits sit at different parameters and give permit-price gains from
++0.44 percent to +5.68 percent; the equal limit stays small in all of them. A search from more starting points might find a fit as good as ours with a different gain, which is why we read the gain as a range.
+
+| Start | Loss at start | Loss at end | $\lambda_B$ | $c_m$ | $\psi$ | Permit price | Equal limit |
+|:-------------------|-------------:|-----------:|----------:|----------:|----------:|------------:|-----------:|
+| Reported parameters |  | 0.060 | 0.64 | 1.14 | 2.65 | +0.67% | −0.064% |
+| Random draw 95 | 0.25 | 0.077 | 0.66 | 0.44 | 8.89 | +5.68% | −0.060% |
+| Random draw 274 | 0.31 | 0.165 | 0.75 | 0.14 | 1.28 | +0.90% | +0.008% |
+| Random draw 175 | 0.39 | 0.198 | 0.80 | 0.06 | 3.60 | +2.77% | +0.017% |
+| Random draw 137 | 0.54 | 0.084 | 0.66 | 0.87 | 3.72 | +1.43% | +0.041% |
+| Random draw 114 | 0.76 | 0.075 | 1.03 | 0.54 | 0.71 | +0.44% | +0.008% |
+
+: Table A8: Multistart check of the calibration: random starting points for the reported targets.
 
 | Target ↓ / Parameter → | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ |
 |:-------------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
@@ -773,11 +787,11 @@ permit-price gain from +0.67 percent to +0.67 percent with the equal limit at �
 | E-9 workers per EPS plant, 2019 | 0.17 | 0.42 | −0.00 | 0.54 | 0.54 | 0.57 | −0.55 | −0.21 | 0.54 |
 | E-9 workers per EPS plant, 2024 | 0.16 | 0.34 | −0.00 | 0.40 | 0.87 | 0.61 | −0.58 | −0.12 | 0.60 |
 
-: Table A8: Elasticity of each target with respect to each free parameter, at the calibrated point.
+: Table A9: Elasticity of each target with respect to each free parameter, at the calibrated point.
 
 ## D.2. What identifies the parameters {#appD-2}
 
-[Table A8](#tblA8) is the Jacobian of the targets: the percent change in each target from a 1 percent increase in each parameter, from central
+[Table A9](#tblA9) is the Jacobian of the targets: the percent change in each target from a 1 percent increase in each parameter, from central
 differences. Rows differ enough to have full rank, but no parameter is tied to one target. [Table 4](#tbl4) lists the target that responds
 most to each parameter, which is a guide and not a one-to-one match. The column is based on a 2 percent step. For
 $\lambda_A$, $\lambda_B$, and $c_{f,B}$ the target that responds most is a different one at some of the other step sizes we tried (1, 5, and 10
@@ -804,7 +818,7 @@ Eight of the 10 targets are within 10 percent of the data. The largest gaps are 
 | Equal limit, 2024 | Limit $L$ | 50.5220 | 0.0000% | 1.1700 | −0.0641% |
 | Equal limit, 2019 | Limit $L$ | 15.6540 | 0.0000% | 1.1683 | +0.0149% |
 
-: Table A9: The variable that clears the E-9 market under each rule and cap schedule.
+: Table A10: The variable that clears the E-9 market under each rule and cap schedule.
 
 The equal limit of 50.5 E-9 workers under the 2024 rules is above what almost any plant would want: only the largest plants are near it. Net
 output falls by 0.064 percent, which is close to the numerical accuracy of the grid, and the finer grid in [Section 7.3](#sec7-3) gives −0.0025 percent.
@@ -817,7 +831,7 @@ output falls by 0.064 percent, which is close to the numerical accuracy of the g
 | Under the permit price | 0% | 9% | 91% | 0% |
 | Under the equal limit | 15% | 20% | 34% | 31% |
 
-: Table A10: Distribution of E-9 workers by plant size.
+: Table A11: Distribution of E-9 workers by plant size.
 
 Plants with fewer than 5 core workers employ 15 percent of E-9 workers today and none under the price, and plants with 5 to 9 fall from
 20 percent to 9 percent. Small eligible plants hire few E-9 workers each, and once they pay the price
@@ -841,7 +855,7 @@ number of plants rises by 2.5 percent.
 | 1.5 | −0.027% | −0.028% |
 | 2 | −0.179% | −0.185% |
 
-: Table A11: Change from today under every cap tilt (cap $= A n^S$), same eligible plants and E-9 workforce.
+: Table A12: Change from today under every cap tilt (cap $= A n^S$), same eligible plants and E-9 workforce.
 
 ## E.4. Number of E-9 workers {#appE-4}
 
@@ -850,11 +864,11 @@ number of plants rises by 2.5 percent.
 | Net output vs. today | −3.03% | −1.56% | +1.63% | +3.24% | +6.32% |
 | Korean households' consumption | −1.07% | −0.58% | +0.65% | +1.27% | +2.34% |
 
-: Table A12: Net output and Korean consumption against the size of the E-9 workforce, under today's rules.
+: Table A13: Net output and Korean consumption against the size of the E-9 workforce, under today's rules.
 
 ## E.5. Bunching at the cap steps {#appE-5}
 
-[Table A13](#tblA13) reports the share of plants in the one-worker bin just at each cap step, where a plant would move to get the higher cap. The
+[Table A14](#tblA14) reports the share of plants in the one-worker bin just at each cap step, where a plant would move to get the higher cap. The
 census shows no excess at any step in 2015 to 2024. It counts total workers while the law counts Korean workers, which blurs any
 bunching, so this is weak evidence. In the model, no EPS user sits at the first four steps and few sit at the others, because few plants are near their cap.
 The grid of productivity makes plant sizes take few values, so the share at the step is more informative than the usual ratio to the neighboring bins.
@@ -866,7 +880,7 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 | Total workers, EPS users | 18.92% | 0.00% | 4.47% | 0.00% | 0.00% | 0.00% | 0.27% |
 | Total workers, all plants | 4.54% | 1.39% | 0.35% | 0.00% | 0.00% | 0.00% | 0.02% |
 
-: Table A13: Share of plants at each cap step in the model.
+: Table A14: Share of plants at each cap step in the model.
 
 # Appendix F. Robustness Details {#appF}
 
@@ -874,7 +888,7 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
 Each alternative is refit from the baseline parameters by the local search of [Appendix D](#appD). The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. [Table A14](#tblA14) shows the loss at both points and the results at the settled parameters. 9 of the
+improvement, or 200 rounds. [Table A15](#tblA15) shows the loss at both points and the results at the settled parameters. 9 of the
 14 checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
 more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 
@@ -896,7 +910,7 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | Persistence ρs = 0.95 | 0.069 | 0.066 | +0.86% | +0.002% |
 | Age distribution targeted, ρs free | 0.298 | 0.298 | +0.66% | −0.017% |
 
-: Table A14: Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.
+: Table A15: Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.
 
 ![Figure A4. Permit-price gain and equal-limit change under every robustness check.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_robust.png){#figA4 width=6.3in}
 
@@ -920,11 +934,11 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | Persistence ρs = 0.95 | 1.13 | 2.88 | 0.033 | 0.722 | 0.642 | 1.18 | 0.263 | 0.059 | 7.33 |
 | Age distribution targeted, ρs free | 0.869 | 2.40 | 0.019 | 0.547 | 0.587 | 1.73 | 0.316 | 0.074 | 8.56 |
 
-: Table A15: Free parameters in each refitted alternative.
+: Table A16: Free parameters in each refitted alternative.
 
 ## F.3. Model assumptions at the baseline parameters {#appF-3}
 
-[Table A16](#tblA16) extends [Table 8](#tbl8) with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
+[Table A17](#tblA17) extends [Table 8](#tbl8) with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
 
 | Assumption | Fit loss | Permit price | Equal limit | Users at 2024 cap |
 |:----------------------------------------|----------:|------------:|-----------:|-----------------:|
@@ -935,7 +949,7 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | Premium level × 0.8 | 0.109 | +0.49% | −0.059% | 1.3% |
 | Premium level × 1.2 | 0.073 | +0.97% | −0.027% | 1.7% |
 
-: Table A16: Other model checks, other parameters at baseline.
+: Table A17: Other model checks, other parameters at baseline.
 
 # Appendix G. Checks Against Data We Did Not Target {#appG}
 
@@ -948,7 +962,7 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | E-9 share of workers, survey | 52% | 34% | 26% | 17% | 11% | 6% |
 | E-9 share of workers, model | 34% | 34% | 32% | 22% | 16% | 12% |
 
-: Table A17: EPS firms by size and the E-9 share of their workforce: survey 2019 and model under the 2019 caps.
+: Table A18: EPS firms by size and the E-9 share of their workforce: survey 2019 and model under the 2019 caps.
 
 The model has more EPS users below 10 workers than the survey (57 percent against 41 percent) and gives small EPS firms
 a lower E-9 share of workers (34 percent against 52 percent). It gets the decline of the E-9 share with size.
@@ -957,7 +971,7 @@ a lower E-9 share of workers (34 percent against 52 percent). It gets the declin
 
 ## G.2. Other untargeted checks {#appG-2}
 
-[Table A18](#tblA18) lists the remaining checks. The change in E-9 workers per plant between 2019 and 2024 has both ends targeted; we show it because the model reaches both with one plant distribution.
+[Table A19](#tblA19) lists the remaining checks. The change in E-9 workers per plant between 2019 and 2024 has both ends targeted; we show it because the model reaches both with one plant distribution.
 
 | Check | Data | Model |
 |:----------------------------------------|-----------------:|----------:|
@@ -969,13 +983,13 @@ a lower E-9 share of workers (34 percent against 52 percent). It gets the declin
 | Median use of the 2019 cap | 60% | 51% |
 | Closure response to losing E-9 workers (slope on exposure, Lee, Peri, and Yang 2026) | 0.152 | 0.000 |
 
-: Table A18: Untargeted checks.
+: Table A19: Untargeted checks.
 
 The closure slope is the model's clearest failure. In Lee, Peri, and Yang, firms more exposed to the stop in inflows closed more often. In the
 model EPS users rarely close: an EPS user exits only with probability $\delta$ and its value is far from the exit margin, so losing E-9 workers does not push it to exit. We treat this as a limitation
 ([Section 8](#sec8)). It means that the model says nothing about closures, and that it likely understates how much a loss of access costs.
 
-The share of young plants is also far too low. Productivity does not grow with age in the model, so most exit happens soon after entry. Targeting the age share changes the gain to the value in [Table A14](#tblA14).
+The share of young plants is also far too low. Productivity does not grow with age in the model, so most exit happens soon after entry. Targeting the age share changes the gain to the value in [Table A15](#tblA15).
 
 ## G.3. Replication package {#appG-3}
 

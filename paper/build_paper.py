@@ -602,6 +602,13 @@ if ID and "jacobian" in ID:
                   f"percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either "
                   f"direction moves the gain between {pct(min(_all10), 2)} and {pct(max(_all10), 2)}, so it is a range rather than "
                   f"a point, as in the refitted alternatives of Table 7.")
+    MS = opt("hopenhayn_project/eps_model/multistart_check.json")
+    if MS and MS.get("starts"):
+        _ms = MS["starts"]
+        ident_text += (f" Calibrations started from random points (Appendix D) end at worse fits than ours (losses {min(x['loss'] for x in _ms):.3f} to "
+                       f"{max(x['loss'] for x in _ms):.3f}, against {loss:.3f}) but at different parameters, and their permit-price gains range from "
+                       f"{pct(min(x['price'] for x in _ms), 2)} to {pct(max(x['price'] for x in _ms), 2)}, while the equal limit stays within "
+                       f"{pct(max(abs(x['equal']) for x in _ms), 2)}. The targets therefore support the ranking of the two reforms more firmly than the size of the access gain.")
     g = ID.get("grid")
     grid_text = (f" On a finer productivity grid ({g[1]['grid'].get('nx')} Pareto and {g[1]['grid'].get('nz')} Tauchen nodes) "
                  f"the permit-price gain is {pct(g[1]['price'], 2)} instead of {pct(g[0]['price'], 2)}, and the equal limit "
