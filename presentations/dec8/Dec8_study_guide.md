@@ -323,7 +323,59 @@ A. Employment-insurance records linking E-9 and Korean workers by plant: cap use
 
 A. E-9 workplaces and workers by industry (2015–2025), the quota and permits, applications, workplace changes, the cap schedules with uplifts, and regional tables. Not held: anything by plant size, cap use, exits by EPS status.
 
-# 7. Glossary
+# 7. Questions Professor Hur raised in earlier classes
+
+He asked these on October 27, November 3, November 17, and November 24. Expect him to check that we can now answer them.
+
+**Q. With a size-based cap, plants should bunch at the cap steps. Do they in the model?**
+
+A. Only plants that want more E-9 workers than their cap allows gain from crossing a step, and few plants are near their cap (1.1% of users at the 2024 cap). The model can show bunching: its grid has points just past every step. Counting Korean workers, as the law does, no EPS user sits at the 5, 10, 30, or 50 step and 0.4% sit at 100. So little bunching is what the model predicts, and the census shows none either (Appendix E.5 of the paper).
+
+**Q. Why does a plant use EPS or not?**
+
+A. Three reasons a plant does not: it is a light plant with almost no manual work (light plants never use EPS); it is not eligible; or it is eligible but too small, because the saving does not cover the fixed cost $c_m$ (on the grid, the smallest user has about 3.7 core workers). 76% of eligible manual-intensive plants use EPS (backup slide 111).
+
+**Q. Who is constrained by the cap, and is it binding?**
+
+A. Only plants with more than about 70 core Koreans under the 2024 caps (20 under 2019), so 1.1% of users in 2024 and 9% in 2019. Without the cap, plants would hire almost the same: the equal limit changes net output by −0.064%.
+
+**Q. Why a Pareto tail?**
+
+A. So the model can have a few very large plants without raising average size. We set the tail from the census: plants with 50 or more workers have a size tail of 1.39, and $\gamma = \zeta / (1 - \alpha) = 4.221$. With the other tail estimate (from the census CCDF), the refitted gain is +0.53%.
+
+**Q. The premium is the most important ingredient. How is it disciplined?**
+
+A. Its slope $\xi = 0.5$ comes from the survey: the share of planned Korean manual hires left unfilled falls with size with an elasticity of about one half. Its level $\psi$ is calibrated, mainly to the size of EPS firms and their E-9 share. Fact 6 (the same wage ratio at every size) is why it is a cost, not pay. It is the main reason the gain is a range: with the flatter firm-weighted slope (0.22) the refitted gain is +2.29%; changing the level by ±20 percent gives +0.49% and +0.97%.
+
+**Q. How many parameters, how many targets?**
+
+A. 9 free parameters for 10 targets. The other 8 are set from outside with sources (slide 96). We cut the free parameters from 13 after the November 24 class.
+
+**Q. Are wages solved in equilibrium? Does the policy change the number of plants?**
+
+A. Yes to both. The Korean wage clears the Korean labor market and free entry pins down the number of plants. Under the price the wage changes by −0.94% and the number of plants by +2.5%.
+
+**Q. How does the Korean labor market clear? Are core and manual Korean workers separate pools?**
+
+A. One pool with one wage, supplied inelastically. A Korean manual worker costs that wage plus the premium, which is a resource cost of finding one, not a separate manual wage. Separate pools would be a different model; we state this upfront.
+
+**Q. Why do some firms hire only one or two E-9 workers in the data but not in the model?**
+
+A. In the model the fixed cost of using EPS keeps very small users out, so the model has too few firms far below their cap. Lowering the fixed cost fills that tail but makes EPS firms too small. Taste shocks could fix it, but that would be a bigger change to the model than we wanted at this stage.
+
+**Q. Doesn't the top plant swap all its Korean workers for E-9 workers, because they are perfect substitutes?**
+
+A. Not any more. Today the top eligible plant fills its manual work with E-9 workers up to its cap. Under the price it gives them up and hires Korean manual workers, because at its size the premium is small and the price is not worth paying (backup slide 112).
+
+**Q. Why compare steady states and not the transition?**
+
+A. Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so it would take a few years.
+
+**Q. Is your Lee, Peri, and Yang experiment reproduced in the model?**
+
+A. We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives 0.000 against their 0.152, so we report it as a check that fails, not as a target (Q6 above).
+
+# 8. Glossary
 
 | Term | Meaning |
 |:----------------|:----------------------------------------------|

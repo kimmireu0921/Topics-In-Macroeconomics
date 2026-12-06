@@ -28,6 +28,8 @@ SB = J("hopenhayn_project/eps_model/baseline/survey_binding.json")
 MIN = J("data_requests/ministry_response_2026-11-30.json")
 FF = json.load(open(os.path.join(HERE, "figs_v9_facts.json")))
 TDN = [d for d in J("hopenhayn_project/eps_model/tests_data.json")["items"] if d.get("numbers")][0]["numbers"]
+BL = J("hopenhayn_project/eps_model/baseline_v10.json")
+BU = TR["base"]["bunching"]
 ML = json.load(open(os.path.join(HERE, "mlfs_2026h1.json")))["manufacturing_by_size"]
 
 P, C, RUNS, B24, B19 = R["params"], R["changes"], R["runs"], R["moments_2024"], R["moments_2019"]
@@ -324,7 +326,26 @@ manual-intensive plants use EPS ({pct(B24['groups']['manual_eligible']['user_rat
     ("What did you get from the Ministry?", "E-9 workplaces and workers by industry (2015–2025), the quota and permits, applications, workplace changes, the cap schedules with uplifts, and regional tables. Not held: anything by plant size, cap use, exits by EPS status."),
 ])}
 
-# 7. Glossary
+# 7. Questions Professor Hur raised in earlier classes
+
+He asked these on October 27, November 3, November 17, and November 24. Expect him to check that we can now answer them.
+
+{qa([
+    ("With a size-based cap, plants should bunch at the cap steps. Do they in the model?", f"Only plants that want more E-9 workers than their cap allows gain from crossing a step, and few plants are near their cap ({pct(B24['at_or_above_cap'], 1)} of users at the 2024 cap). The model can show bunching: its grid has points just past every step. Counting Korean workers, as the law does, no EPS user sits at the 5, 10, 30, or 50 step and {pct(BU['korean_users']['100']['share_of_group'], 1)} sit at 100. So little bunching is what the model predicts, and the census shows none either (Appendix E.5 of the paper)."),
+    ("Why does a plant use EPS or not?", f"Three reasons a plant does not: it is a light plant with almost no manual work (light plants never use EPS); it is not eligible; or it is eligible but too small, because the saving does not cover the fixed cost $c_m$ (on the grid, the smallest user has about {BL['eligible_manual']['smallest_user_core']:.1f} core workers). {pct(B24['groups']['manual_eligible']['user_rate'], 0)} of eligible manual-intensive plants use EPS (backup slide 111)."),
+    ("Who is constrained by the cap, and is it binding?", f"Only plants with more than about {FF['bind_from_2024']} core Koreans under the 2024 caps ({FF['bind_from_2019']} under 2019), so {pct(B24['at_or_above_cap'], 1)} of users in 2024 and {pct(B19['at_or_above_cap'], 0)} in 2019. Without the cap, plants would hire almost the same: the equal limit changes net output by {pct(eq24['net_Y'], 3)}."),
+    ("Why a Pareto tail?", f"So the model can have a few very large plants without raising average size. We set the tail from the census: plants with 50 or more workers have a size tail of {EXT['gamma']['value'] * (1 - EXT['alpha']['value']):.2f}, and $\\gamma = \\zeta / (1 - \\alpha) = {EXT['gamma']['value']:g}$. With the other tail estimate (from the census CCDF), the refitted gain is {pct(RC['R_gamma_ccdf']['price'], 2, True)}."),
+    ("The premium is the most important ingredient. How is it disciplined?", f"Its slope $\\xi = {EXT['xi']['value']:g}$ comes from the survey: the share of planned Korean manual hires left unfilled falls with size with an elasticity of about one half. Its level $\\psi$ is calibrated, mainly to the size of EPS firms and their E-9 share. Fact 6 (the same wage ratio at every size) is why it is a cost, not pay. It is the main reason the gain is a range: with the flatter firm-weighted slope (0.22) the refitted gain is {pct(RC['R_xi_0.22']['price'], 2, True)}; changing the level by ±20 percent gives {pct(TR['S_psi_x0.8']['price'], 2, True)} and {pct(TR['S_psi_x1.2']['price'], 2, True)}."),
+    ("How many parameters, how many targets?", f"{len(CFG['free'])} free parameters for {len([t for t in CFG['targets'] if t.get('weight', 0) > 0 and t.get('value') is not None])} targets. The other {len([k for k in EXT if EXT[k].get('value') is not None])} are set from outside with sources (slide 96). We cut the free parameters from 13 after the November 24 class."),
+    ("Are wages solved in equilibrium? Does the policy change the number of plants?", f"Yes to both. The Korean wage clears the Korean labor market and free entry pins down the number of plants. Under the price the wage changes by {pct(price['w'], 2)} and the number of plants by {pct(price['firms'], 1, True)}."),
+    ("How does the Korean labor market clear? Are core and manual Korean workers separate pools?", "One pool with one wage, supplied inelastically. A Korean manual worker costs that wage plus the premium, which is a resource cost of finding one, not a separate manual wage. Separate pools would be a different model; we state this upfront."),
+    ("Why do some firms hire only one or two E-9 workers in the data but not in the model?", "In the model the fixed cost of using EPS keeps very small users out, so the model has too few firms far below their cap. Lowering the fixed cost fills that tail but makes EPS firms too small. Taste shocks could fix it, but that would be a bigger change to the model than we wanted at this stage."),
+    ("Doesn't the top plant swap all its Korean workers for E-9 workers, because they are perfect substitutes?", "Not any more. Today the top eligible plant fills its manual work with E-9 workers up to its cap. Under the price it gives them up and hires Korean manual workers, because at its size the premium is small and the price is not worth paying (backup slide 112)."),
+    ("Why compare steady states and not the transition?", "Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so it would take a few years."),
+    ("Is your Lee, Peri, and Yang experiment reproduced in the model?", f"We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives {B19['slope_lpy']:.3f} against their 0.152, so we report it as a check that fails, not as a target (Q6 above)."),
+])}
+
+# 8. Glossary
 
 {table([
     ["Term", "Meaning"],
