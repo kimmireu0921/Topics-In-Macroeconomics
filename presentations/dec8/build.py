@@ -45,6 +45,8 @@ ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", 
          "dec8-approach", "dec8-valid-size", "dec8-valid-who", "dec8-res-mech", "dec8-robust-b"]
 BACKUP = ORDER[ORDER.index("dec8-refs") + 1:]
 TOTAL = FIRST - 1 + len(ORDER)
+NUMBERED = ORDER[:ORDER.index("dec8-limits") + 1]       # references and backup slides carry no page number
+LAST = FIRST - 1 + len(NUMBERED)
 PG = {k: FIRST + i for i, k in enumerate(ORDER)}
 SERIF, SANS = "'Source Serif 4', Georgia, serif", "'IBM Plex Sans', Arial, sans-serif"
 NAVY, INK, BODY, MUTED, RUST, STEEL = "#000000", "#000000", "#000000", "#6b6b6b", "#a8432c", "#2f5d8a"
@@ -62,8 +64,10 @@ def pct(x, d=0, sign=False):
 
 
 def page(i, dark=False):
+    if i not in NUMBERED:
+        return ""
     return (f'<p style="position:absolute; right:128px; bottom:40px; width:160px; font-family:{SANS}; font-size:24px; '
-            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">{PG[i]} / {TOTAL}</p>')
+            f'text-align:right; color:{"#c9d1de" if dark else MUTED}">{PG[i]} / {LAST}</p>')
 
 
 def course():
