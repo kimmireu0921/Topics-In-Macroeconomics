@@ -65,7 +65,7 @@ If you studied an earlier version of the slides, these changed this week. All ar
 - **The baseline is converged.** Run through the same stopping rule, it did not improve (loss 0.0604 → 0.0604).
 - **New and important for questions:** calibrations started from random points fit worse than ours (losses 0.075 to 0.198,
   against 0.060) but give price gains from +0.44% to +5.68%. The equal limit stays near zero in all of them. So the
-  data support the ranking firmly and the size of the gain loosely. See Q8 in Section 6.
+  data support the ranking firmly and the size of the gain loosely. See the question on whether the calibration is unique, in Section 6.
 
 # 4. The model in six lines
 
@@ -369,11 +369,11 @@ A. Not any more. Today the top eligible plant fills its manual work with E-9 wor
 
 **Q. Why compare steady states and not the transition?**
 
-A. Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so it would take a few years.
+A. Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so workers would move over several years.
 
 **Q. Is your Lee, Peri, and Yang experiment reproduced in the model?**
 
-A. We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives 0.000 against their 0.152, so we report it as a check that fails, not as a target (Q6 above).
+A. We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives 0.000 against their 0.152, so we report it as a check that fails, not as a target (see the closure question in Section 6).
 
 # 8. Glossary
 

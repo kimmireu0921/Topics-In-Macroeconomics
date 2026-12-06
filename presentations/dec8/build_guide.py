@@ -143,7 +143,7 @@ If you studied an earlier version of the slides, these changed this week. All ar
 - **The baseline is converged.** Run through the same stopping rule, it did not improve (loss {BS['loss_start']:.4f} → {BS['loss']:.4f}).
 - **New and important for questions:** calibrations started from random points fit worse than ours (losses {ms_loss_lo:.3f} to {ms_loss_hi:.3f},
   against {loss:.3f}) but give price gains from {pct(ms_lo, 2, True)} to {pct(ms_hi, 2, True)}. The equal limit stays near zero in all of them. So the
-  data support the ranking firmly and the size of the gain loosely. See Q8 in Section 6.
+  data support the ranking firmly and the size of the gain loosely. See the question on whether the calibration is unique, in Section 6.
 
 # 4. The model in six lines
 
@@ -341,8 +341,8 @@ He asked these on October 27, November 3, November 17, and November 24. Expect h
     ("How does the Korean labor market clear? Are core and manual Korean workers separate pools?", "One pool with one wage, supplied inelastically. A Korean manual worker costs that wage plus the premium, which is a resource cost of finding one, not a separate manual wage. Separate pools would be a different model; we state this upfront."),
     ("Why do some firms hire only one or two E-9 workers in the data but not in the model?", "In the model the fixed cost of using EPS keeps very small users out, so the model has too few firms far below their cap. Lowering the fixed cost fills that tail but makes EPS firms too small. Taste shocks could fix it, but that would be a bigger change to the model than we wanted at this stage."),
     ("Doesn't the top plant swap all its Korean workers for E-9 workers, because they are perfect substitutes?", "Not any more. Today the top eligible plant fills its manual work with E-9 workers up to its cap. Under the price it gives them up and hires Korean manual workers, because at its size the premium is small and the price is not worth paying (backup slide 112)."),
-    ("Why compare steady states and not the transition?", "Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so it would take a few years."),
-    ("Is your Lee, Peri, and Yang experiment reproduced in the model?", f"We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives {B19['slope_lpy']:.3f} against their 0.152, so we report it as a check that fails, not as a target (Q6 above)."),
+    ("Why compare steady states and not the transition?", "Because the question is which allocation rule is better in the long run, with the same workers. The transition would add the cost of moving workers between plants; permits last about three years, so workers would move over several years."),
+    ("Is your Lee, Peri, and Yang experiment reproduced in the model?", f"We run their design in the model: cut E-9 workers at EPS users for two years and regress closure on exposure. The model gives {B19['slope_lpy']:.3f} against their 0.152, so we report it as a check that fails, not as a target (see the closure question in Section 6)."),
 ])}
 
 # 8. Glossary
