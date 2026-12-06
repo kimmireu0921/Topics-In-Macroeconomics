@@ -312,10 +312,10 @@ write("dec8-question", f"""{kicker("Research question")}{h2("Does the size rule 
     "Size-dependent rules can lower output by distorting firm size: Guner, Ventura and Xu (2008); Garicano, Lelarge and Van Reenen (2016)",
     "EPS firms more exposed to the 2020–21 stop in inflows closed more often: Lee, Peri and Yang (2026)",
     "<b>Missing:</b> a model of the whole manufacturing sector to ask what a different allocation would do"], 25)))}
-{photo("ansan_aerial.jpg", 230, "Ansan seen from the air", "center 60%")}
-{foot("Photo: Ansan from the air, by Minseong Kim (CC BY-SA 4.0, via Wikimedia Commons), cropped.")}""",
+{box(f"<b>Our contribution:</b> a model of all manufacturing plants with the EPS rules, calibrated to Korean data, that keeps the number of E-9 workers fixed and changes only who gets them (slides {PG['dec8-res-equal']}–{PG['dec8-res-summary']}).", 25)}""",
       [("Left", '"Three questions: does the size rule distort plants, how much would a different allocation of the same workers change output, and how does that compare with more workers?"'),
-       ("Right", '"The literature tells us size-dependent rules can be costly, and that EPS matters for whether firms survive. What is missing is a model that can run the counterfactual: same workers, different rule. That is our contribution."')])
+       ("Right", '"The literature tells us size-dependent rules can be costly, and that EPS matters for whether firms survive. What is missing is a model that can run the counterfactual: same workers, different rule. That is our contribution."'),
+       ("Box", '"So our contribution is the counterfactual: the same E-9 workers, a different rule for who gets them. That is what the results section shows."')])
 
 # ------------------------------------------------------------------ 7. approach
 write("dec8-approach", f"""{kicker("Approach")}{h2("Four steps: facts, a model, calibration, experiments")}
