@@ -23,16 +23,18 @@ v = [100 * PE["by_korean_workers"][k]["unfilled_manual_aggregate"] for k in ["1-
 bars = a.bar(lab, v, color=BLUE, width=0.6)
 for r_, x in zip(bars, v):
     a.text(r_.get_x() + r_.get_width() / 2, x + 1, f"{x:.0f}%", ha="center", fontsize=14)
-a.set_title("Planned Korean manual hires left unfilled\n(EPS survey 2019, by Korean workers)", loc="left", fontsize=16)
+a.set_title("Planned Korean manual hires left unfilled\n(EPS survey 2019)", loc="left", fontsize=16)
 a.set_ylim(0, 70); a.grid(axis="x", visible=False)
+a.set_xlabel("Korean workers at the firm"); a.set_ylabel("Planned hires left unfilled (%)")
 ms = ML["manufacturing_by_size"]
 labs = list(ms)
 v2 = [ms[k]["shortage_rate"] for k in labs]
 bars = b.bar(labs, v2, color=ORANGE, width=0.6)
 for r_, x in zip(bars, v2):
     b.text(r_.get_x() + r_.get_width() / 2, x + 0.1, f"{x:.1f}%", ha="center", fontsize=14)
-b.set_title("Labor shortage rate, all manufacturing plants\n(Ministry establishment survey 2026, by regular workers)", loc="left", fontsize=16)
+b.set_title("Labor shortage rate, all manufacturing plants\n(Ministry establishment survey 2026)", loc="left", fontsize=16)
 b.set_ylim(0, 5); b.grid(axis="x", visible=False)
+b.set_xlabel("Regular workers at the plant"); b.set_ylabel("Labor shortage rate (%)")
 fig.tight_layout(w_pad=3); fig.savefig("fig_hiring.png"); plt.close(fig)
 
 # 2. Why caps rarely bind: EPS workers a plant wants (all manual work) vs its legal cap
