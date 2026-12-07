@@ -53,7 +53,7 @@ NAVY, INK, BODY, MUTED, RUST, STEEL = "#000000", "#000000", "#000000", "#6b6b6b"
 COURSE = "ISA6327 Topics in Macroeconomics · Prof. Sewon Hur · December 8, 2026"
 LOGO = "/_blob/921ccfeb3c9f6d9c3ed1cc4a5be8bdd4"
 EQS = ["(1) y = s·(h^ρ + λₜ ℓ^ρ)^(α/ρ), ℓ = k + m", "(2) cost of k = w·(1 + ψ(1 + h)^−ξ); of m = w", "(3) Eligible (share e): m ≤ q(h + k), h + k &lt; 300",
-       "(4) Price: m at w + p; equal limit: m ≤ L", "(5) Exit if β(1−δ)E[V(s′)] &lt; 0; Σν V = cₑ", "(6) Σμ(h + k) = N, Σμ m = M"]
+       "(4) Price: m at w + p; equal limit: m ≤ L", "(5) Stay with Pr(stay | s); entry: ∫V dν = cₑ", "(6) Σμ(h + k) = N, Σμ m = M"]
 
 
 def pct(x, d=0, sign=False):
@@ -146,6 +146,15 @@ def bullets(items, size=26):
 def eqbox(e, size=30):
     return f'<p style="font-family:{SERIF}; font-size:{size}px; line-height:1.35; color:{NAVY}; padding:14px 24px; background:#f4f7fb; border-radius:12px">{e}</p>'
 
+
+
+def eqrows(rows, size=26):
+    """Labeled equations: a bold label and a short gloss on the left, the equation on the right."""
+    cells = "".join(f'<div style="font-family:{SANS}; font-size:{size - 2}px; line-height:1.3; color:{INK}"><b>{a}</b><br>'
+                    f'<span style="color:{MUTED}">{g}</span></div><p style="font-family:{SERIF}; font-size:{size}px; line-height:1.35; color:{NAVY}">{e}</p>'
+                    for a, g, e in rows)
+    return (f'<div style="display:grid; grid-template-columns:400px 1fr; column-gap:28px; row-gap:18px; align-items:center; '
+            f'padding:20px 24px; background:#f4f7fb; border-radius:12px">{cells}</div>')
 
 
 def photo(name, h, alt, pos="center"):
@@ -271,18 +280,18 @@ write("dec8-answer", f"""{kicker("Our answer, in one slide")}{h2("The size rule 
         card(pct(q125['net_Y'], 1, True), "if there were <b>25% more EPS workers</b>, through wider access")])}
 {box("Why: the legal caps rarely bind, in our model and in the data (when caps more than doubled in 2023, EPS firms barely grew their EPS workforce). What holds plants back is whether they can use EPS at all. The price gain depends on how costly it is for small plants to hire Korean manual workers, and on how productive EPS workers are.")}
 {foot("Model of Korean manufacturing calibrated to 2024 and 2019 data; same total EPS workers in the first two experiments.")}""",
-      [("Why start here", f'''"Let me give you the answer up front, so you know where we're going. There are three numbers on this slide."\'\'\''''),
-       ("Cards", f'''"First, if we cut the link between plant size and the cap, output basically doesn't change. Second, if we let any plant buy permits at a price, with the same number of workers, output goes up by about {pct(price["net_Y"], 1)}. And third, if 25 percent more EPS workers were actually in use, output would go up by about {pct(q125["net_Y"], 1)}."\'\'\''''),
-       ("Box", f'''"So the size rule isn't really the problem. The caps rarely bind. What holds plants back is whether they can use EPS at all. The rest of the talk shows you why. Let me start with the problem EPS is meant to solve."\'\'\'''')])
+      [("Why start here", f'''"Let me give you the answer up front, so you know where we're going. There are three numbers on this slide."'''),
+       ("Cards", f'''"First, if we cut the link between plant size and the cap, output basically doesn't change. Second, if we let any plant buy permits at a price, with the same number of workers, output goes up by about {pct(price["net_Y"], 1)}. And third, if 25 percent more EPS workers were actually in use, output would go up by about {pct(q125["net_Y"], 1)}."'''),
+       ("Box", f'''"So the size rule isn't really the problem. The caps rarely bind. What holds plants back is whether they can use EPS at all. The rest of the talk shows you why. Let me start with the problem EPS is meant to solve."''')])
 
 # ------------------------------------------------------------------ 3. background: shortage
 write("dec8-shortage", f"""{kicker("Background")}{h2("Korean manufacturers, especially small ones, cannot find manual workers")}
 {fig("fig_hiring.png", 1664, 540, "Hiring difficulty by size: survey and Ministry establishment survey")}
 {box(f"Among EPS firms that tried to hire Koreans, {pct(PE['share_with_difficulty'])} had difficulty, and {pct(PE['reason_no_applicants'])} of those said the main reason was <b>no applicants</b>; only {pct(PE['reason_labor_cost'])} said labor costs.", 24)}
 {foot("Left: KDI–World Bank EPS survey 2019 (772 manufacturers), Q4 and Q6. Right: 고용노동부, 직종별사업체노동력조사 2026 상반기, table 1-1, manufacturing.")}""",
-      [("Left", f'''"Korean manufacturers have a hard time finding manual workers, and small ones most of all. In our firm survey we can compare how many Korean production workers a firm planned to hire last year with how many it actually hired. The smallest firms left {pct(pe["1-5"]["unfilled_manual_aggregate"])} of those jobs unfilled. For firms with more than 50 Korean workers, it's only {pct(pe["51-plus"]["unfilled_manual_aggregate"])}."\'\'\''''),
-       ("Right", f'''"And it's not just our survey. Official data for all manufacturing plants show the same pattern. The share of jobs plants need but can't fill goes from 4 percent at the smallest plants down to 2 percent at plants with 100 to 299 workers."\'\'\''''),
-       ("Box", f'''"When you ask firms why, most of them don't say pay. They say nobody applies. That's the gap EPS is supposed to fill."\'\'\'''')])
+      [("Left", f'''"Korean manufacturers have a hard time finding manual workers, and small ones most of all. In our firm survey we can compare how many Korean production workers a firm planned to hire last year with how many it actually hired. The smallest firms left {pct(pe["1-5"]["unfilled_manual_aggregate"])} of those jobs unfilled. For firms with more than 50 Korean workers, it's only {pct(pe["51-plus"]["unfilled_manual_aggregate"])}."'''),
+       ("Right", f'''"And it's not just our survey. Official data for all manufacturing plants show the same pattern. The share of jobs plants need but can't fill goes from 4 percent at the smallest plants down to 2 percent at plants with 100 to 299 workers."'''),
+       ("Box", f'''"When you ask firms why, most of them don't say pay. They say nobody applies. That's the gap EPS is supposed to fill."''')])
 
 # ------------------------------------------------------------------ 4. EPS
 write("dec8-eps", f"""{kicker("Background")}{h2("The Employment Permit System (EPS) fills that gap with foreign workers")}
@@ -295,16 +304,16 @@ write("dec8-eps", f"""{kicker("Background")}{h2("The Employment Permit System (E
     f"{pct(TG['users']['value'])} of manufacturing plants ({WP['2024']:,}) employ E-9 workers"], 24), 1.1),
      col(fig("fig_e9_trend.png", 720, 519, "E-9 workers in manufacturing, 2015 to 2025"), 0.9))}
 {foot("Ministry of Employment and Labor, reply to our disclosure request (Nov 30, 2026): E-9 workers and workplaces by industry, year-end; MDIS business census 2024.")}""",
-      [("Left", f'''"So what is EPS? It's Korea's main way of bringing in low-skilled foreign workers, on what's called the E-9 visa. Most of them work in manufacturing, about {pct(CFG["quota"]["eps_share_of_workers"])} of all manufacturing workers. Workers don't pick their first employer. The government does the matching, and moving later needs approval. Every year there's a quota, and firms apply and get ranked by points. Two rules matter for us. A firm has to be eligible, and even then it can only hire up to a legal cap that grows with its number of Korean workers. That cap is what our project is about."\'\'\''''),
-       ("Chart", f'''"On the right is the number of E-9 workers in manufacturing, from the Ministry. It was flat at around 180 thousand before COVID. It dropped to {WK["2021"] // 1000} thousand when entry stopped in 2020 and 2021. And now it's at a record, {WK["2025"] // 1000} thousand."\'\'\'''')])
+      [("Left", f'''"So what is EPS? It's Korea's main way of bringing in low-skilled foreign workers, on what's called the E-9 visa. Most of them work in manufacturing, about {pct(CFG["quota"]["eps_share_of_workers"])} of all manufacturing workers. Workers don't pick their first employer. The government does the matching, and moving later needs approval. Every year there's a quota, and firms apply and get ranked by points. Two rules matter for us. A firm has to be eligible, and even then it can only hire up to a legal cap that grows with its number of Korean workers. That cap is what our project is about."'''),
+       ("Chart", f'''"On the right is the number of E-9 workers in manufacturing, from the Ministry. It was flat at around 180 thousand before COVID. It dropped to {WK["2021"] // 1000} thousand when entry stopped in 2020 and 2021. And now it's at a record, {WK["2025"] // 1000} thousand."''')])
 
 # ------------------------------------------------------------------ 5. caps
 write("dec8-caps", f"""{kicker("The rule we study")}{h2("The legal cap rises with plant size, but much more slowly than the plant")}
 {fig("fig_caps.png", 1664, 520, "Legal cap on E-9 workers by insured Korean workers: three schedules, 2015 to 2025")}
 {box("A plant with 5 Korean workers may hire up to 15 EPS workers (3 for every Korean worker); a plant with 200 may hire only 50 (1 for every 4). <b>The rule favors small plants.</b> If small plants are less productive, tying permits to size could keep weak plants alive and hold strong plants back.", 24)}
 {foot("Base caps by insured Korean workers, Ministry reply (Nov 30, 2026), annex 1. Plants with 300 or more workers are not eligible. Caps are 20% higher in listed industries and outside the capital area; the two stack.")}""",
-      [("Chart", f'''"Here's what that cap looks like. The orange line is the schedule until 2022, which is what our 2019 survey firms faced. The blue line is today's, since September 2023. A plant with up to 10 Korean workers can hire its number of Koreans plus 10. Above that, the cap goes up in steps, to a maximum of 60."\'\'\''''),
-       ("Box", f'''"Now look at the ratio. A small plant can hire three EPS workers for every Korean worker. A large one gets only one for every four. Economists tend to worry about rules like this, because rules that favor small firms can keep unproductive firms alive. That's exactly the worry we want to test."\'\'\'''')])
+      [("Chart", f'''"Here's what that cap looks like. The orange line is the schedule until 2022, which is what our 2019 survey firms faced. The blue line is today's, since September 2023. A plant with up to 10 Korean workers can hire its number of Koreans plus 10. Above that, the cap goes up in steps, to a maximum of 60."'''),
+       ("Box", f'''"Now look at the ratio. A small plant can hire three EPS workers for every Korean worker. A large one gets only one for every four. Economists tend to worry about rules like this, because rules that favor small firms can keep unproductive firms alive. That's exactly the worry we want to test."''')])
 
 # ------------------------------------------------------------------ 6. question and literature
 write("dec8-question", f"""{kicker("Research question")}{h2("Does the size rule cost output, and would another allocation do better?")}
@@ -317,9 +326,9 @@ write("dec8-question", f"""{kicker("Research question")}{h2("Does the size rule 
     "EPS firms more exposed to the 2020–21 stop in inflows closed more often: Lee, Peri and Yang (2026)",
     "<b>Missing:</b> a model of the whole manufacturing sector to ask what a different allocation would do"], 25)))}
 {box(f"<b>Our contribution:</b> a model of all manufacturing plants with the EPS rules, calibrated to Korean data, that keeps the number of E-9 workers fixed and changes only who gets them (slides {PG['dec8-res-equal']}–{PG['dec8-res-summary']}).", 25)}""",
-      [("Left", f'''"So here's what we ask. First, does the size rule actually distort plants? Second, if we handed out the same workers differently, how much would output change? And third, how does that compare with simply having more workers?"\'\'\''''),
-       ("Right", f'''"From the literature we know two things. Rules tied to size can be costly, and EPS matters for whether firms survive. What's missing is the counterfactual: keep the workers the same and change the rule."\'\'\''''),
-       ("Box", f'''"That's our contribution. Same E-9 workers, a different rule for who gets them. Now I'll hand over to Mimi, who'll walk you through the data."\'\'\'''')])
+      [("Left", f'''"So here's what we ask. First, does the size rule actually distort plants? Second, if we handed out the same workers differently, how much would output change? And third, how does that compare with simply having more workers?"'''),
+       ("Right", f'''"From the literature we know two things. Rules tied to size can be costly, and EPS matters for whether firms survive. What's missing is the counterfactual: keep the workers the same and change the rule."'''),
+       ("Box", f'''"That's our contribution. Same E-9 workers, a different rule for who gets them. Now I'll hand over to Mimi, who'll walk you through the data."''')])
 
 # ------------------------------------------------------------------ 7. approach
 write("dec8-approach", f"""{kicker("Approach")}{h2("Four steps: facts, a model, calibration, experiments")}
@@ -341,9 +350,9 @@ write("dec8-data", f"""{kicker("Facts")}{h2("Our data")}
         ["Ministry establishment survey (직종별사업체노동력조사)", "All establishments, 2026 H1", "Labor shortages by plant size"],
         ], [32, 34, 34], 20), 1), col(fig("fig_map.png", 600, 700, "Workplaces with E-9 workers by region, end of 2025"), "0 0 600px"))}
 {foot("The Ministry does not hold EPS data by plant size, cap use, exits by E-9 status or wages (reply, items 1, 3, 7–12). Map: annex 2 (all industries). Survey and census microdata stay outside our repository.")}""",
-      [("Table", f'''"Thanks, Julian. Before the model, let me show you what the data say. We put several sources together. The business census gives us plant sizes. A survey of EPS firms tells us how they use the program. Lee, Peri and Yang give us evidence on closures. And we have exit rates, an official survey on labor shortages, and the tables the Ministry sent us after our disclosure request."\'\'\''''),
-       ("Map", f'''"The map comes from those Ministry tables. More than a third of all workplaces with E-9 workers are in Gyeonggi, around Seoul."\'\'\''''),
-       ("Footnote", f'''"One thing to flag. We asked the Ministry for EPS data by plant size, but it doesn't have most of it. So the survey is still our main source on how much of the cap firms use, and the Ministry gives us the totals over time. Okay, so we have six facts."\'\'\'''')])
+      [("Table", f'''"Thanks, Julian. Before the model, let me show you what the data say. We put several sources together. The business census gives us plant sizes. A survey of EPS firms tells us how they use the program. Lee, Peri and Yang give us evidence on closures. And we have exit rates, an official survey on labor shortages, and the tables the Ministry sent us after our disclosure request."'''),
+       ("Map", f'''"The map comes from those Ministry tables. More than a third of all workplaces with E-9 workers are in Gyeonggi, around Seoul."'''),
+       ("Footnote", f'''"One thing to flag. We asked the Ministry for EPS data by plant size, but it doesn't have most of it. So the survey is still our main source on how much of the cap firms use, and the Ministry gives us the totals over time. Okay, so we have six facts."''')])
 
 # ------------------------------------------------------------------ 9. fact: users
 st = surv_tot
@@ -353,7 +362,7 @@ write("dec8-fact-users", f"""{kicker("Fact 1")}{h2("Fact 1. Few plants use EPS, 
         card(f"{pct(st['0-10']['eps_share'])} → {pct(st['200-300']['eps_share'])}", "EPS share of workers, from firms under 10 to firms of 200–299")])}
 {box("EPS matters most at the small end of manufacturing: small EPS firms rely on foreign workers for about half their workforce.", 25)}
 {foot(f"{WP['2024']:,} manufacturing workplaces with E-9 workers (Ministry reply) / 509,467 census plants (2024); KDI–World Bank EPS survey 2019 (total workers = Korean + EPS).")}""",
-      [("Cards", f'''"Fact one: very few plants use EPS, only {pct(TG["users"]["value"])} of manufacturing plants. The ones that do are mostly small. {pct(st["0-10"]["share_of_firms"])} have fewer than 10 workers. And those small firms really depend on it. About {pct(st["0-10"]["eps_share"])} of their workers are EPS workers, compared with {pct(st["200-300"]["eps_share"])} at firms with 200 to 299 workers."\'\'\'''')])
+      [("Cards", f'''"Fact one: very few plants use EPS, only {pct(TG["users"]["value"])} of manufacturing plants. The ones that do are mostly small. {pct(st["0-10"]["share_of_firms"])} have fewer than 10 workers. And those small firms really depend on it. About {pct(st["0-10"]["eps_share"])} of their workers are EPS workers, compared with {pct(st["200-300"]["eps_share"])} at firms with 200 to 299 workers."''')])
 
 # ------------------------------------------------------------------ 10. fact: cap use
 write("dec8-fact-capuse", f"""{kicker("Fact 2")}{h2("Fact 2. Most EPS firms are below their legal cap, yet many want more workers")}
@@ -362,8 +371,8 @@ write("dec8-fact-capuse", f"""{kicker("Fact 2")}{h2("Fact 2. Most EPS firms are 
         card(pct(SB['all']['want_more']), "of EPS firms would hire more EPS workers if they could", True)])}
 {box("If the cap held firms back, firms at the cap would want more and firms below it would not. Instead, firms far below their cap want more almost as often: " + f"{pct(SB['by_cap_use']['under_half']['want_more'])} of firms below half their cap, against {pct(SB['by_cap_use']['at_or_above']['want_more'])} of firms at or above it. <b>Something other than the cap limits most firms: access to permits.</b>", 24)}
 {foot("KDI–World Bank EPS survey 2019, 772 firms; caps from listed Korean workers (2019 schedule). Wanting more: Q9.")}""",
-      [("Cards", f'''"So small firms rely on EPS a lot, and you'd expect them to be pushing against the cap. They're not. The median EPS firm uses only {pct(H["median"])} of its legal cap, and only {pct(H["at_or_above_cap"])} are at or above it. And yet {pct(SB["all"]["want_more"])} say they'd hire more EPS workers if they could."\'\'\''''),
-       ("Box", f'''"If the cap were the problem, the firms at the cap would be the ones asking for more. But firms well below the cap ask for more almost as often. So what holds them back isn't the cap. It's getting permits in the first place. Please keep this one in mind, because it's really the heart of our results."\'\'\'''')])
+      [("Cards", f'''"So small firms rely on EPS a lot, and you'd expect them to be pushing against the cap. They're not. The median EPS firm uses only {pct(H["median"])} of its legal cap, and only {pct(H["at_or_above_cap"])} are at or above it. And yet {pct(SB["all"]["want_more"])} say they'd hire more EPS workers if they could."'''),
+       ("Box", f'''"If the cap were the problem, the firms at the cap would be the ones asking for more. But firms well below the cap ask for more almost as often. So what holds them back isn't the cap. It's getting permits in the first place. Please keep this one in mind, because it's really the heart of our results."''')])
 
 # ------------------------------------------------------------------ fact: the 2023 cap increase (Ministry)
 YS = [y for y in sorted(WP)]
@@ -371,8 +380,8 @@ write("dec8-fact-2023", f"""{h2("Fact 3. When caps more than doubled in 2023, EP
 {fig("fig_cap_rise.png", 1664, 520, "Legal caps against E-9 workers per workplace, index 2019 = 100")}
 {box(f"Caps for plants with up to 50 Korean workers rose 2.2 to 3 times, the per-plant limit on new permits was abolished, and the 2024 quota was not filled. Yet E-9 workers per workplace rose only from {PER('2019'):.2f} to {PER('2024'):.2f} (+{pct(PER('2024') / PER('2019') - 1)}). <b>For most firms the cap was not what held them back.</b>", 23)}
 {foot("Ministry reply (Nov 30, 2026): E-9 workplaces and workers by industry, summed over manufacturing (KSIC C, incl. shipbuilding); cap rules, annex 1. Year-end; the 2022 schedule applied from September 2022.")}""",
-      [("Chart", f'''"Fact three is the cleanest test we have of whether caps bind. In September 2023 the government raised the caps a lot. The blue line is the cap for plants with up to 50 Korean workers, as an index. It went up to between 2.2 and 3 times its 2019 level. The orange line is E-9 workers per workplace, from the Ministry. It went from {PER("2019"):.1f} in 2019 to just {PER("2024"):.1f} in 2024."\'\'\''''),
-       ("Box", f'''"If caps were binding for most firms, that orange line should have jumped. It went up by less than a fifth. To be fair, the number adjusts slowly, because permits last about three years. But it's still a small move for such a big change in the rules."\'\'\'''')])
+      [("Chart", f'''"Fact three is the cleanest test we have of whether caps bind. In September 2023 the government raised the caps a lot. The blue line is the cap for plants with up to 50 Korean workers, as an index. It went up to between 2.2 and 3 times its 2019 level. The orange line is E-9 workers per workplace, from the Ministry. It went from {PER("2019"):.1f} in 2019 to just {PER("2024"):.1f} in 2024."'''),
+       ("Box", f'''"If caps were binding for most firms, that orange line should have jumped. It went up by less than a fifth. To be fair, the number adjusts slowly, because permits last about three years. But it's still a small move for such a big change in the rules."''')])
 
 # ------------------------------------------------------------------ fact: access and the quota (Ministry)
 QY = ["2015", "2016", "2017", "2018", "2019", "2022", "2023", "2024", "2025"]
@@ -382,24 +391,24 @@ write("dec8-fact-access", f"""{h2("Fact 4. Access was rationed in 2019; in 2024�
 {fig("fig_quota_fill.png", 1664, 505, "Manufacturing quota against new permits issued, 2015 to 2025")}
 {box(f"Up to 2019 the manufacturing quota was used in full: access was rationed. In 2024 and 2025 only {pct(qfill('2024'))} and {pct(qfill('2025'))} of it was used, and about {pct(grant('2024'))} of applications were granted. <b>What limits EPS use today is who can and does apply</b> (eligibility rules, the Korean recruitment test, the effort of hosting foreign workers), not the quota or the cap.", 22)}
 {foot("Ministry reply (Nov 30, 2026), items 4 and 5. Applications cover only plants that applied.")}""",
-      [("Chart", f'''"So if it's not the cap, is it the quota? The Ministry also sent us the manufacturing quota, the light blue bars, and the permits actually issued, in dark blue. Up to 2019 the quota was used in full, so permits were rationed. That's the world our survey firms were in. But in 2024 and 2025 the quota wasn't even close to full."\'\'\''''),
-       ("Box", f'''"So today the limit isn't the quota, and it isn't the cap either. It's which plants can apply, and actually do. In our model, that's what the eligible share captures."\'\'\'''')])
+      [("Chart", f'''"So if it's not the cap, is it the quota? The Ministry also sent us the manufacturing quota, the light blue bars, and the permits actually issued, in dark blue. Up to 2019 the quota was used in full, so permits were rationed. That's the world our survey firms were in. But in 2024 and 2025 the quota wasn't even close to full."'''),
+       ("Box", f'''"So today the limit isn't the quota, and it isn't the cap either. It's which plants can apply, and actually do. In our model, that's what the eligible share captures."''')])
 
 # ------------------------------------------------------------------ 11. fact: hiring
 write("dec8-fact-hiring", f"""{h2("Fact 5. The smaller the plant, the harder it is to hire Korean manual workers")}
 {fig("fig_hiring_bars.png", 1664, 515, "Planned Korean hires left unfilled, by firm size, manual and core jobs")}
 {box("Manual jobs are much harder to fill than core jobs (managers, office staff), and much harder at small plants. This is the main reason a foreign worker is worth more to a small plant than to a large one.", 25)}
 {foot("KDI–World Bank EPS survey 2019, Q4: Korean workers planned vs hired last year; manual = production + elementary jobs, core = managers, professionals, clerical.")}""",
-      [("Chart", f'''"The last two facts are about why EPS workers matter so much to small plants. Our survey splits planned hiring by type of job. Small firms leave {pct(pe["1-5"]["unfilled_manual_aggregate"])} of their planned Korean manual hires unfilled. For firms with more than 50 Korean workers, it's about {pct(pe["51-plus"]["unfilled_manual_aggregate"])}. Core jobs, the light bars, are much easier to fill at every size."\'\'\''''),
-       ("Box", f'''"So an EPS worker is worth the most to a small plant, because it fills a job that would otherwise stay empty. This difficulty is one of the key pieces of our model."\'\'\'''')])
+      [("Chart", f'''"The last two facts are about why EPS workers matter so much to small plants. Our survey splits planned hiring by type of job. Small firms leave {pct(pe["1-5"]["unfilled_manual_aggregate"])} of their planned Korean manual hires unfilled. For firms with more than 50 Korean workers, it's about {pct(pe["51-plus"]["unfilled_manual_aggregate"])}. Core jobs, the light bars, are much easier to fill at every size."'''),
+       ("Box", f'''"So an EPS worker is worth the most to a small plant, because it fills a job that would otherwise stay empty. This difficulty is one of the key pieces of our model."''')])
 
 # ------------------------------------------------------------------ 12. fact: wages
 write("dec8-fact-wages", f"""{h2("Fact 6. Small plants do not pay Koreans more; the difficulty shows up as empty jobs")}
 {fig("fig_wage_ratio.png", 1664, 500, "Korean wage relative to EPS wage, by firm size")}
 {box("If small plants paid Koreans a premium, the ratio would be higher at small plants. It is flat. So the extra cost of a Korean manual worker at a small plant is not higher pay but <b>unfilled positions, recruiting effort and lost output</b>. We model it as a real cost.", 25)}
 {foot("KDI–World Bank EPS survey 2019, Q13: average monthly wage of Korean and EPS workers at each firm; median of the ratio within each size band.")}""",
-      [("Chart", f'''"And it's not that small plants have to pay Koreans more. Korean workers earn about 12 percent more than EPS workers, and that gap is the same at every firm size."\'\'\''''),
-       ("Box", f'''"That matters for how we model it. The problem for small plants isn't higher pay, it's empty jobs. So in the model we treat it as a real cost to the plant, not money that goes to the worker. We'll come back to this at the end, because a lot rides on it. Now Benjamin will show you how we turn these facts into a model."\'\'\'''')])
+      [("Chart", f'''"And it's not that small plants have to pay Koreans more. Korean workers earn about 12 percent more than EPS workers, and that gap is the same at every firm size."'''),
+       ("Box", f'''"That matters for how we model it. The problem for small plants isn't higher pay, it's empty jobs. So in the model we treat it as a real cost to the plant, not money that goes to the worker. We'll come back to this at the end, because a lot rides on it. Now Benjamin will show you how we turn these facts into a model."''')])
 
 # ------------------------------------------------------------------ 13. model map
 step = lambda t, d, k: (f'<div style="flex:1; display:flex; flex-direction:column; gap:10px; padding:24px; background:#f4f7fb; border:1px solid #d8dee8; border-radius:12px">'
@@ -410,8 +419,8 @@ write("dec8-model-map", f"""{kicker("Model")}{h2("The model in one picture")}
 <div style="display:flex; flex-direction:row; gap:12px">{step("1. Entry", "A new plant draws its type (light or manual-intensive), its productivity, and whether it is EPS-eligible", "entry")}{arrow}{step("2. Hiring", "It hires core Korean workers, and does manual work with Korean or EPS workers, within the EPS rules", "hire")}{arrow}{step("3. Production", "It produces and pays wages, the extra cost of Korean manual workers, and fixed costs", "make")}{arrow}{step("4. Exit", "It stays if the future is worth it; otherwise it closes and new plants enter", "exit")}</div>
 {box("<b>Markets close the model:</b> the Korean wage adjusts so all Korean workers are employed; the share of eligible plants adjusts so the model uses exactly the E-9 workers Korea has. We compare long-run (steady-state) economies.", 25)}
 {foot("Hopenhayn (1992) model of plant dynamics, extended with two plant types, a Pareto productivity tail and the EPS rules.")}""",
-      [("Steps", f'''"Thanks, Mimi. Here's the model in four steps. A new plant enters and learns three things: its type, its productivity, and whether it can use EPS. Then it hires workers within the rules, produces, pays its costs, and decides whether to stay open. Plants that close are replaced by new ones."\'\'\''''),
-       ("Box", f'''"Two things adjust to close the model. The wage clears the Korean labor market. And the share of eligible plants adjusts so that the model uses all the E-9 workers Korea has. When we change a policy, we compare the long run before and after."\'\'\'''')], on=())
+      [("Steps", f'''"Thanks, Mimi. Here's the model in four steps. A new plant enters and learns three things: its type, its productivity, and whether it can use EPS. Then it hires workers within the rules, produces, pays its costs, and decides whether to stay open. Plants that close are replaced by new ones."'''),
+       ("Box", f'''"Two things adjust to close the model. The wage clears the Korean labor market. And the share of eligible plants adjusts so that the model uses all the E-9 workers Korea has. When we change a policy, we compare the long run before and after."''')], on=())
 
 # ------------------------------------------------------------------ 14. production
 write("dec8-model-prod", f"""{kicker("Model")}{h2("Environment and technology")}
@@ -422,7 +431,7 @@ write("dec8-model-prod", f"""{kicker("Model")}{h2("Environment and technology")}
     "<b>h</b>: core Korean workers; <b>ℓ</b>: manual work, done by Korean manual workers <b>k</b> or EPS workers <b>m</b>, one for one",
     f"<b>λ<sub>t</sub></b>: weight on manual work, {P['lamA']:.3f} for light plants and {P['lamB']:.2f} for manual-intensive plants; ρ = 1 − 1/1.5",
     "Korean labor N is fixed and supplied at wage w; the E-9 workforce M is fixed. One good; annual periods; stationary equilibrium"], 24)}""",
-      [("Equations", f'''"Let's start with production. A plant combines core Korean workers with manual work. Manual work can be done by a Korean or by an EPS worker, one for one. Productivity has a permanent part, with a Pareto tail so that a few plants get very large, and a part that changes every year. When it enters, a plant also learns its type and whether it's eligible for EPS."\'\'\'''')], on=(1,))
+      [("Equations", f'''"Let's start with production. A plant combines core Korean workers with manual work. Manual work can be done by a Korean or by an EPS worker, one for one. Productivity has a permanent part, with a Pareto tail so that a few plants get very large, and a part that changes every year. When it enters, a plant also learns its type and whether it's eligible for EPS."''')], on=(1,))
 
 # ------------------------------------------------------------------ 15. premium
 write("dec8-model-premium", f"""{kicker("Model")}{h2("Korean manual workers cost more at small plants")}
@@ -431,8 +440,8 @@ write("dec8-model-premium", f"""{kicker("Model")}{h2("Korean manual workers cost
 {bullets(["The extra cost captures Fact 5: small plants cannot fill manual jobs with Koreans",
           "It is a <b>real cost</b> (empty jobs, recruiting), not pay (Fact 6)",
           f"Calibrated: ψ = {P['psi']:.2f}, ξ = {P['xi']:.2f}. An EPS worker saves this extra cost, so EPS is worth most to small plants"], 25)}""",
-      [("Equation", f'''"This is where Fact 5 comes in. Hiring a Korean manual worker costs a plant more than the wage, and the smaller the plant, the more it costs. At a plant with no core staff it's {PREM(0):.1f} times the wage. At a plant with 150 core workers it's about {PREM(150):.1f}."\'\'\''''),
-       ("Why", f'''"And following Fact 6, that extra cost is empty jobs and recruiting, not higher pay. An EPS worker costs just the wage, so hiring one saves exactly this extra cost."\'\'\'''')], on=(2,))
+      [("Equation", f'''"This is where Fact 5 comes in. Hiring a Korean manual worker costs a plant more than the wage, and the smaller the plant, the more it costs. At a plant with no core staff it's {PREM(0):.1f} times the wage. At a plant with 150 core workers it's about {PREM(150):.1f}."'''),
+       ("Why", f'''"And following Fact 6, that extra cost is empty jobs and recruiting, not higher pay. An EPS worker costs just the wage, so hiring one saves exactly this extra cost."''')], on=(2,))
 
 # ------------------------------------------------------------------ 16. rules
 write("dec8-model-rules", f"""{kicker("Model")}{h2("The EPS rules in the model")}
@@ -443,8 +452,8 @@ write("dec8-model-rules", f"""{kicker("Model")}{h2("The EPS rules in the model")
     f"<b>The share adjusts</b> until total EPS use equals the E-9 workforce: e = {pct(e24)} of entrants with the 2024 caps and workforce, {pct(e19)} with 2019's",
     "<b>The cap</b> follows the law, counted on all insured Korean workers n = h + k"], 25)}
 {foot("2024 caps and E-9 workforce for today's economy; 2019 caps and workforce when we compare with the 2019 survey and the 2020–21 shock. Cap uplifts (+20%) are left out; test A4 adds them.")}""",
-      [("Equation", f'''"Next, the EPS rules. An eligible plant can hire EPS workers up to its legal cap, counted on all its Korean workers, the way the law does it. A plant that isn't eligible can't hire any."\'\'\''''),
-       ("Eligibility", f'''"Who's eligible is random, about {pct(e24)} of new plants. That's how we capture Facts 2 to 4: access, not the cap, is what limits firms. And we don't pick that share ourselves. It adjusts until the model uses all the E-9 workers Korea has."\'\'\'''')], on=(3, 6))
+      [("Equation", f'''"Next, the EPS rules. An eligible plant can hire EPS workers up to its legal cap, counted on all its Korean workers, the way the law does it. A plant that isn't eligible can't hire any."'''),
+       ("Eligibility", f'''"Who's eligible is random, about {pct(e24)} of new plants. That's how we capture Facts 2 to 4: access, not the cap, is what limits firms. And we don't pick that share ourselves. It adjusts until the model uses all the E-9 workers Korea has."''')], on=(3, 6))
 
 # ------------------------------------------------------------------ 17. plant problem
 write("dec8-model-plant", f"""{kicker("Model")}{h2("The plant's problem")}
@@ -453,16 +462,18 @@ write("dec8-model-plant", f"""{kicker("Model")}{h2("The plant's problem")}
 {eqbox("Pr(stay | s) = 1 / (1 + e<sup>−C(s)/σ<sub>ε</sub></sup>); &nbsp;&nbsp;exit probability = 1 − (1 − δ)·Pr(stay | s)", 27)}
 {bullets(["An EPS worker costs w and a Korean manual worker more, so an eligible plant that uses EPS fills its manual work with EPS workers, up to its cap",
           "Exit: an exogenous shock δ, then a logit choice to stay (σ<sub>ε</sub> = 0.1 only smooths the choice)"], 24)}""",
-      [("Equations", f'''"Now the plant's problem. Every year a plant chooses its core workers, Korean manual workers and EPS workers to maximize profit, within the EPS rule. Its value is today's profit plus the option to keep going. It stays open if the future is worth more than closing. The logit term here just smooths that choice."\'\'\'''')], on=(5,))
+      [("Equations", f'''"Now the plant's problem. Every year a plant chooses its core workers, Korean manual workers and EPS workers to maximize profit, within the EPS rule. Its value is today's profit plus the option to keep going. It stays open if the future is worth more than closing. The logit term here just smooths that choice."''')], on=(5,))
 
 # ------------------------------------------------------------------ 18. equilibrium
-write("dec8-model-eq", f"""{kicker("Model")}{h2("Entry, the plant distribution and equilibrium")}
-{eqbox("Free entry: &nbsp;Σ<sub>t</sub> Pr(t)·[e·∫V<sub>t,1</sub> dν + (1 − e)·∫V<sub>t,0</sub> dν] = c<sub>e</sub>", 27)}
-{eqbox("μ<sub>t,ι</sub>(s′) = M<sub>e</sub> Pr(t) Pr(ι) ν(s′) + (1 − δ)·Σ<sub>s</sub> Pr(stay | s) P(s′ | s) μ<sub>t,ι</sub>(s)", 27)}
-{eqbox("Σ<sub>t,ι</sub> ∫(h + k) dμ<sub>t,ι</sub> = N &nbsp;(wage w); &nbsp;&nbsp;&nbsp;Σ<sub>t,ι</sub> ∫m dμ<sub>t,ι</sub> = M &nbsp;(eligible share e)", 27)}
-{eqbox("Y<sup>net</sup> = ∫y dμ − ∫[wψ(1 + h)<sup>−ξ</sup>k + c<sub>m</sub>1[m &gt; 0]] dμ − Σ<sub>t</sub> c<sub>f,t</sub> μ<sub>t</sub> − c<sub>e</sub>M<sub>e</sub>", 27)}
-{box(f"We compare two steady states with the same N and M ({pct(CFG['quota']['eps_share_of_workers'], 1)} of workers): today's rules and an alternative. Wages are transfers and are not subtracted from net output.", 24)}""",
-      [("Equations", f'''"Last, how it all fits together. New plants keep entering until entering is just worth what it costs. The mix of plants is stable over time: entrants plus survivors. And two markets clear. The wage makes sure all Korean workers are employed, and the eligible share makes sure all E-9 workers are used. What we measure is net output: what plants produce, minus the resources used up. That means the extra cost of Korean manual workers, the cost of using EPS, operating costs and entry. Wages aren't subtracted, because they go to households."\'\'\'''')], on=(6,))
+write("dec8-model-eq", f"""{kicker("Model")}{h2("Stationary equilibrium")}
+<p style="font-family:{SANS}; font-size:24px; line-height:1.4; color:{BODY}">A wage w, an eligible share e, an entry mass M<sub>e</sub> and a plant distribution μ such that plants solve their problem (previous slide) and:</p>
+{eqrows([("1. Free entry", "entering is worth its cost", "Σ<sub>t</sub> Pr(t)·[e·∫V<sub>t,1</sub> dν + (1 − e)·∫V<sub>t,0</sub> dν] = c<sub>e</sub>"),
+         ("2. Stationary distribution", "entrants + survivors", "μ<sub>t,ι</sub>(s′) = M<sub>e</sub> Pr(t) Pr(ι) ν(s′) + (1 − δ)·Σ<sub>s</sub> Pr(stay | s) P(s′ | s) μ<sub>t,ι</sub>(s)"),
+         ("3. Korean labor market clears", "sets the wage w", "Σ<sub>t,ι</sub> ∫(h + k) dμ<sub>t,ι</sub> = N"),
+         ("4. All E-9 workers are used", "sets the eligible share e", "Σ<sub>t,ι</sub> ∫m dμ<sub>t,ι</sub> = M")])}
+{box(f"<b>What we compare across rules:</b> net output, with the same N and M ({pct(CFG['quota']['eps_share_of_workers'], 1)} of workers)<br><span style=\"font-family:{SERIF}\">Y<sup>net</sup> = ∫y dμ − ∫[wψ(1 + h)<sup>−ξ</sup>k + c<sub>m</sub>1[m &gt; 0]] dμ − Σ<sub>t</sub> c<sub>f,t</sub> μ<sub>t</sub> − c<sub>e</sub>M<sub>e</sub></span><br>Wages are transfers to households, so they are not subtracted.", 22)}""",
+      [("Definition", f'''"Last, how it all fits together. This is the standard stationary equilibrium, with four conditions on top of the plant's problem. One, free entry: new plants keep coming in until entering is just worth what it costs. Two, the mix of plants doesn't change over time: entrants plus survivors. Three, the wage clears the Korean labor market. And four, the eligible share adjusts until all E-9 workers are used."'''),
+       ("Net output", f'''"What we compare across rules is net output: what plants produce, minus the resources used up. That means the extra cost of Korean manual workers, the cost of using EPS, operating costs and entry. Wages aren't subtracted, because they go to households."''')], on=(5, 6))
 
 # ------------------------------------------------------------------ 19. experiments
 write("dec8-experiments", f"""{kicker("Experiments")}{h2("Four ways to allocate EPS workers")}
@@ -473,7 +484,7 @@ write("dec8-experiments", f"""{kicker("Experiments")}{h2("Four ways to allocate 
         ["<b>Permit price</b>", "Any plant", "Any number, paying p per worker", "p"],
         ["<b>More or fewer EPS workers</b>", "Eligible plants (a larger or smaller share)", "Up to the legal cap", "e"]], [22, 28, 30, 20], 24)}
 {box("The equal limit and the tilt change only the link to size; the price changes who has access; the last row changes how many EPS workers are in use.", 25)}""",
-      [("Table", f'''"With the model, we run four kinds of experiments. The equal limit and the tilt keep the same eligible plants and only change how the cap depends on size. That's the direct test of our question. The permit price lets any plant buy permits, so it changes access instead. And for comparison, we change how many EPS workers are in use. Since the quota wasn't filled in 2024, more workers really means wider access, not just a bigger quota. Before the results, Sara will show you how we set the numbers in the model."\'\'\'''')], on=(3, 4))
+      [("Table", f'''"With the model, we run four kinds of experiments. The equal limit and the tilt keep the same eligible plants and only change how the cap depends on size. That's the direct test of our question. The permit price lets any plant buy permits, so it changes access instead. And for comparison, we change how many EPS workers are in use. Since the quota wasn't filled in 2024, more workers really means wider access, not just a bigger quota. Before the results, Sara will show you how we set the numbers in the model."''')], on=(3, 4))
 
 # ------------------------------------------------------------------ 20. parameters
 ext = CFG["external"]
@@ -494,8 +505,8 @@ rows += [[", ".join(FREE_LAB.get(k, k) for k in CFG["free"]), f"{len(CFG['free']
 write("dec8-params", f"""{kicker("Calibration")}{h2("Parameters: set from outside, or chosen to match the data")}
 {table(rows, [26, 14, 60], 23)}
 {box(f"Since v8, ρ, ξ, δ and γ are set from data or the literature instead of chosen, and ρ<sub>s</sub> is held fixed and varied in the robustness checks. The fixed cost of using EPS stays chosen: the survey's money costs are far too small to explain why the smallest plants do not use EPS, so we read most of it as management time and paperwork.", 23)}""",
-      [("Table", f'''"Thanks, Benjamin. To get numbers out of the model, we need parameters. Some we take from outside sources. The rest we choose together, so that the model matches Korean data."\'\'\''''),
-       ("Box", f'''"We kept the freely chosen ones to a minimum, so each one is pinned down by a target or a source. For example, returns to scale come from Asturias, Hur, Kehoe and Ruhl, who estimate one technology for the US, Chile and Korea. Persistence we hold fixed, and we'll show later that the results don't depend on it."\'\'\'''')])
+      [("Table", f'''"Thanks, Benjamin. To get numbers out of the model, we need parameters. Some we take from outside sources. The rest we choose together, so that the model matches Korean data."'''),
+       ("Box", f'''"We kept the freely chosen ones to a minimum, so each one is pinned down by a target or a source. For example, returns to scale come from Asturias, Hur, Kehoe and Ruhl, who estimate one technology for the US, Chile and Korea. Persistence we hold fixed, and we'll show later that the results don't depend on it."''')])
 
 # ------------------------------------------------------------------ 21. fit
 lab = dict(avg_size=("Average plant size", 2), share_small=("Plants with 1–4 workers", "p"), share_50plus=("Plants with 50+ workers", "p"),
@@ -519,14 +530,14 @@ FIT_BODY = (row(col(fig("fig_fit.png", 1150, 644, "Model against data for every 
 write("dec8-fit", f"""{kicker("Calibration")}{h2("The model matches Korean manufacturing")}
 {FIT_BODY}
 {foot("Census, exit and 2024 EPS targets under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang and 2019 EPS targets under the 2019 caps and workforce.")}""",
-      [("Table", f'''"Here are the {len(rows) - 1} targets. Plant sizes and exit come from the census and Statistics Korea. How many plants use EPS, and how many E-9 workers each one has, come from the Ministry. And what EPS firms look like, and how much of their cap they use, come from the survey and from Lee, Peri and Yang. We choose {len(CFG["free"])} parameters to match all of them."\'\'\'''')])
+      [("Table", f'''"Here are the {len(rows) - 1} targets. Plant sizes and exit come from the census and Statistics Korea. How many plants use EPS, and how many E-9 workers each one has, come from the Ministry. And what EPS firms look like, and how much of their cap they use, come from the survey and from Lee, Peri and Yang. We choose {len(CFG["free"])} parameters to match all of them."''')])
 
 # ------------------------------------------------------------------ 22-24 validation
 write("dec8-valid-hist", f"""{kicker("Validation")}{h2("Check 1: how much of its cap each EPS firm uses")}
 {fig("fig_capuse.png", 1664, 560, "Share of the 2019 legal cap used, survey against the model")}
 {box(f"<b>Average</b> {pct(H['mean'])} in the survey (targeted), {pct(hist['mean'])} in the model; median {pct(H['median'])} vs {pct(hist['median'])}. The survey's firms above 100% are mostly legal: {pct(D8N['over_within_1_44'])} are within the 20–44% cap uplifts for listed industries and regions, which the model leaves out. The model has too few firms far below their cap.", 23)}""",
-      [("Chart", f'''"One check that matters a lot for our story is cap use. Orange is the survey, blue is the model, both under the 2019 caps. The model matches the average, which we target, and it comes close to the median."\'\'\''''),
-       ("Tails", f'''"The tails look different, and here's why. Some survey firms are above their cap, because the law raises caps by 20 percent in many industries and outside the capital area, and the two can stack. {pct(D8N["over_within_1_44"])} of the firms above their base cap are within those raises, and their median is exactly 1.2 times the cap. At the low end, the model has a fixed cost of using EPS, so very small users just don't exist in it. With that, let's go to the results."\'\'\'''')])
+      [("Chart", f'''"One check that matters a lot for our story is cap use. Orange is the survey, blue is the model, both under the 2019 caps. The model matches the average, which we target, and it comes close to the median."'''),
+       ("Tails", f'''"The tails look different, and here's why. Some survey firms are above their cap, because the law raises caps by 20 percent in many industries and outside the capital area, and the two can stack. {pct(D8N["over_within_1_44"])} of the firms above their base cap are within those raises, and their median is exactly 1.2 times the cap. At the low end, the model has a fixed cost of using EPS, so very small users just don't exist in it. With that, let's go to the results."''')])
 write("dec8-valid-size", f"""{kicker("Validation")}{h2("Check 2: which plants use EPS, and how much")}
 {fig("fig_size.png", 1664, 562, "EPS firms by total workers, model against the survey, 2019 caps")}
 {foot("Not targeted: only the averages are. The model's EPS share is flat among small plants because their manual share is the same at every size.")}""",
@@ -547,16 +558,16 @@ write("dec8-res-equal", f"""{kicker("Result 1")}{h2("Removing the link to size b
         [f"Equal limit, 2024 caps (L = {L24:.0f} per plant)", pct(eq24['net_Y'], 3, True), pct(eq24['welfare_korean'], 3, True)],
         [f"Equal limit, 2019 caps (L = {RUNS['equal_2019']['x']:.0f} per plant)", pct(eq19['net_Y'], 3, True), "—"]], [50, 25, 25], 27)}
 {box(f"Replacing the size-based caps with one limit for every eligible plant changes net output by {pct(eq_main, 2)} or less. Only {pct(B24['at_or_above_cap'], 1)} of EPS users are at their 2024 cap ({pct(B19['at_or_above_cap'], 1)} under 2019).", 25)}""",
-      [("Table", f'''"Okay, the results. The first experiment answers our research question directly. We keep the same eligible plants and the same E-9 workers, but give every plant the same limit instead of a cap that depends on size. And output barely changes."\'\'\''''),
-       ("Box", f'''"The reason is simple: almost no plant is held back by its cap. The next slide shows why."\'\'\'''')], on=(4,))
+      [("Table", f'''"Okay, the results. The first experiment answers our research question directly. We keep the same eligible plants and the same E-9 workers, but give every plant the same limit instead of a cap that depends on size. And output barely changes."'''),
+       ("Box", f'''"The reason is simple: almost no plant is held back by its cap. The next slide shows why."''')], on=(4,))
 write("dec8-res-why", f"""{kicker("Why")}{h2("The caps rarely bind: most plants want fewer EPS workers than they may hire")}
 {fig("fig_why_caps.png", 1664, 540, "EPS workers a plant wants against its legal cap")}
 {foot(f"A manual-intensive plant with access fills its manual work with EPS workers: about {manual_ratio:.2f} per core Korean worker. Few plants are large enough to reach the cap.")}""",
-      [("Chart", f'''"The black line is how many EPS workers a manual-intensive plant wants, about {manual_ratio:.2f} per core Korean worker. The blue steps are the 2024 cap. The cap stays above the line until a plant has about {FF["bind_from_2024"]} core Koreans, and very few plants are that big. Under the lower 2019 caps, it starts to bind at about {FF["bind_from_2019"]}."\'\'\'''')], on=(1, 3))
+      [("Chart", f'''"The black line is how many EPS workers a manual-intensive plant wants, about {manual_ratio:.2f} per core Korean worker. The blue steps are the 2024 cap. The cap stays above the line until a plant has about {FF["bind_from_2024"]} core Koreans, and very few plants are that big. Under the lower 2019 caps, it starts to bind at about {FF["bind_from_2019"]}."''')], on=(1, 3))
 write("dec8-res-tilt", f"""{kicker("Result 2")}{h2("Reshaping the cap schedule moves output very little")}
 {fig("fig_tilt.png", 1664, 600, "Change in net output against the tilt of the cap schedule")}
 {foot(f"cap = A·(Korean workers)^S; today's 2024 schedule ≈ {FF['tilt_today_A']:.1f}·n^{FF['tilt_today_S']:.2f}. Same eligible plants and E-9 workforce; A adjusts.")}""",
-      [("Chart", f'''"You might say the equal limit is just one particular change. So we also tilt the whole schedule. Moving left, small plants get bigger caps. Moving right, large plants do. Output barely moves. {f"The best tilt we tried, S = {tilt_best_S:g}, adds {pct(tilt_best, 2)}." if tilt_best > 0 else f"No tilt we tried beats today's schedule. The closest, S = {tilt_best_S:g}, changes output by {pct(tilt_best, 2)}."} The worst, which squeezes small plants hard, loses {pct(-tilt_worst, 2)}. Now compare that with the dashed line: a permit price adds {pct(price["net_Y"], 2)}. So reshaping the schedule isn't where the gains are. Donny will take it from here."\'\'\'''')], on=(3, 4))
+      [("Chart", f'''"You might say the equal limit is just one particular change. So we also tilt the whole schedule. Moving left, small plants get bigger caps. Moving right, large plants do. Output barely moves. {f"The best tilt we tried, S = {tilt_best_S:g}, adds {pct(tilt_best, 2)}." if tilt_best > 0 else f"No tilt we tried beats today's schedule. The closest, S = {tilt_best_S:g}, changes output by {pct(tilt_best, 2)}."} The worst, which squeezes small plants hard, loses {pct(-tilt_worst, 2)}. Now compare that with the dashed line: a permit price adds {pct(price["net_Y"], 2)}. So reshaping the schedule isn't where the gains are. Donny will take it from here."''')], on=(3, 4))
 write("dec8-res-price", f"""{kicker("Result 3")}{h2("Opening access with a permit price raises output")}
 {table([["Same E-9 workforce, any plant may buy permits", "Change vs today"],
         [f"Permit price p (uses exactly the E-9 workforce)", f"{p_price:.2f} ({pct(p_price / w_price)} of the wage)"],
@@ -564,8 +575,8 @@ write("dec8-res-price", f"""{kicker("Result 3")}{h2("Opening access with a permi
         ["Gross output", pct(price['Y'], 2, True)], ["Plants", pct(price['firms'], 1, True)],
         ["Korean households' consumption", pct(price['welfare_korean'], 2, True)],
         ["Net output if the extra Korean cost were only pay", pct(C['price_premium_as_pay_vs_2024'], 2, True)]], [60, 40], 25, hi=(1, 5))}""",
-      [("Table", f'''"Thanks, Sara. So instead of changing the cap, let's change access. Any plant can hire EPS workers if it pays a permit price. The price settles at about {pct(p_price / w_price)} of the wage. Net output goes up by {pct(price["net_Y"], 2)}, and Korean households gain {pct(price["welfare_korean"], 2)}."\'\'\''''),
-       ("Caveat", f'''"The last row is the big caveat. The gain comes from the extra cost of Korean manual workers that EPS workers save. If that cost were just higher pay, the gain would be about zero. That's why Facts 5 and 6 matter: they tell us it's a real cost, empty jobs, not higher wages."\'\'\'''')], on=(4,))
+      [("Table", f'''"Thanks, Sara. So instead of changing the cap, let's change access. Any plant can hire EPS workers if it pays a permit price. The price settles at about {pct(p_price / w_price)} of the wage. Net output goes up by {pct(price["net_Y"], 2)}, and Korean households gain {pct(price["welfare_korean"], 2)}."'''),
+       ("Caveat", f'''"The last row is the big caveat. The gain comes from the extra cost of Korean manual workers that EPS workers save. If that cost were just higher pay, the gain would be about zero. That's why Facts 5 and 6 matter: they tell us it's a real cost, empty jobs, not higher wages."''')], on=(4,))
 rows = [["Core Korean workers", "2–4", "5–9", "10–29", "30+"],
         ["Share of EPS workers, today"] + [pct(byh_t[k]) for k in ("2-5", "5-10", "10-30", "30-1e+09")],
         ["Share of EPS workers, price"] + [pct(byh_p[k]) for k in ("2-5", "5-10", "10-30", "30-1e+09")]]
@@ -579,12 +590,12 @@ write("dec8-res-mech", f"""{kicker("Mechanism")}{h2("With a price, EPS workers m
 write("dec8-res-quota", f"""{kicker("Result 4")}{h2("The number of EPS workers in use matters far more than how caps depend on size")}
 {fig("fig_quota.png", 1664, 600, "Change in net output and Korean consumption against the number of EPS workers")}
 {foot("Same rules; the eligible share adjusts. Korean households' consumption = net output minus EPS workers' wages. The 2024 quota was not filled, so more EPS workers would need wider access, not only a larger quota.")}""",
-      [("Chart", f'''"For comparison, what if there were simply more EPS workers? 25 percent more raises net output by about {pct(q125["net_Y"], 1)}. Korean households gain less, {pct(q125["welfare_korean"], 1)}, because a lot of the extra output goes to the EPS workers as wages."\'\'\''''),
-       ("Caveat", f'''"But remember, in 2024 the manufacturing quota was only {pct(MIN["mfg_new_permits_issued"]["2024"] / MIN["mfg_quota"]["2024"])} used. So this isn't a case for raising the quota. More workers would only come if more plants could use EPS."\'\'\'''')])
+      [("Chart", f'''"For comparison, what if there were simply more EPS workers? 25 percent more raises net output by about {pct(q125["net_Y"], 1)}. Korean households gain less, {pct(q125["welfare_korean"], 1)}, because a lot of the extra output goes to the EPS workers as wages."'''),
+       ("Caveat", f'''"But remember, in 2024 the manufacturing quota was only {pct(MIN["mfg_new_permits_issued"]["2024"] / MIN["mfg_quota"]["2024"])} used. So this isn't a case for raising the quota. More workers would only come if more plants could use EPS."''')])
 write("dec8-res-summary", f"""{kicker("Putting it together")}{h2("Where the gains are: access and quantity, not the size rule")}
 {fig("fig_summary.png", 1664, 600, "Gains from each change")}
 {foot(f"Korean households' consumption: permit price {pct(price['welfare_korean'], 2, True)}, 25% more EPS workers {pct(q125['welfare_korean'], 2, True)}.")}""",
-      [("Chart", f'''"Here's everything side by side. Reshaping the caps gives almost nothing. A permit price gives about {pct(price["net_Y"], 1)} of net output, and 25 percent more workers about {pct(q125["net_Y"], 1)}. For Korean households it's closer, {pct(price["welfare_korean"], 2)} against {pct(q125["welfare_korean"], 2)}, because with a price there are no extra wages to pay out."\'\'\'''')])
+      [("Chart", f'''"Here's everything side by side. Reshaping the caps gives almost nothing. A permit price gives about {pct(price["net_Y"], 1)} of net output, and 25 percent more workers about {pct(q125["net_Y"], 1)}. For Korean households it's closer, {pct(price["welfare_korean"], 2)} against {pct(q125["welfare_korean"], 2)}, because with a price there are no extra wages to pay out."''')])
 def trow(lab, k):
     v = TR.get(k, {})
     if not v or "error" in v:
@@ -615,8 +626,8 @@ if RC and "fig_robust.png" in BLOB:
      col(box(f"<b>Equal limit:</b> never more than {pct(max(rc_eq, eq_max), 2)} of net output.<br><br><b>Permit price:</b> positive in every check, from {pct(min(rc_lo, pr_lo), 2, True)} to {pct(max(rc_hi, pr_hi), 2, True)}. It depends most on the premium slope and on how productive E-9 workers are.", 24)
          + h3("Largest changes in the price gain") + bullets([f"{RC_LAB.get(k, k)}: {pct(RC[k]['price'], 2, True)}" for k in sorted(RC, key=lambda k: -abs(RC[k]['price'] - price['net_Y']))[:3]], 24)))}
 {foot("Blue: an outside parameter changed and all free parameters refit to the same targets. Orange: a model assumption changed, other parameters at baseline. Details: TESTS.md.")}""",
-          [("Chart", f'''"The obvious next question is how much to trust these numbers. So we changed every parameter we set from outside, refitting the model each time, and we relaxed the main assumptions. The equal limit never moves net output by more than {pct(max(rc_eq, eq_max), 2)}. So the size result holds everywhere."\'\'\''''),
-           ("Price", f'''"The price gain is positive in every check, but its size moves around, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. So read {pct(price["net_Y"], 1)} as a middle value, not a precise number. What moves it most is the premium slope and how productive EPS workers are. If they're only 74 percent as productive as a Korean worker, at full cost, the gain drops to {pct(PROD_LOW, 2)}. But in the survey that's only the first year. After that, firms rate them at 87 to 96 percent."\'\'\'''')])
+          [("Chart", f'''"The obvious next question is how much to trust these numbers. So we changed every parameter we set from outside, refitting the model each time, and we relaxed the main assumptions. The equal limit never moves net output by more than {pct(max(rc_eq, eq_max), 2)}. So the size result holds everywhere."'''),
+           ("Price", f'''"The price gain is positive in every check, but its size moves around, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. So read {pct(price["net_Y"], 1)} as a middle value, not a precise number. What moves it most is the premium slope and how productive EPS workers are. If they're only 74 percent as productive as a Korean worker, at full cost, the gain drops to {pct(PROD_LOW, 2)}. But in the survey that's only the first year. After that, firms rate them at 87 to 96 percent."''')])
     rc_rows = [["Check (all free parameters refit)", "Fit loss", "Permit price", "Equal limit"]] + [
         [RC_LAB.get(n, n), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)] for n, v in RC.items()]
     write("dec8-robust-b", f"""{h2("Robustness checks with refitting: the numbers")}
@@ -647,9 +658,9 @@ write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
     "<b>A priced permit</b> (a levy or an auction, with the revenue returned) would send workers to the plants that value them most",
     "<b>Say who loses</b>: under a price the smallest plants give up EPS workers to mid-sized plants"], 24)))}
 {box(f"The access gain rests on the extra cost of Korean manual workers being a real cost, not pay, and on EPS workers being nearly as productive as Koreans; across our tests it ranges from {pct(pr_lo, 2, True)} to {pct(pr_hi, 2, True)}. Welfare here leaves out the EPS workers themselves.", 23)}""",
-      [("Left", f'''"So what do we take from all this? Three things. First, the size rule, which looked like the obvious distortion, isn't where output is lost, and the 2023 cap increase is a real-world check that agrees. Second, access is what matters. Third, more workers help, but only if more plants can actually use EPS, because the quota isn't full anymore."\'\'\''''),
-       ("Right", f'''"For policy, that means changing the caps won't do much. Reform should focus on who can use EPS. A permit price is one way to send workers where they save the most. But it also moves workers away from the smallest plants, and we think that has to be said openly."\'\'\''''),
-       ("Box", f'''"And how big the gain is depends on two things we've talked about: that the hiring difficulty is a real cost, and that EPS workers are nearly as productive as Koreans."\'\'\'''')])
+      [("Left", f'''"So what do we take from all this? Three things. First, the size rule, which looked like the obvious distortion, isn't where output is lost, and the 2023 cap increase is a real-world check that agrees. Second, access is what matters. Third, more workers help, but only if more plants can actually use EPS, because the quota isn't full anymore."'''),
+       ("Right", f'''"For policy, that means changing the caps won't do much. Reform should focus on who can use EPS. A permit price is one way to send workers where they save the most. But it also moves workers away from the smallest plants, and we think that has to be said openly."'''),
+       ("Box", f'''"And how big the gain is depends on two things we've talked about: that the hiring difficulty is a real cost, and that EPS workers are nearly as productive as Koreans."''')])
 write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data that would settle them")}
 {bullets([
     f"<b>The price gain rests on two numbers</b>: the extra cost of Korean manual workers (its pattern is in the survey, its size is calibrated) and EPS productivity (at 74% of a Korean worker the gain falls to {pct(PROD_LOW, 2, True)})",
@@ -658,7 +669,7 @@ write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data th
     "<b>Eligibility is random</b>; in reality rules and the points system decide. Redrawing it over time changes little",
     "<b>EPS workers are outside the model</b>: we count their wages, not their wider welfare",
     "<b>Data that would settle these</b>: employment-insurance records of E-9 and Korean workers by plant, exits by E-9 status, and applications by plant size. The Ministry does not hold them in tables"], 25)}""",
-      [("Bullets", f'''"Before we finish, we want to be upfront about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model probably understates how fragile EPS firms are. Employment-insurance records by plant would settle most of this. The Ministry doesn't keep them as tables, so that's the natural next step."\'\'\'''')])
+      [("Bullets", f'''"Before we finish, we want to be upfront about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model probably understates how fragile EPS firms are. Employment-insurance records by plant would settle most of this. The Ministry doesn't keep them as tables, so that's the natural next step."''')])
 write("dec8-refs", f"""{h2("References")}
 {bullets([
     "Asturias, J., Hur, S., Kehoe, T. J. and Ruhl, K. J. (2023). Firm entry and exit and aggregate growth. <i>American Economic Journal: Macroeconomics</i> 15(1)",
@@ -670,7 +681,7 @@ write("dec8-refs", f"""{h2("References")}
     "Lee, J., Peri, G. and Yang, H.-S. (2026). The effects of a sudden stop in low-skilled immigration: Evidence from Korea's guest worker program. NBER Working Paper 34927",
     "Data: MDIS business census 2019 and 2024; KDI–World Bank EPS survey 2019; Ministry of Employment and Labor, reply to our disclosure request (Nov 30, 2026); Statistics Korea business demography (Oct 2026 release); 고용노동부 직종별사업체노동력조사 2026 H1"], 20)}
 {foot("We worked with the AI assistant Claude (Anthropic) for literature search, fact-checking, coding, model runs and drafting, in line with the course AI policy.")}""",
-      [("Close", f'''"That's our talk. Thank you, and we're happy to take questions."\'\'\'''')])
+      [("Close", f'''"That's our talk. Thank you, and we're happy to take questions."''')])
 
 import re as _re
 with open(os.path.join(HERE, "SCRIPT.md"), "w") as f:

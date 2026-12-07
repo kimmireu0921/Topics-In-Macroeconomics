@@ -522,9 +522,11 @@ What each presenter says, slide by slide. It is the same text as the speaker not
 
 *Equations.* Now the plant's problem. Every year a plant chooses its core workers, Korean manual workers and EPS workers to maximize profit, within the EPS rule. Its value is today's profit plus the option to keep going. It stays open if the future is worth more than closing. The logit term here just smooths that choice.
 
-### 94. Entry, the plant distribution and equilibrium
+### 94. Stationary equilibrium
 
-*Equations.* Last, how it all fits together. New plants keep entering until entering is just worth what it costs. The mix of plants is stable over time: entrants plus survivors. And two markets clear. The wage makes sure all Korean workers are employed, and the eligible share makes sure all E-9 workers are used. What we measure is net output: what plants produce, minus the resources used up. That means the extra cost of Korean manual workers, the cost of using EPS, operating costs and entry. Wages aren't subtracted, because they go to households.
+*Definition.* Last, how it all fits together. This is the standard stationary equilibrium, with four conditions on top of the plant's problem. One, free entry: new plants keep coming in until entering is just worth what it costs. Two, the mix of plants doesn't change over time: entrants plus survivors. Three, the wage clears the Korean labor market. And four, the eligible share adjusts until all E-9 workers are used.
+
+*Net output.* What we compare across rules is net output: what plants produce, minus the resources used up. That means the extra cost of Korean manual workers, the cost of using EPS, operating costs and entry. Wages aren't subtracted, because they go to households.
 
 ### 95. Four ways to allocate EPS workers
 
