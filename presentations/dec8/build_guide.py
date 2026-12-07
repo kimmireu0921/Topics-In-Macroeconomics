@@ -82,7 +82,8 @@ author: "ISA6327 Topics in Macroeconomics · Prof. Sewon Hur"
 
 This guide is for all five presenters. It goes through the talk slide by slide (slides 76 to 113 of the class deck): what each
 slide says, the numbers to know, and the questions we are likely to get, with answers. Read Sections 1 to 3 first; they are the
-minimum everyone should know, whoever presents. Every number here comes from the same files as the slides and the paper.
+minimum everyone should know, whoever presents. Section 9, on its own pages at the end, is the full speaker script to bring
+to the talk. Every number here comes from the same files as the slides and the paper.
 
 # 1. The talk in one minute
 
@@ -362,6 +363,34 @@ He asked these on October 27, November 3, November 17, and November 24. Expect h
     ["Loss", "Sum of squared percentage gaps between model and data targets"],
 ])}
 """)
+
+# ------------------------------------------------------------------ 9. the speaker script, read from SCRIPT.md (written by build.py)
+import re
+src = open(os.path.join(HERE, "SCRIPT.md")).read()
+starts = [(int(n), name) for name, n in re.findall(r"(\w+) from slide (\d+)", src.split("\n## ")[0])]
+backup = int(re.search(r"backup slides from (\d+)", src).group(1))
+PAGEBREAK = '```{=openxml}\n<w:p><w:r><w:br w:type="page"/></w:r></w:p>\n```'
+out = [PAGEBREAK, "# 9. The speaker script",
+       "What each presenter says, slide by slide. It is the same text as the speaker notes in the deck. The cue in italics "
+       "says which part of the slide you are talking about. Use it as a guide, not word for word."]
+for chunk in src.split("\n## Slide ")[1:]:
+    head, *body = chunk.strip().split("\n")
+    num, title = head.split(": ", 1)
+    num = int(num)
+    if num >= backup:
+        break
+    for k, (first, name) in enumerate(starts):
+        if num == first:
+            last = (starts[k + 1][0] if k + 1 < len(starts) else backup) - 1
+            if k:
+                out.append(PAGEBREAK)                  # each presenter's part starts on a new page, to print separately
+            out.append(f"## {name}: slides {first} to {last}")
+    out.append(f"### {num}. {title}")
+    for line in body:
+        m = re.match(r"\*\*(.+?)\.\*\* (.*)", line.strip())
+        if m:
+            out.append(f"*{m.group(1)}.* {m.group(2).strip().strip(chr(34))}")
+A("\n\n".join(out) + "\n")
 
 text = "\n".join(md)
 out_md = os.path.join(HERE, "Dec8_study_guide.md")

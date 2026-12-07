@@ -6,7 +6,8 @@ author: "ISA6327 Topics in Macroeconomics · Prof. Sewon Hur"
 
 This guide is for all five presenters. It goes through the talk slide by slide (slides 76 to 113 of the class deck): what each
 slide says, the numbers to know, and the questions we are likely to get, with answers. Read Sections 1 to 3 first; they are the
-minimum everyone should know, whoever presents. Every number here comes from the same files as the slides and the paper.
+minimum everyone should know, whoever presents. Section 9, on its own pages at the end, is the full speaker script to bring
+to the talk. Every number here comes from the same files as the slides and the paper.
 
 # 1. The talk in one minute
 
@@ -390,3 +391,221 @@ A. We run their design in the model: cut E-9 workers at EPS users for two years 
 | Net output | Output minus resources used up (premium, EPS fixed cost, operating costs, entry) |
 | Refit | Re-choose all free parameters to the same targets after changing an assumption |
 | Loss | Sum of squared percentage gaps between model and data targets |
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 9. The speaker script
+
+What each presenter says, slide by slide. It is the same text as the speaker notes in the deck. The cue in italics says which part of the slide you are talking about. Use it as a guide, not word for word.
+
+## Julian: slides 76 to 81
+
+### 76. Who should get Korea's guest workers?
+
+*Title.* Good afternoon, everyone. I'm Julian, and I'm presenting today with Mimi, Benjamin, Sara and Donny. Korea brings in low-skilled foreign workers through what's called the Employment Permit System, or EPS. Our question is simple: who should get those workers? The law ties how many a plant can hire to its size, and we ask whether that costs the economy output.
+
+### 77. The size rule barely matters; access and the number of EPS workers do
+
+*Why start here.* Let me give you the answer up front, so you know where we're going. There are three numbers on this slide.
+
+*Cards.* First, if we cut the link between plant size and the cap, output basically doesn't change. Second, if we let any plant buy permits at a price, with the same number of workers, output goes up by about 0.7%. And third, if 25 percent more EPS workers were actually in use, output would go up by about 1.6%.
+
+*Box.* So the size rule isn't really the problem. The caps rarely bind. What holds plants back is whether they can use EPS at all. The rest of the talk shows you why. Let me start with the problem EPS is meant to solve.
+
+### 78. Korean manufacturers, especially small ones, cannot find manual workers
+
+*Left.* Korean manufacturers have a hard time finding manual workers, and small ones most of all. In our firm survey we can compare how many Korean production workers a firm planned to hire last year with how many it actually hired. The smallest firms left 56% of those jobs unfilled. For firms with more than 50 Korean workers, it's only 11%.
+
+*Right.* And it's not just our survey. Official data for all manufacturing plants show the same pattern. The share of jobs plants need but can't fill goes from 4 percent at the smallest plants down to 2 percent at plants with 100 to 299 workers.
+
+*Box.* When you ask firms why, most of them don't say pay. They say nobody applies. That's the gap EPS is supposed to fill.
+
+### 79. The Employment Permit System (EPS) fills that gap with foreign workers
+
+*Left.* So what is EPS? It's Korea's main way of bringing in low-skilled foreign workers, on what's called the E-9 visa. Most of them work in manufacturing, about 5% of all manufacturing workers. Workers don't pick their first employer. The government does the matching, and moving later needs approval. Every year there's a quota, and firms apply and get ranked by points. Two rules matter for us. A firm has to be eligible, and even then it can only hire up to a legal cap that grows with its number of Korean workers. That cap is what our project is about.
+
+*Chart.* On the right is the number of E-9 workers in manufacturing, from the Ministry. It was flat at around 180 thousand before COVID. It dropped to 129 thousand when entry stopped in 2020 and 2021. And now it's at a record, 224 thousand.
+
+### 80. The legal cap rises with plant size, but much more slowly than the plant
+
+*Chart.* Here's what that cap looks like. The orange line is the schedule until 2022, which is what our 2019 survey firms faced. The blue line is today's, since September 2023. A plant with up to 10 Korean workers can hire its number of Koreans plus 10. Above that, the cap goes up in steps, to a maximum of 60.
+
+*Box.* Now look at the ratio. A small plant can hire three EPS workers for every Korean worker. A large one gets only one for every four. Economists tend to worry about rules like this, because rules that favor small firms can keep unproductive firms alive. That's exactly the worry we want to test.
+
+### 81. Does the size rule cost output, and would another allocation do better?
+
+*Left.* So here's what we ask. First, does the size rule actually distort plants? Second, if we handed out the same workers differently, how much would output change? And third, how does that compare with simply having more workers?
+
+*Right.* From the literature we know two things. Rules tied to size can be costly, and EPS matters for whether firms survive. What's missing is the counterfactual: keep the workers the same and change the rule.
+
+*Box.* That's our contribution. Same E-9 workers, a different rule for who gets them. Now I'll hand over to Mimi, who'll walk you through the data.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## Mimi: slides 82 to 88
+
+### 82. Our data
+
+*Table.* Thanks, Julian. Before the model, let me show you what the data say. We put several sources together. The business census gives us plant sizes. A survey of EPS firms tells us how they use the program. Lee, Peri and Yang give us evidence on closures. And we have exit rates, an official survey on labor shortages, and the tables the Ministry sent us after our disclosure request.
+
+*Map.* The map comes from those Ministry tables. More than a third of all workplaces with E-9 workers are in Gyeonggi, around Seoul.
+
+*Footnote.* One thing to flag. We asked the Ministry for EPS data by plant size, but it doesn't have most of it. So the survey is still our main source on how much of the cap firms use, and the Ministry gives us the totals over time. Okay, so we have six facts.
+
+### 83. Fact 1. Few plants use EPS, mostly small ones, and they rely on it heavily
+
+*Cards.* Fact one: very few plants use EPS, only 8% of manufacturing plants. The ones that do are mostly small. 41% have fewer than 10 workers. And those small firms really depend on it. About 52% of their workers are EPS workers, compared with 6% at firms with 200 to 299 workers.
+
+### 84. Fact 2. Most EPS firms are below their legal cap, yet many want more workers
+
+*Cards.* So small firms rely on EPS a lot, and you'd expect them to be pushing against the cap. They're not. The median EPS firm uses only 60% of its legal cap, and only 18% are at or above it. And yet 44% say they'd hire more EPS workers if they could.
+
+*Box.* If the cap were the problem, the firms at the cap would be the ones asking for more. But firms well below the cap ask for more almost as often. So what holds them back isn't the cap. It's getting permits in the first place. Please keep this one in mind, because it's really the heart of our results.
+
+### 85. Fact 3. When caps more than doubled in 2023, EPS firms barely grew their EPS workforce
+
+*Chart.* Fact three is the cleanest test we have of whether caps bind. In September 2023 the government raised the caps a lot. The blue line is the cap for plants with up to 50 Korean workers, as an index. It went up to between 2.2 and 3 times its 2019 level. The orange line is E-9 workers per workplace, from the Ministry. It went from 4.6 in 2019 to just 5.4 in 2024.
+
+*Box.* If caps were binding for most firms, that orange line should have jumped. It went up by less than a fifth. To be fair, the number adjusts slowly, because permits last about three years. But it's still a small move for such a big change in the rules.
+
+### 86. Fact 4. Access was rationed in 2019; in 2024–25 the quota was not even filled
+
+*Chart.* So if it's not the cap, is it the quota? The Ministry also sent us the manufacturing quota, the light blue bars, and the permits actually issued, in dark blue. Up to 2019 the quota was used in full, so permits were rationed. That's the world our survey firms were in. But in 2024 and 2025 the quota wasn't even close to full.
+
+*Box.* So today the limit isn't the quota, and it isn't the cap either. It's which plants can apply, and actually do. In our model, that's what the eligible share captures.
+
+### 87. Fact 5. The smaller the plant, the harder it is to hire Korean manual workers
+
+*Chart.* The last two facts are about why EPS workers matter so much to small plants. Our survey splits planned hiring by type of job. Small firms leave 56% of their planned Korean manual hires unfilled. For firms with more than 50 Korean workers, it's about 11%. Core jobs, the light bars, are much easier to fill at every size.
+
+*Box.* So an EPS worker is worth the most to a small plant, because it fills a job that would otherwise stay empty. This difficulty is one of the key pieces of our model.
+
+### 88. Fact 6. Small plants do not pay Koreans more; the difficulty shows up as empty jobs
+
+*Chart.* And it's not that small plants have to pay Koreans more. Korean workers earn about 12 percent more than EPS workers, and that gap is the same at every firm size.
+
+*Box.* That matters for how we model it. The problem for small plants isn't higher pay, it's empty jobs. So in the model we treat it as a real cost to the plant, not money that goes to the worker. We'll come back to this at the end, because a lot rides on it. Now Benjamin will show you how we turn these facts into a model.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## Benjamin: slides 89 to 95
+
+### 89. The model in one picture
+
+*Steps.* Thanks, Mimi. Here's the model in four steps. A new plant enters and learns three things: its type, its productivity, and whether it can use EPS. Then it hires workers within the rules, produces, pays its costs, and decides whether to stay open. Plants that close are replaced by new ones.
+
+*Box.* Two things adjust to close the model. The wage clears the Korean labor market. And the share of eligible plants adjusts so that the model uses all the E-9 workers Korea has. When we change a policy, we compare the long run before and after.
+
+### 90. Environment and technology
+
+*Equations.* Let's start with production. A plant combines core Korean workers with manual work. Manual work can be done by a Korean or by an EPS worker, one for one. Productivity has a permanent part, with a Pareto tail so that a few plants get very large, and a part that changes every year. When it enters, a plant also learns its type and whether it's eligible for EPS.
+
+### 91. Korean manual workers cost more at small plants
+
+*Equation.* This is where Fact 5 comes in. Hiring a Korean manual worker costs a plant more than the wage, and the smaller the plant, the more it costs. At a plant with no core staff it's 3.6 times the wage. At a plant with 150 core workers it's about 1.2.
+
+*Why.* And following Fact 6, that extra cost is empty jobs and recruiting, not higher pay. An EPS worker costs just the wage, so hiring one saves exactly this extra cost.
+
+### 92. The EPS rules in the model
+
+*Equation.* Next, the EPS rules. An eligible plant can hire EPS workers up to its legal cap, counted on all its Korean workers, the way the law does it. A plant that isn't eligible can't hire any.
+
+*Eligibility.* Who's eligible is random, about 21% of new plants. That's how we capture Facts 2 to 4: access, not the cap, is what limits firms. And we don't pick that share ourselves. It adjusts until the model uses all the E-9 workers Korea has.
+
+### 93. The plant's problem
+
+*Equations.* Now the plant's problem. Every year a plant chooses its core workers, Korean manual workers and EPS workers to maximize profit, within the EPS rule. Its value is today's profit plus the option to keep going. It stays open if the future is worth more than closing. The logit term here just smooths that choice.
+
+### 94. Entry, the plant distribution and equilibrium
+
+*Equations.* Last, how it all fits together. New plants keep entering until entering is just worth what it costs. The mix of plants is stable over time: entrants plus survivors. And two markets clear. The wage makes sure all Korean workers are employed, and the eligible share makes sure all E-9 workers are used. What we measure is net output: what plants produce, minus the resources used up. That means the extra cost of Korean manual workers, the cost of using EPS, operating costs and entry. Wages aren't subtracted, because they go to households.
+
+### 95. Four ways to allocate EPS workers
+
+*Table.* With the model, we run four kinds of experiments. The equal limit and the tilt keep the same eligible plants and only change how the cap depends on size. That's the direct test of our question. The permit price lets any plant buy permits, so it changes access instead. And for comparison, we change how many EPS workers are in use. Since the quota wasn't filled in 2024, more workers really means wider access, not just a bigger quota. Before the results, Sara will show you how we set the numbers in the model.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## Sara: slides 96 to 101
+
+### 96. Parameters: set from outside, or chosen to match the data
+
+*Table.* Thanks, Benjamin. To get numbers out of the model, we need parameters. Some we take from outside sources. The rest we choose together, so that the model matches Korean data.
+
+*Box.* We kept the freely chosen ones to a minimum, so each one is pinned down by a target or a source. For example, returns to scale come from Asturias, Hur, Kehoe and Ruhl, who estimate one technology for the US, Chile and Korea. Persistence we hold fixed, and we'll show later that the results don't depend on it.
+
+### 97. The model matches Korean manufacturing
+
+*Table.* Here are the 10 targets. Plant sizes and exit come from the census and Statistics Korea. How many plants use EPS, and how many E-9 workers each one has, come from the Ministry. And what EPS firms look like, and how much of their cap they use, come from the survey and from Lee, Peri and Yang. We choose 9 parameters to match all of them.
+
+### 98. Check 1: how much of its cap each EPS firm uses
+
+*Chart.* One check that matters a lot for our story is cap use. Orange is the survey, blue is the model, both under the 2019 caps. The model matches the average, which we target, and it comes close to the median.
+
+*Tails.* The tails look different, and here's why. Some survey firms are above their cap, because the law raises caps by 20 percent in many industries and outside the capital area, and the two can stack. 78% of the firms above their base cap are within those raises, and their median is exactly 1.2 times the cap. At the low end, the model has a fixed cost of using EPS, so very small users just don't exist in it. With that, let's go to the results.
+
+### 99. Removing the link to size barely changes output
+
+*Table.* Okay, the results. The first experiment answers our research question directly. We keep the same eligible plants and the same E-9 workers, but give every plant the same limit instead of a cap that depends on size. And output barely changes.
+
+*Box.* The reason is simple: almost no plant is held back by its cap. The next slide shows why.
+
+### 100. The caps rarely bind: most plants want fewer EPS workers than they may hire
+
+*Chart.* The black line is how many EPS workers a manual-intensive plant wants, about 0.51 per core Korean worker. The blue steps are the 2024 cap. The cap stays above the line until a plant has about 70 core Koreans, and very few plants are that big. Under the lower 2019 caps, it starts to bind at about 20.
+
+### 101. Reshaping the cap schedule moves output very little
+
+*Chart.* You might say the equal limit is just one particular change. So we also tilt the whole schedule. Moving left, small plants get bigger caps. Moving right, large plants do. Output barely moves. No tilt we tried beats today's schedule. The closest, S = 1, changes output by −0.01%. The worst, which squeezes small plants hard, loses 0.18%. Now compare that with the dashed line: a permit price adds 0.67%. So reshaping the schedule isn't where the gains are. Donny will take it from here.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## Donny: slides 102 to 108
+
+### 102. Opening access with a permit price raises output
+
+*Table.* Thanks, Sara. So instead of changing the cap, let's change access. Any plant can hire EPS workers if it pays a permit price. The price settles at about 36% of the wage. Net output goes up by 0.67%, and Korean households gain 0.74%.
+
+*Caveat.* The last row is the big caveat. The gain comes from the extra cost of Korean manual workers that EPS workers save. If that cost were just higher pay, the gain would be about zero. That's why Facts 5 and 6 matter: they tell us it's a real cost, empty jobs, not higher wages.
+
+### 103. The number of EPS workers in use matters far more than how caps depend on size
+
+*Chart.* For comparison, what if there were simply more EPS workers? 25 percent more raises net output by about 1.6%. Korean households gain less, 0.6%, because a lot of the extra output goes to the EPS workers as wages.
+
+*Caveat.* But remember, in 2024 the manufacturing quota was only 58% used. So this isn't a case for raising the quota. More workers would only come if more plants could use EPS.
+
+### 104. Where the gains are: access and quantity, not the size rule
+
+*Chart.* Here's everything side by side. Reshaping the caps gives almost nothing. A permit price gives about 0.7% of net output, and 25 percent more workers about 1.6%. For Korean households it's closer, 0.74% against 0.65%, because with a price there are no extra wages to pay out.
+
+### 105. Robustness: the size link never matters; the price gain is a range
+
+*Chart.* The obvious next question is how much to trust these numbers. So we changed every parameter we set from outside, refitting the model each time, and we relaxed the main assumptions. The equal limit never moves net output by more than 0.08%. So the size result holds everywhere.
+
+*Price.* The price gain is positive in every check, but its size moves around, from 0.24% to 2.29%. So read 0.7% as a middle value, not a precise number. What moves it most is the premium slope and how productive EPS workers are. If they're only 74 percent as productive as a Korean worker, at full cost, the gain drops to 0.24%. But in the survey that's only the first year. After that, firms rate them at 87 to 96 percent.
+
+### 106. What we learn, and what it means for policy
+
+*Left.* So what do we take from all this? Three things. First, the size rule, which looked like the obvious distortion, isn't where output is lost, and the 2023 cap increase is a real-world check that agrees. Second, access is what matters. Third, more workers help, but only if more plants can actually use EPS, because the quota isn't full anymore.
+
+*Right.* For policy, that means changing the caps won't do much. Reform should focus on who can use EPS. A permit price is one way to send workers where they save the most. But it also moves workers away from the smallest plants, and we think that has to be said openly.
+
+*Box.* And how big the gain is depends on two things we've talked about: that the hiring difficulty is a real cost, and that EPS workers are nearly as productive as Koreans.
+
+### 107. Limitations, and the data that would settle them
+
+*Bullets.* Before we finish, we want to be upfront about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model probably understates how fragile EPS firms are. Employment-insurance records by plant would settle most of this. The Ministry doesn't keep them as tables, so that's the natural next step.
+
+### 108. References
+
+*Close.* That's our talk. Thank you, and we're happy to take questions.
