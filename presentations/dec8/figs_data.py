@@ -153,7 +153,8 @@ for bars, vals in ((b1, man), (b2, core)):
     for r_, val in zip(bars, vals):
         ax.text(r_.get_x() + r_.get_width() / 2, val + 1, f"{val:.0f}%", ha="center", fontsize=14)
 ax.set_xticks(xb, [b for _, b in BANDS]); ax.set_xlabel("Korean workers at the firm")
-ax.set_ylabel("Planned Korean hires left unfilled (%)"); ax.set_ylim(0, 65); ax.grid(axis="x", visible=False)
+ax.set_ylabel("% of planned hires left unfilled"); ax.set_ylim(0, 65); ax.grid(axis="x", visible=False)
+ax.set_title("Each bar: of the Korean workers that firms of this size planned to hire for these jobs, the share they could not hire\n(each bar is a separate share; bars do not add up to 100%)", loc="left", fontsize=14)
 ax.legend(loc="upper right", fontsize=14)
 fig.tight_layout(); fig.savefig("fig_hiring_bars.png"); plt.close(fig)
 

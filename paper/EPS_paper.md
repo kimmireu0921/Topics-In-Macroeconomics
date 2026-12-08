@@ -9,8 +9,9 @@ abstract: |
   and new administrative data, we find that most EPS firms are far below their cap and that a 2023
   reform that more than doubled the caps barely changed foreign employment per workplace. We build a
   Hopenhayn (1992) model with the EPS rules and calibrate it to these facts. Removing the link between
-  the cap and plant size changes net output by −0.06 percent; giving access to any plant willing to pay a
-  permit price, with the same number of foreign workers, raises it by 0.67 percent. Who can use the
+  the cap and plant size changes manufacturing net output by −0.06 percent; giving access to any plant
+  willing to pay a permit price, with the same number of foreign workers, raises it by 0.67 percent, and
+  almost all of that gain comes from wider access rather than from the price itself. Who can use the
   EPS matters far more than how the cap depends on size.
 
   *Keywords:* guest workers, Employment Permit System, size-dependent policies, misallocation, firm dynamics
@@ -55,7 +56,9 @@ net output by −0.06 percent. Reshaping the cap schedule in either direction mo
 most 0.18 percent. In contrast, letting any plant hire E-9 workers at a
 market-clearing permit price raises net output by 0.67 percent and Korean households'
 consumption by 0.74 percent. Workers move from large plants, which find Korean workers
-easily, to mid-sized plants, where Korean manual workers are scarcest. For comparison, 25 percent more
+easily, to mid-sized plants, where Korean manual workers are scarcest. The gain comes from access, not from the
+price: a price for today's eligible plants alone changes net output by only +0.03 percent.
+The model is one of manufacturing, and all percentages are percent of manufacturing output. For comparison, 25 percent more
 E-9 workers under today's rules would raise net output by 1.6 percent, but only if more plants
 could use them, since the quota is no longer full.
 
@@ -101,7 +104,8 @@ An eligible plant may employ E-9 workers only up to a cap that depends on its nu
 workers $n$. [Table 1](#tbl1) shows the base schedules. Until September 2022 the cap rose in steps from 5 to 30 for
 eligible plants; since September 2023 a plant with up to 10 Korean workers may employ $n + 10$, a plant
 with 11 to 50 may employ $\min(30, 2n)$, and the cap rises to 60 for the largest eligible plants. Caps are
-20 percent higher in listed industries and outside the capital area, and the two uplifts stack. The cap
+20 percent higher in listed industries and outside the capital area, and the two uplifts stack; for 2026 the
+uplift outside the capital area was raised to 30 percent (Ministry of Employment and Labor 2025). The cap
 favors small plants: it allows 3 E-9 workers per Korean worker at a plant with 5 Korean workers, and 1 per
 4 at a plant with 200.
 
@@ -156,8 +160,9 @@ slowly, but a cap that bound for most firms would have produced a much larger re
 **Fact 4. Access was rationed in 2019; in 2024 and 2025 the quota was not filled.** Permits issued in
 manufacturing equaled the quota from 2015 to 2019 (100 percent to 104 percent). In 2024 and
 2025 only 58 percent and 42 percent of the quota was used, and about 81 percent
-of applications across sectors were granted ([Figure 3](#fig3)). What limits EPS use today is who can and does
-apply.
+of applications across sectors were granted ([Figure 3](#fig3)). For 2026 the government cut the E-9 quota across
+sectors from 130,000 to 80,000 (Ministry of Employment and Labor 2025). What limits EPS use today is who can
+and does apply.
 
 **Fact 5. The smaller the plant, the harder it is to hire Korean manual workers.** Among survey firms that
 tried to hire Koreans, 77 percent had difficulty, and 49 percent
@@ -530,8 +535,8 @@ employment per workplace. Second, reforms should focus on who can use EPS: the e
 Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. These rules
 have a purpose, protecting Korean workers' jobs ([Section 2](#sec2)), and the model shows the trade-off: under the
 permit price, Korean manual employment in manufacturing falls by 8 percent,
-as Korean workers move into core jobs at a 0.9 percent lower wage. Wider access is worth having
-only if that cost is accepted or offset, for example through the returned permit revenue. Third, a
+as Korean workers move into core jobs at a 0.9 percent lower wage. Policy would need to weigh that
+cost against the output gain; the returned permit revenue is one way to offset it. Third, a
 priced permit, such as a levy or an auction with the revenue returned, would send workers to the plants
 that value them most; in our model it raises net output by 0.67 percent with the same E-9 workforce.
 Fourth, such a reform has losers: under a price the smallest plants give up E-9 workers to mid-sized plants,
@@ -599,6 +604,9 @@ Ministry of Employment and Labor. 2022. "장기근속 숙련 외국인근로자�
 
 Ministry of Employment and Labor. 2023. "'23년도 4회차 외국인근로자 고용허가 신청부터 사업장별 고용허용 한도가
 2배로 확대됩니다" [Caps doubled from the fourth round of 2023]. Press release, September 1.
+
+Ministry of Employment and Labor. 2025. "내년도 비전문 외국인력 19.1만명 도입 추진" [191,000 non-professional foreign
+workers to be admitted next year]. Press release, December 22.
 
 Ministry of Employment and Labor. 2026. "'26년 5회차 신규 고용허가 신청 안내" [Applications for the fifth round of
 2026]. Notice, Seoul Bukbu office, November 13.

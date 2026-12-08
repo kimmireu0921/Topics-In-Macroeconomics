@@ -18,3 +18,9 @@ results, does not exist; round-by-round allocation plans withheld).
 
 Not verified: the enforcement-decree list of permit conditions (e.g., no recent layoffs of Korean workers, no wage
 arrears) and the current points items. Do not state them in the paper without a source.
+
+Added Dec 8 (later): MOEL press release, Dec 22, 2025, "내년도 비전문 외국인력 19.1만명 도입 추진"
+(https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=18773): the 2026 E-9 quota is 80,000, down from 130,000 in
+2025 ("(‘25) 13만명 → (’26) 8만명"); the Foreign Workforce Policy Committee raised the extra allowance for manufacturers
+outside the capital area from 20 to 30 percent of the capital-area cap ("고용한도 수도권 대비20% → 30% 추가고용 확대"); no
+effective date stated on the page. The page does not mention the 300-worker or 8-billion-won rule.

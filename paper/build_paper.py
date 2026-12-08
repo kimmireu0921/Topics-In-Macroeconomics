@@ -32,6 +32,7 @@ ID = opt("hopenhayn_project/eps_model/ident_v10.json")
 FF = J("presentations/dec8/figs_v9_facts.json")
 REG = J("data_requests/ministry_annex2_regions.json")
 AP = J("hopenhayn_project/eps_model/access_price.json")                 # permit price with restricted access (Dec 8)
+acc = lambda a: min(AP["rows"].values(), key=lambda r: abs(r["access"] - a))
 WD = J("hopenhayn_project/eps_model/welfare_decomp.json")["price_vs_2024"]  # where the consumption gain comes from
 MSH = J("bunching/manufacturing_share_2024.json")
 C19 = J("bunching/census_targets_2019.json")
@@ -163,8 +164,9 @@ abstract: |
   and new administrative data, we find that most EPS firms are far below their cap and that a 2023
   reform that more than doubled the caps barely changed foreign employment per workplace. We build a
   Hopenhayn (1992) model with the EPS rules and calibrate it to these facts. Removing the link between
-  the cap and plant size changes net output by {pct(eq24['net_Y'], 2)}; giving access to any plant willing to pay a
-  permit price, with the same number of foreign workers, raises it by {pct(price['net_Y'], 2)}. Who can use the
+  the cap and plant size changes manufacturing net output by {pct(eq24['net_Y'], 2)}; giving access to any plant
+  willing to pay a permit price, with the same number of foreign workers, raises it by {pct(price['net_Y'], 2)}, and
+  almost all of that gain comes from wider access rather than from the price itself. Who can use the
   EPS matters far more than how the cap depends on size.
 
   *Keywords:* guest workers, Employment Permit System, size-dependent policies, misallocation, firm dynamics
@@ -210,7 +212,9 @@ net output by {pct(eq24['net_Y'], 2)}. Reshaping the cap schedule in either dire
 most {pct(max(abs(v) for v in TILT.values()), 2)}. In contrast, letting any plant hire E-9 workers at a
 market-clearing permit price raises net output by {pct(price['net_Y'], 2)} and Korean households'
 consumption by {pct(price['welfare_korean'], 2)}. Workers move from large plants, which find Korean workers
-easily, to mid-sized plants, where Korean manual workers are scarcest. For comparison, 25 percent more
+easily, to mid-sized plants, where Korean manual workers are scarcest. The gain comes from access, not from the
+price: a price for today's eligible plants alone changes net output by only {pct(acc(AP['e_2024'])['net_Y'], 2, True)}.
+The model is one of manufacturing, and all percentages are percent of manufacturing output. For comparison, 25 percent more
 E-9 workers under today's rules would raise net output by {pct(q125['net_Y'], 1)}, but only if more plants
 could use them, since the quota is no longer full.
 
@@ -257,7 +261,8 @@ An eligible plant may employ E-9 workers only up to a cap that depends on its nu
 workers $n$. Table 1 shows the base schedules. Until September 2022 the cap rose in steps from 5 to 30 for
 eligible plants; since September 2023 a plant with up to 10 Korean workers may employ $n + 10$, a plant
 with 11 to 50 may employ $\\min(30, 2n)$, and the cap rises to 60 for the largest eligible plants. Caps are
-20 percent higher in listed industries and outside the capital area, and the two uplifts stack. The cap
+20 percent higher in listed industries and outside the capital area, and the two uplifts stack; for 2026 the
+uplift outside the capital area was raised to 30 percent (Ministry of Employment and Labor 2025). The cap
 favors small plants: it allows 3 E-9 workers per Korean worker at a plant with 5 Korean workers, and 1 per
 4 at a plant with 200.
 
@@ -310,8 +315,9 @@ slowly, but a cap that bound for most firms would have produced a much larger re
 **Fact 4. Access was rationed in 2019; in 2024 and 2025 the quota was not filled.** Permits issued in
 manufacturing equaled the quota from 2015 to 2019 ({pct(QF('2015'), 0)} to {pct(QF('2018'), 0)}). In 2024 and
 2025 only {pct(QF('2024'), 0)} and {pct(QF('2025'), 0)} of the quota was used, and about {pct(GRANT('2024'), 0)}
-of applications across sectors were granted (Figure 3). What limits EPS use today is who can and does
-apply.
+of applications across sectors were granted (Figure 3). For 2026 the government cut the E-9 quota across
+sectors from 130,000 to 80,000 (Ministry of Employment and Labor 2025). What limits EPS use today is who can
+and does apply.
 
 **Fact 5. The smaller the plant, the harder it is to hire Korean manual workers.** Among survey firms that
 tried to hire Koreans, {pct(PE['share_with_difficulty'], 0)} had difficulty, and {pct(PE['reason_no_applicants'], 0)}
@@ -542,7 +548,6 @@ the model is fit to the age distribution.
 """)
 
 PL = RUNS["plans"]
-acc = lambda a: min(AP["rows"].values(), key=lambda r: abs(r["access"] - a))
 _acc_list = [MSH["share_establishments"], MSH["share_workers"], AP["e_2024"], 0.3, 0.5, 1.0]
 acc_table = table([["Plants that may buy permits", "Permit price ÷ wage", "E-9 workforce used", "Net output", "Korean consumption"]] + [
     [pct(acc(a)["access"], 1) + (" (today's eligible share)" if abs(a - AP["e_2024"]) < 1e-9 else ""), f"{acc(a)['p_over_w']:.2f}",
@@ -766,8 +771,8 @@ employment per workplace. Second, reforms should focus on who can use EPS: the e
 Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. These rules
 have a purpose, protecting Korean workers' jobs (Section 2), and the model shows the trade-off: under the
 permit price, Korean manual employment in manufacturing falls by {pct(-(RUNS['price']['korean_manual'] / RUNS['today_2024']['korean_manual'] - 1), 0)},
-as Korean workers move into core jobs at a {pct(-WD['wage_change'], 1)} lower wage. Wider access is worth having
-only if that cost is accepted or offset, for example through the returned permit revenue. Third, a
+as Korean workers move into core jobs at a {pct(-WD['wage_change'], 1)} lower wage. Policy would need to weigh that
+cost against the output gain; the returned permit revenue is one way to offset it. Third, a
 priced permit, such as a levy or an auction with the revenue returned, would send workers to the plants
 that value them most; in our model it raises net output by {pct(price['net_Y'], 2)} with the same E-9 workforce.
 Fourth, such a reform has losers: under a price the smallest plants give up E-9 workers to mid-sized plants,
@@ -835,6 +840,9 @@ Ministry of Employment and Labor. 2022. "장기근속 숙련 외국인근로자�
 
 Ministry of Employment and Labor. 2023. "'23년도 4회차 외국인근로자 고용허가 신청부터 사업장별 고용허용 한도가
 2배로 확대됩니다" [Caps doubled from the fourth round of 2023]. Press release, September 1.
+
+Ministry of Employment and Labor. 2025. "내년도 비전문 외국인력 19.1만명 도입 추진" [191,000 non-professional foreign
+workers to be admitted next year]. Press release, December 22.
 
 Ministry of Employment and Labor. 2026. "'26년 5회차 신규 고용허가 신청 안내" [Applications for the fifth round of
 2026]. Notice, Seoul Bukbu office, November 13.
