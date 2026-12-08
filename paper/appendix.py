@@ -131,12 +131,12 @@ also not be the same unit. The share of plants using EPS, {pct(TG['users']['valu
 <<assume>> lists the model's assumptions and where each is relaxed or tested.
 """)
     tab([["Assumption", "Why", "Relaxed or tested"],
-         ["Eligibility is random and permanent", "Stands in for the points ranking and the eligibility rules", "Redrawn over time, Table 8"],
-         ["Korean and E-9 manual workers are perfect substitutes", "Same jobs at the same firm in the survey", "Imperfect substitutes, Table 8"],
-         ["An E-9 worker is as productive as a Korean and costs $w$", "Survey: 87 to 96 percent after the first year", "86 and 74 percent, Table 7"],
+         ["Eligibility is random and permanent", "Stands in for the points ranking and the eligibility rules", "Redrawn over time, Table 9"],
+         ["Korean and E-9 manual workers are perfect substitutes", "Same jobs at the same firm in the survey", "Imperfect substitutes, Table 9"],
+         ["An E-9 worker is as productive as a Korean and costs $w$", "Survey: 87 to 96 percent after the first year", "86 and 74 percent, Table 8"],
          ["The extra cost of Korean manual workers is a resource cost", "Unfilled jobs, not higher pay (Facts 5 and 6)", "Treated as pay, Section 6.2"],
-         ["One base cap schedule; no industry or regional uplifts", "The survey does not say which firms have them", "Caps 1.2 times the base, Table 8"],
-         ["Permanent Pareto productivity with an AR(1) shock", "Size tail of the census", "Other tail, persistence, Table 7"],
+         ["One base cap schedule; no industry or regional uplifts", "The survey does not say which firms have them", "Caps 1.2 times the base, Table 9"],
+         ["Permanent Pareto productivity with an AR(1) shock", "Size tail of the census", "Other tail, persistence, Table 8"],
          ["Korean labor supply is fixed; wages clear one market", "Keeps the experiments about allocation", "Limitation, Section 8"],
          ["E-9 workers do not choose plants", "Workplace changes need approval", "Limitation, Section 8"]],
         "Assumptions.", ["l", "l", "l"], key="assume")
@@ -355,7 +355,7 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
             "Free parameters in each refitted alternative.")
     A("""## F.3. Model assumptions at the baseline parameters
 
-<<more>> extends Table 8 with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
+<<more>> extends Table 9 with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
 """)
     BL_A = [("A1_redraw_1yr", "Eligibility redrawn every year"), ("A2_productivity_mid", "E-9 workers 86% as productive, full cost"),
             ("A2_productivity_low", "E-9 workers 74% as productive, full cost"), ("A4_caps_x0.25", "Caps × 0.25"), ("S_psi_x0.8", "Premium level × 0.8"),

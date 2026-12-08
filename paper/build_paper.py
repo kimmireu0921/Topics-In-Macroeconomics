@@ -31,6 +31,11 @@ RC = opt("hopenhayn_project/eps_model/recal_v10.json")
 ID = opt("hopenhayn_project/eps_model/ident_v10.json")
 FF = J("presentations/dec8/figs_v9_facts.json")
 REG = J("data_requests/ministry_annex2_regions.json")
+AP = J("hopenhayn_project/eps_model/access_price.json")                 # permit price with restricted access (Dec 8)
+WD = J("hopenhayn_project/eps_model/welfare_decomp.json")["price_vs_2024"]  # where the consumption gain comes from
+MSH = J("bunching/manufacturing_share_2024.json")
+C19 = J("bunching/census_targets_2019.json")
+BSET = opt("hopenhayn_project/eps_model/baseline_settle.json")
 
 P, C, RUNS = R["params"], R["changes"], R["runs"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
@@ -235,9 +240,18 @@ A(f"""# 2. The Employment Permit System
 The EPS admits low-skilled foreign workers on E-9 visas for fixed-term contracts. The government sets a
 yearly quota by sector. Plants apply for permits, applications are ranked by a points system, and workers
 are matched to their first employer; they may change workplaces only with approval
-({MIN['workplace_changes_approved_all']['2024']:,} changes were approved in 2024). To apply, a plant must
-first try to recruit Korean workers, and only plants below a size threshold (fewer than 300 workers in
-manufacturing, or small capital) are eligible.
+({MIN['workplace_changes_approved_all']['2024']:,} changes were approved in 2024). A plant must first
+register a vacancy for Korean workers with a public employment office and may apply for a permit only if it
+could not hire (Act on the Employment of Foreign Workers, Articles 6 and 8); the required search lasted 14
+days in most sectors in 2023 and 7 days in 2026 (Ministry of Employment and Labor 2023, 2026). In
+manufacturing, plants with fewer than 300 regular workers or capital of 8 billion won or less are eligible
+(Suwon City n.d.); since late 2023, larger root-industry plants outside the capital area may also apply.
+Plants that meet the requirements are ranked by points, and lower-ranked plants wait for a later round. The
+Foreign Workforce Policy Committee under the Prime Minister sets the sectors and the number of workers
+(Article 4). The stated aims are to let small firms that cannot find Korean workers hire foreign workers,
+to keep those workers from settling permanently, and to limit the effect on Korean workers: the Ministry
+describes changes to the system as made "while minimizing the effect on the Korean labor market" (Ministry
+of Employment and Labor 2022).
 
 An eligible plant may employ E-9 workers only up to a cap that depends on its number of insured Korean
 workers $n$. Table 1 shows the base schedules. Until September 2022 the cap rose in steps from 5 to 30 for
@@ -325,27 +339,33 @@ supplied inelastically at wage $w$, and the stock of E-9 workers $M$ is fixed by
 
 ## 4.1 Plants
 
-A plant draws three permanent characteristics at entry, independently: a type $t$, light ($A$) or
+A plant draws three permanent characteristics at entry, independently of each other: a type $j$, light ($A$) or
 manual-intensive ($B$), with $\\Pr(B) = \\pi_B$; a permanent productivity level $x$ drawn from a Pareto
-distribution with tail $\\gamma$; and EPS eligibility $\\iota \\in \\{{0, 1\\}}$ with $\\Pr(\\iota = 1) = e$.
-Productivity is $s = x z$, where
+distribution with tail $\\gamma$; and an EPS status $\\iota$, equal to 1 if the plant is eligible to hire E-9
+workers and 0 if not, with $\\Pr(\\iota = 1) = e$. Productivity is $s = x z$, where
 
 $$\\log z' = \\rho_s \\log z + \\sigma_s \\varepsilon', \\qquad \\varepsilon' \\sim N(0, 1),$$
 
-and entrants draw $z$ from its stationary distribution. A plant combines core Korean workers $h$ with manual
-work $\\ell$:
+and entrants draw $z$ from its stationary distribution. The Pareto draw $x$ makes plants permanently
+different and gives the size distribution its thick tail. The shock $z$ is there for exit: without it a
+plant's productivity would never change after entry, and existing plants would close only through the
+exogenous shock $\\delta$ ({pct(P['delta'])} a year), far below the exit rate of {pct(TG['exit_rate']['value'])}. With it, {pct(RUNS['today_2024']['endo_exit_share'], 0)} of exits in
+the model are plants choosing to close, and $\\sigma_s$ is pinned down mainly by the exit rate (Table 4). A
+plant combines core Korean workers $h$ with manual work $\\ell$:
 
-$$y = s\\,\\big(h^{{\\rho}} + \\lambda_t\\,\\ell^{{\\rho}}\\big)^{{\\alpha/\\rho}}, \\qquad \\ell = k + m,$$
+$$y = s\\,\\big(h^{{\\rho}} + \\lambda_j\\,\\ell^{{\\rho}}\\big)^{{\\alpha/\\rho}}, \\qquad \\ell = k + m,$$
 
-where manual work is done by Korean manual workers $k$ or E-9 workers $m$, one for one, and $\\alpha < 1$. A
-core worker costs $w$. A Korean manual worker costs
+where manual work is done by Korean manual workers $k$ or E-9 workers $m$, one for one, and $\\alpha < 1$.
+There is one Korean labor market: every Korean worker, core or manual, is paid the same wage $w$. For the
+plant, however, a Korean manual worker costs
 
 $$w\\,\\big(1 + \\psi\\,(1 + h)^{{-\\xi}}\\big),$$
 
 where the second term captures the difficulty of filling manual jobs with Koreans at small plants (Facts 5
-and 6). It is a resource cost: unfilled positions, recruiting effort, and lost output. An E-9 worker costs
-$w$, and using any E-9 workers costs a fixed $c_m$ per year (management time, the housing obligation, and
-paperwork). Operating costs a fixed $c_{{f,t}}$ per year.
+and 6). The worker does not receive this term: it is a resource cost of filling the job (unfilled
+positions, recruiting effort, and lost output), which is why small plants in the survey report empty manual
+jobs rather than higher Korean pay. An E-9 worker costs $w$, and using any E-9 workers costs a fixed $c_m$ per
+year (management time, the housing obligation, and paperwork). Operating costs a fixed $c_{{f,j}}$ per year.
 
 ## 4.2 EPS rules
 
@@ -360,36 +380,42 @@ object that adjusts so that total E-9 employment equals $M$.
 
 ## 4.3 The plant's problem
 
-For type $t$, eligibility $\\iota$, and productivity $s$, static profit is
+For type $j$, EPS status $\\iota$, and productivity $s$, static profit is
 
-$$\\pi_{{t,\\iota}}(s) = \\max_{{h, k, m}}\\; s\\,f_t(h, k + m) - w h - w\\big(1 + \\psi (1 + h)^{{-\\xi}}\\big) k - w m - c_m \\mathbb{{1}}[m > 0] - c_{{f,t}}$$
+$$\\pi_{{j,\\iota}}(s) = \\max_{{h, k, m}}\\; s\\,f_j(h, k + m) - w h - w\\big(1 + \\psi (1 + h)^{{-\\xi}}\\big) k - w m - c_m \\mathbb{{1}}[m > 0] - c_{{f,j}}$$
 
 subject to the EPS rule. Because an E-9 worker is cheaper than a Korean manual worker, an eligible plant that
 uses EPS fills its manual work with E-9 workers up to its cap. Each year a plant exits exogenously with
-probability $\\delta$; survivors decide whether to stay, subject to a logit taste shock with scale
-$\\sigma_\\varepsilon$. With $C_{{t,\\iota}}(s) = \\beta (1 - \\delta)\\, \\mathbb{{E}}[V_{{t,\\iota}}(s') \\mid s]$,
+probability $\\delta$; survivors stay if the value of continuing, $C_{{j,\\iota}}(s) = \\beta (1 - \\delta)\\,
+\\mathbb{{E}}[V_{{j,\\iota}}(s') \\mid s]$, is positive, as in Hopenhayn (1992). We solve this choice with small
+Type I extreme value (logit) shocks to the values of staying and closing, with scale $\\sigma_\\varepsilon$
+(Rust 1987). The shocks are a numerical device, not a feature of the economy: on a discrete productivity
+grid, a hard cutoff makes exit, entry, and the wage jump when a parameter changes, and the shocks smooth the
+choice. With them,
 
-$$V_{{t,\\iota}}(s) = \\pi_{{t,\\iota}}(s) + \\sigma_\\varepsilon \\log\\big(1 + e^{{C_{{t,\\iota}}(s)/\\sigma_\\varepsilon}}\\big), \\qquad \\Pr(\\text{{stay}} \\mid s) = \\frac{{1}}{{1 + e^{{-C_{{t,\\iota}}(s)/\\sigma_\\varepsilon}}}}.$$
+$$V_{{j,\\iota}}(s) = \\pi_{{j,\\iota}}(s) + \\sigma_\\varepsilon \\log\\big(1 + e^{{C_{{j,\\iota}}(s)/\\sigma_\\varepsilon}}\\big), \\qquad \\Pr(\\text{{stay}} \\mid s) = \\frac{{1}}{{1 + e^{{-C_{{j,\\iota}}(s)/\\sigma_\\varepsilon}}}},$$
 
-New plants pay $c_e$ and enter until
+which becomes the cutoff rule $V = \\pi + \\max\\{{0, C\\}}$ as $\\sigma_\\varepsilon \\to 0$. We set $\\sigma_\\varepsilon = {EXT['sig_e']['value']:g}$;
+halving it changes the results little (Table 8). New plants pay $c_e$ before they know their type, status,
+or productivity, and enter until the expected value of entering equals that cost:
 
-$$\\sum_t \\Pr(t)\\Big[e \\int V_{{t,1}}\\, d\\nu + (1 - e) \\int V_{{t,0}}\\, d\\nu\\Big] = c_e,$$
+$$\\sum_{{j}} \\Pr(j)\\Big[e \\int V_{{j,1}}(s)\\, d\\nu(s) + (1 - e) \\int V_{{j,0}}(s)\\, d\\nu(s)\\Big] = c_e,$$
 
-where $\\nu$ is the entrants' distribution of $s$.
+where $\\nu$ is the distribution of productivity $s$ among entrants.
 
 ## 4.4 Equilibrium and output
 
-For each $(t, \\iota)$ the measure of plants satisfies
+For each type $j$ and status $\\iota$ the measure of plants is entrants plus survivors:
 
-$$\\mu_{{t,\\iota}}(s') = M_e \\Pr(t) \\Pr(\\iota)\\, \\nu(s') + (1 - \\delta) \\sum_s \\Pr(\\text{{stay}} \\mid s)\\, P(s' \\mid s)\\, \\mu_{{t,\\iota}}(s),$$
+$$\\mu_{{j,\\iota}}(s') = M_e \\Pr(j) \\Pr(\\iota)\\, \\nu(s') + (1 - \\delta) \\sum_s \\Pr(\\text{{stay}} \\mid s)\\, P(s' \\mid s)\\, \\mu_{{j,\\iota}}(s),$$
 
 where $M_e$ is the mass of entrants. A stationary equilibrium is a wage $w$, an eligible share $e$, an entry
 mass $M_e$, policies, and measures such that plants solve their problem, free entry holds, the Korean labor
-market clears, $\\sum_{{t,\\iota}} \\int (h + k)\\, d\\mu_{{t,\\iota}} = N$, and the E-9 workforce is used,
-$\\sum_{{t,\\iota}} \\int m \\, d\\mu_{{t,\\iota}} = M$. Our measure of output nets out the resources the economy
-uses up:
+market clears at the wage $w$, $\\sum_{{j,\\iota}} \\int (h + k)\\, d\\mu_{{j,\\iota}} = N$, and the eligible share
+$e$ adjusts so that the E-9 workforce is used, $\\sum_{{j}} \\int m \\, d\\mu_{{j,1}} = M$ (only eligible plants
+hire E-9 workers). Our measure of output nets out the resources the economy uses up:
 
-$$Y^{{net}} = \\int y\\, d\\mu - \\int \\big[w \\psi (1 + h)^{{-\\xi}} k + c_m \\mathbb{{1}}[m > 0]\\big]\\, d\\mu - \\sum_t c_{{f,t}}\\, \\mu_t - c_e M_e.$$
+$$Y^{{net}} = \\int y\\, d\\mu - \\int \\big[w \\psi (1 + h)^{{-\\xi}} k + c_m \\mathbb{{1}}[m > 0]\\big]\\, d\\mu - \\sum_j c_{{f,j}}\\, \\mu_j - c_e M_e.$$
 
 Wages are transfers to households and are not subtracted. Korean households' consumption equals net output
 less the wages paid to E-9 workers. E-9 workers are outside the model's welfare calculation.
@@ -426,7 +452,7 @@ LAB = dict(alpha="Returns to scale, $\\alpha$", gamma="Pareto tail, $\\gamma$", 
 SRC = dict(alpha="Asturias, Hur, Kehoe, and Ruhl (2023)", gamma="Census 2024 size tail of plants with 50+ workers, $\\zeta/(1-\\alpha)$",
            rho="Elasticity 1.5, Ciccone and Peri (2005)", xi="Survey: unfilled Korean manual hires by size (slope −0.50)",
            delta="Statistics Korea: exit of firms with 50+ workers, 2024", rho_s="Our earlier calibration to Korea's size distribution",
-           beta="Standard annual value", sig_e="Smooths the exit choice only")
+           beta="Standard annual value", sig_e="Numerical smoothing of the exit choice (Rust 1987)")
 ext_rows = [["Parameter", "Value", "Source"]] + [[LAB[k], f"{EXT[k]['value']:g}", SRC[k]] for k in ORDER_EXT if k in EXT]
 FREE_LAB = dict(cm="EPS fixed cost, $c_m$", psi="Premium level, $\\psi$", lamA="Manual weight, light, $\\lambda_A$",
                 cfA="Operating cost, light, $c_{f,A}$", lamB="Manual weight, manual-intensive, $\\lambda_B$",
@@ -445,13 +471,26 @@ SRCT = dict(avg_size="Census 2024", share_small="Census 2024", share_50plus="Cen
 fmt = lambda name, v: f"{v:.2f}" if name in ("avg_size", "users_size", "eps_per_user", "eps_per_user_2019") else pct(v, 1)
 fit_rows = [["Moment", "Data", "Model", "Source"]]
 for t in CFG["targets"]:
-    if t.get("value") is None or t["name"] not in TLAB:
+    if t.get("value") is None or t["name"] not in TLAB or t.get("weight", 0) == 0:
         continue
     mv = get(B24 if t["caps"] == 2024 else B19, t["moment"]) if (t["caps"] == 2019 or t["moment"] in B24) else None
     if mv is None:
         continue
     fit_rows.append([TLAB[t["name"]], fmt(t["name"], t["value"]), fmt(t["name"], mv), SRCT.get(t["name"], "")])
+# Checks against data the model was not fit to (Prof. Hur, Dec 8: show a mix of hits and explained misses)
+fit_rows += [["*Not targeted*", "", "", ""],
+             ["Plants aged 0–4", pct(TG['share_age_0_4']['value'], 1), pct(B24['share_age_0_4'], 1), "Census 2024"],
+             ["Size of plants aged 0–4 ÷ all plants", f"{TG['rel_size_age_0_4']['value']:.2f}", f"{B24['rel_size_age_0_4']:.2f}", "Census 2024"],
+             ["Average plant size, 2019", f"{C19['average_size']:.2f}", f"{B19['avg_size']:.2f}", "Census 2019"],
+             ["Plants with 1–4 workers, 2019", pct(C19['share_1_4'], 1), pct(B19['share_small'], 1), "Census 2019"],
+             ["Plants with 50+ workers, 2019", pct(C19['share_50plus'], 1), pct(B19['share_50plus'], 1), "Census 2019"],
+             ["Plants using EPS, 2019", pct(TG['users_2019']['value'], 1), pct(B19['users'], 1), "Ministry ÷ census 2019"],
+             ["Median use of the 2019 cap", pct(H['median'], 0), pct(RUNS['hist_2019']['median'], 0), "EPS survey 2019"],
+             ["EPS users at or above the 2019 cap", pct(H['at_or_above_cap'], 0), pct(B19['at_or_above_cap'], 0), "EPS survey 2019"],
+             ["Closure response to losing E-9 workers", "0.152", f"{B19['slope_lpy']:.3f}", "Lee, Peri, and Yang"]]
 loss = json.load(open(os.path.join(E, "v9_best.json"))).get("loss")
+gap_size = get(B19, "lpy.workers") / TG["users_size"]["value"] - 1
+gap_share = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
 
 A(f"""# 5. Calibration
 
@@ -480,25 +519,35 @@ firms and the E-9 share of their workforce. A plant with no core Korean workers 
 {prem(0):.2f} times the wage for a Korean manual worker and one with 150 core workers {prem(150):.2f} times.
 
 Table 5 reports the fit (loss {loss:.3f}). The model matches the size distribution, the exit rate, how many
-plants use EPS, and how many E-9 workers they employ in both years. It understates the size of EPS firms and
-the E-9 share of their workforce somewhat.
+plants use EPS, and how many E-9 workers they employ in both years. With nine parameters for ten targets the
+fit is not exact: the model understates the size of EPS firms ({pct(gap_size, 0)}) and the E-9 share of
+their workforce ({pct(gap_share, 0)}), because it has more very small EPS users than the 2019 EPS survey (Appendix G).
+These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss, and " if BSET and abs(BSET['loss'] - loss) < 1e-6 else ""}calibrations started from random
+points end at worse fits (Section 7.3).
 
 {table(fit_rows, ["l", "r", "r", "l"])}
 
-: Table 5. Targeted moments and the untargeted share of young plants.
+: Table 5. Targeted moments (top) and checks against data the model was not fit to (bottom).
 
-**Untargeted checks.** The model reproduces the survey's mean cap use (targeted) and much of its spread
-(Figure 1): its median EPS firm uses {pct(RUNS['hist_2019']['median'], 0)} of its 2019 cap, against
-{pct(H['median'], 0)} in the survey. It has too few firms far below the cap, because the fixed cost of using
-EPS keeps very small users out. Only {pct(B24.get('at_or_above_cap', float('nan')), 1)} of E-9 users are at their
-2024 cap, consistent with Fact 3. The share of plants aged 0 to 4 is
-{pct(age_m, 1) if age_m is not None else '[age check]'} in the model against {pct(TG['share_age_0_4']['value'], 1)} in
-the census. In our model a plant's productivity does not grow with age, so most exit happens right after
-entry; targeting the age distribution pulls the other moments away from the data, and we report it as a
-check instead. Section 7 shows the results when the model is fit to it.
+**Untargeted checks.** The bottom of Table 5 compares the model with data it was not fit to. Some it
+matches roughly: the share of plants using EPS in 2019, and the survey's cap use, whose mean is targeted but
+whose spread is not (Figure 1). Only {pct(B24.get('at_or_above_cap', float('nan')), 1)} of E-9 users are at
+their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. It has too few firms far
+below the cap, because the fixed cost of using EPS keeps very small users out. It holds technology fixed
+between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. It
+has too few young plants, and they are too small relative to the average: productivity does not grow with
+age, so most exit happens right after entry. And EPS users in the model almost never close, so it misses
+the closure response that Lee, Peri, and Yang (2026) estimate (Appendix G). Section 7 shows the results when
+the model is fit to the age distribution.
 """)
 
 PL = RUNS["plans"]
+acc = lambda a: min(AP["rows"].values(), key=lambda r: abs(r["access"] - a))
+_acc_list = [MSH["share_establishments"], MSH["share_workers"], AP["e_2024"], 0.3, 0.5, 1.0]
+acc_table = table([["Plants that may buy permits", "Permit price ÷ wage", "E-9 workforce used", "Net output", "Korean consumption"]] + [
+    [pct(acc(a)["access"], 1) + (" (today's eligible share)" if abs(a - AP["e_2024"]) < 1e-9 else ""), f"{acc(a)['p_over_w']:.2f}",
+     pct(acc(a)["eps_used_share"], 0), pct(acc(a)["net_Y"], 2, True), pct(acc(a)["welfare_korean"], 2, True)] for a in _acc_list]) + (
+    "\n\n: Table 7. Permit price with access limited to a random share of new plants (2024 caps baseline, same E-9 workforce).")
 mech_table = table([["Eligible manual-intensive plant", "E-9 workers: today → price", "Korean manual workers: today → price"]] + [
     [lab, f"{PL['today']['m'][i]:.0f} → {PL['price']['m'][i]:.0f}", f"{PL['today']['k'][i]:.0f} → {PL['price']['k'][i]:.0f}"]
     for i, lab in enumerate(["Small (10th percentile)", "Median", "Top 1 percent"])]) + "\n\n: Table 6. Hiring of three eligible manual-intensive plants today and under the permit price."
@@ -539,10 +588,39 @@ The gain is the extra
 cost of Korean manual workers that E-9 workers save. If that cost were higher pay rather than a real cost,
 the gain would be {pct(C['price_premium_as_pay_vs_2024'], 2)}; Facts 5 and 6 are why we treat it as a real cost.
 
+The permit price works like auctioning the licenses of an import quota: the number of E-9 workers stays
+fixed, but the scarcity rent that eligible plants now receive for free goes to households as permit revenue.
+Korean households' consumption rises by {pct(WD['consumption'], 2)}. The returned revenue is worth
+{pct(WD['permit_revenue'], 2)} of their consumption; the Korean wage falls by {pct(-WD['wage_change'], 2)}, which costs
+{pct(-WD['korean_wages'], 2)}, because the fee lowers the value of entering and free entry then requires a lower
+wage; and profits net of the fees barely change ({pct(WD['profits_net_of_fees'], 2)}). The revenue is a transfer
+within Korea and does not enter net output: the {pct(price['net_Y'], 2)} gain in net output is the saved
+hiring cost.
+
+Access, not the price, does the work. Table 7 opens the permit market only to a random share $a$ of new plants.
+With today's eligible share ($a$ = {pct(AP['e_2024'], 0)}), replacing the caps with a price changes net output
+by {pct(acc(AP['e_2024'])['net_Y'], 2, True)}. The gain rises with access, to {pct(acc(0.3)['net_Y'], 2, True)} at 30 percent
+and {pct(acc(0.5)['net_Y'], 2, True)} at half of all plants, and reaches {pct(acc(1.0)['net_Y'], 2, True)} when every plant may buy.
+Below today's share, the plants with access do not want all E-9 workers even at a zero price, and part of
+the workforce goes unused.
+
+{acc_table}
+
+This matters for how the model is read. All targets are manufacturing data, so "any plant" means any
+manufacturing plant: the model has no other sector. If it were read as a model of the whole economy, open
+access should be limited to manufacturing's share of plants, {pct(MSH['share_establishments'], 1)} of
+establishments or {pct(MSH['share_workers'], 1)} of workers in 2024; but both are below the share of new plants that
+are eligible today, which the manufacturing data require. We therefore read the model as one of
+manufacturing, and all percentages as percent of manufacturing output. A separate non-manufacturing sector
+drawing on the same Korean workers would let Korean workers leave manufacturing when its wage falls; we leave
+it for future work.
+
 ## 6.3 Quantity
 
 Under today's rules, 25 percent more E-9 workers would raise net output by {pct(q125['net_Y'], 1)} and Korean
-households' consumption by {pct(q125['welfare_korean'], 1)}; the difference is the E-9 workers' wages. Because
+households' consumption by {pct(q125['welfare_korean'], 1)}; the difference is the E-9 workers' wages. The caps are
+unchanged: the extra workers are used because the eligible share rises, from {pct(R['e_2024'], 1)} to
+{pct(RUNS['quota_x1.25']['x'], 1)} of new plants, so this experiment widens access rather than raising a quota. Because
 the quota went unfilled in 2024 and 2025, more E-9 workers would require more plants able to use them, not
 only a larger quota. Figure 6 puts the experiments side by side.
 
@@ -562,7 +640,7 @@ if RC:
     rrows = [["Alternative (all free parameters refit)", "Fit loss", "Equal limit", "Permit price"],
              ["Baseline", f"{loss:.3f}", pct(eq24['net_Y'], 3), pct(price['net_Y'], 2)]]
     rrows += [[REC_LAB.get(k, k), f"{v['loss']:.3f}", pct(v['equal'], 3), pct(v['price'], 2)] for k, v in RC.items()]
-    rec_table = table(rrows) + "\n\n: Table 7. Robustness with recalibration."
+    rec_table = table(rrows) + "\n\n: Table 8. Robustness with recalibration."
     lo = min(v["price"] for v in RC.values()); hi = max(v["price"] for v in RC.values())
     eqm = max([abs(v["equal"]) for v in RC.values()] + [abs(eq24["net_Y"])])
     worse = [(k, v["loss"]) for k, v in RC.items() if v["loss"] > 2 * loss]
@@ -601,7 +679,7 @@ if ID and "jacobian" in ID:
                   f"Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 "
                   f"percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either "
                   f"direction moves the gain between {pct(min(_all10), 2)} and {pct(max(_all10), 2)}, so it is a range rather than "
-                  f"a point, as in the refitted alternatives of Table 7.")
+                  f"a point, as in the refitted alternatives of Table 8.")
     MS = opt("hopenhayn_project/eps_model/multistart_check.json")
     if MS and MS.get("starts"):
         _ms = MS["starts"]
@@ -617,6 +695,32 @@ if ID and "jacobian" in ID:
 else:
     ident_text, grid_text = TODO("ident_v10.json"), ""
 
+# ---- young plants (Prof. Hur, Dec 8): entrants draw z below (or above) its mean; scan at baseline and refits
+import math as _m
+YSC = {r["z0"]: r for r in J("hopenhayn_project/eps_model/young_scan.json")}
+YV = opt("hopenhayn_project/eps_model/young_v11.json") or {}
+_hl = _m.log(0.5) / _m.log(EXT["rho_s"]["value"])
+young_text = (f"**Young plants.** In the baseline, entrants draw $z$ from its stationary distribution, so young plants do not "
+              f"grow on average. A natural way to make them grow is to have entrants draw $z$ below its mean, so that it rises over "
+              f"their first years (half-life {_hl:.1f} years at $\\rho_s = {EXT['rho_s']['value']:g}$). In our model this moves both age "
+              f"moments the wrong way. At the baseline parameters, entrants starting one standard deviation below the mean give "
+              f"{pct(YSC[-1.0]['share_age_0_4'], 1)} of plants aged 0 to 4 and a relative size of {YSC[-1.0]['rel_size_age_0_4']:.2f} "
+              f"(baseline {pct(YSC[0.0]['share_age_0_4'], 1)} and {YSC[0.0]['rel_size_age_0_4']:.2f}; census "
+              f"{pct(TG['share_age_0_4']['value'], 1)} and {TG['rel_size_age_0_4']['value']:.2f}), and the loss on the ten targets rises "
+              f"from {YSC[0.0]['loss']:.3f} to {YSC[-1.0]['loss']:.3f}: entrants that start lower exit more often at once, and the "
+              f"survivors are smaller. Starting entrants above the mean moves both age moments toward the data but worsens the other "
+              f"targets. ")
+_ys, _ya = YV.get("Y_z0_same"), YV.get("Y_z0_age")
+if _ys:
+    young_text += (f"Refitting all parameters to the same ten targets with the starting point $z_0$ free gives a loss of {_ys['loss']:.3f} "
+                   f"(baseline {loss:.3f}) at $z_0 = {_ys['params']['z0']:.2f}$ standard deviations. ")
+if _ya:
+    young_text += (f"Adding the two age moments as targets gives $z_0 = {_ya['params']['z0']:.2f}$, {pct(_ya['fit']['share_age_0_4'], 1)} of plants "
+                   f"aged 0 to 4 with relative size {_ya['fit']['rel_size_age_0_4']:.2f}, a permit-price gain of {pct(_ya['price'], 2)}, and an "
+                   f"equal-limit change of {pct(_ya['equal'], 3)}.")
+if not (_ys and _ya):
+    young_text += TODO("young_v11.json")
+
 PC = opt("hopenhayn_project/eps_model/price_clear.json")
 clear_text = (" At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ "
               "exactly (Appendix B.4).")
@@ -626,26 +730,28 @@ A(f"""# 7. Robustness
 ## 7.1 Parameters and targets
 
 For each externally set parameter we take an alternative value and refit all free parameters to the same
-targets, so that the result reflects the assumption rather than a worse fit (Table 7). We also refit the
+targets, so that the result reflects the assumption rather than a worse fit (Table 8). We also refit the
 model without the two Ministry targets (Appendix F gives the refitted parameters), at two other values of productivity persistence, and with the
 census age distribution as an additional target. {rec_text}
 
 {rec_table}
 
+{young_text}
+
 ## 7.2 Model assumptions
 
-Table 8 relaxes assumptions of the model itself, holding the other parameters at their baseline values:
+Table 9 relaxes assumptions of the model itself, holding the other parameters at their baseline values:
 redrawing eligibility over time, imperfect substitution between Korean and E-9 manual workers, cap uplifts,
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
 assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
 full cost, the gain falls to {pct(TR.get('A2_productivity_low', {}).get('price', float('nan')), 2)} with the other parameters at their
-baseline values, and to {pct(RC.get('R_productivity_low', {}).get('price', float('nan')), 2) if RC else '[refit]'} when the model is refit to the same targets (Table 7). In the survey,
+baseline values, and to {pct(RC.get('R_productivity_low', {}).get('price', float('nan')), 2) if RC else '[refit]'} when the model is refit to the same targets (Table 8). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 {table(arows)}
 
-: Table 8. Alternative model assumptions (other parameters at baseline).
+: Table 9. Alternative model assumptions (other parameters at baseline).
 
 ## 7.3 Identification and numerical accuracy
 
@@ -657,7 +763,11 @@ A(f"""# 8. Policy Implications and Limitations
 Four implications follow. First, raising or reshaping the size-based caps is a weak lever: few plants are
 at their cap, and the 2023 reform, which more than doubled the caps of small plants, barely changed E-9
 employment per workplace. Second, reforms should focus on who can use EPS: the eligibility rules, the
-Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. Third, a
+Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. These rules
+have a purpose, protecting Korean workers' jobs (Section 2), and the model shows the trade-off: under the
+permit price, Korean manual employment in manufacturing falls by {pct(-(RUNS['price']['korean_manual'] / RUNS['today_2024']['korean_manual'] - 1), 0)},
+as Korean workers move into core jobs at a {pct(-WD['wage_change'], 1)} lower wage. Wider access is worth having
+only if that cost is accepted or offset, for example through the returned permit revenue. Third, a
 priced permit, such as a levy or an auction with the revenue returned, would send workers to the plants
 that value them most; in our model it raises net output by {pct(price['net_Y'], 2)} with the same E-9 workforce.
 Fourth, such a reform has losers: under a price the smallest plants give up E-9 workers to mid-sized plants,
@@ -682,6 +792,9 @@ Allocating the same foreign workers to any plant willing to pay for them raises 
 EPS should focus on who can use the program rather than on the size schedule.
 
 # References
+
+Act on the Employment of Foreign Workers (외국인근로자의 고용 등에 관한 법률). Articles 1, 4, 6, and 8 (text of
+Act No. 13908, 2016).
 
 Andrews, I., M. Gentzkow, and J. M. Shapiro. 2017. "Measuring the Sensitivity of Parameter Estimates to
 Estimation Moments." *Quarterly Journal of Economics* 132 (4): 1553–92.
@@ -717,8 +830,23 @@ Hsieh, C.-T., and P. J. Klenow. 2009. "Misallocation and Manufacturing TFP in Ch
 Lee, J., G. Peri, and H.-S. Yang. 2026. "The Effects of a Sudden Stop in Low-Skilled Immigration:
 Evidence from Korea's Guest Worker Program." Working Paper 34927, National Bureau of Economic Research.
 
+Ministry of Employment and Labor. 2022. "장기근속 숙련 외국인근로자는 더 오래 함께 일한다 (고용허가제 개편방안
+발표)" [EPS reform plan]. Press release, December 29.
+
+Ministry of Employment and Labor. 2023. "'23년도 4회차 외국인근로자 고용허가 신청부터 사업장별 고용허용 한도가
+2배로 확대됩니다" [Caps doubled from the fourth round of 2023]. Press release, September 1.
+
+Ministry of Employment and Labor. 2026. "'26년 5회차 신규 고용허가 신청 안내" [Applications for the fifth round of
+2026]. Notice, Seoul Bukbu office, November 13.
+
 Restuccia, D., and R. Rogerson. 2008. "Policy Distortions and Aggregate Productivity with Heterogeneous
 Establishments." *Review of Economic Dynamics* 11 (4): 707–20.
+
+Rust, J. 1987. "Optimal Replacement of GMC Bus Engines: An Empirical Model of Harold Zurcher."
+*Econometrica* 55 (5): 999–1033.
+
+Suwon City. n.d. "외국인 근로자 고용지원" [Support for hiring foreign workers]. Business support portal
+(accessed December 8, 2026).
 
 **Data.** MDIS business census (전국사업체조사) 2024; KDI–World Bank EPS survey 2019; Ministry of Employment
 and Labor, reply to our disclosure request (November 30, 2026); Statistics Korea, business demography

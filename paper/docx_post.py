@@ -133,6 +133,11 @@ def main(path):
     wr("word/styles.xml", st)
 
     doc = fonts(rd("word/document.xml"))
+    # A page-break paragraph right before a heading spills onto a page of its own when the text before it fills its page
+    # exactly, leaving a blank page; put the break on the heading instead (Dec 8, 2026).
+    doc = re.sub(r'<w:p><w:r><w:br w:type="page"/></w:r></w:p>(\s*(?:<w:bookmark(?:Start|End)[^>]*/>\s*)*)'
+                 r'<w:p><w:pPr><w:pStyle w:val="(Heading\d)" />',
+                 r'\1<w:p><w:pPr><w:pStyle w:val="\2" /><w:pageBreakBefore />', doc)
     # the acknowledgment footnote on the title is marked with an asterisk, as in economics journals
     title = re.search(r'<w:pStyle w:val="Title" />.*?</w:p>', doc, flags=re.S)
     tn = re.search(r'<w:footnoteReference w:id="(\d+)" />', title.group(0)) if title else None

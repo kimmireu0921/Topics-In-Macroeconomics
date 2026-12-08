@@ -111,7 +111,7 @@ xx = np.arange(len(short))
 fig, ax = plt.subplots(figsize=(16.0, 5.6))
 YMAX = max(52, 1.15 * max(model.max(), survey.max()))
 ax.set_ylim(0, YMAX); ax.set_xlim(-0.6, len(short) - 0.4)
-ax.axvspan(-0.5, 2.5, color="#EEF1F5", zorder=0); ax.axvspan(9.5, 11.5, color="#EEF1F5", zorder=0)
+ax.axvspan(-0.5, 2.5, color="#d9e0ea", zorder=0); ax.axvspan(9.5, 11.5, color="#d9e0ea", zorder=0)
 W2 = 0.4
 for vals, off, c, lab in [(survey, -W2 / 2, ORANGE, "Survey: EPS firms in 2019 (772)"), (model, W2 / 2, BLUE, "Our model")]:
     bars = ax.bar(xx + off, vals, W2 - 0.05, color=c, label=lab, zorder=2)

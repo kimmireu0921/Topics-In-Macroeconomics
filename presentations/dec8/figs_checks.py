@@ -44,7 +44,7 @@ for t in CFG["targets"]:
     rows.append((LAB[t["name"]], m / t["value"] - 1, t.get("weight", 0) > 0))
 rows = rows[::-1]
 fig, ax = plt.subplots(figsize=(11, 0.46 * len(rows) + 1.1))
-ax.axvspan(-10, 10, color="#eef1f5", zorder=0)
+ax.axvspan(-10, 10, color="#d9e0ea", zorder=0)
 y = np.arange(len(rows))
 ax.barh(y, [100 * g for _, g, _ in rows], color=[BLUE if tg else MUTED for _, _, tg in rows], height=0.6)
 for yi, (_, g, _) in zip(y, rows):

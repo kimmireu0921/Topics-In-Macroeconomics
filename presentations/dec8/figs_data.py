@@ -3,7 +3,7 @@ Nothing here uses model output. Run from this folder: python3 figs_data.py.
 
   fig_e9_trend.png     E-9 workers in manufacturing, 2015-2025                 (Ministry reply, item 2)
   fig_caps.png         the three legal cap schedules, 2015-2025               (Ministry reply, annex 1)
-  fig_cap_rise.png     2023 cap increase against E-9 workers per workplace    (Ministry reply, item 2 and annex 1)
+  fig_cap_rise.png     2023 cap increase and E-9 workers per workplace, levels (Ministry reply, item 2 and annex 1)
   fig_quota_fill.png   manufacturing quota against permits issued             (Ministry reply, items 4 and 5)
   fig_map.png          E-9 workplaces by region, 2025                         (Ministry reply, annex 2)
   fig_hiring_bars.png  unfilled planned Korean hires by firm size             (survey Q4, bunching/premium_evidence.json)
@@ -28,7 +28,7 @@ BLUE, ORANGE, AQUA, INK, MUTED, GRID = "#2a78d6", "#eb6834", "#1baf7a", "#1F2A3C
 plt.rcParams.update({"font.family": "Arial", "font.size": 16, "axes.spines.top": False, "axes.spines.right": False,
                      "axes.grid": True, "grid.color": GRID, "axes.axisbelow": True, "legend.frameon": False,
                      "savefig.dpi": 200, "savefig.facecolor": "white"})
-COVID = dict(color="#eef1f5", zorder=0)
+COVID = dict(color="#d9e0ea", zorder=0)
 
 
 def covid(ax, x0, x1, y):
@@ -68,27 +68,30 @@ ax.set_xlabel("Insured Korean workers at the plant"); ax.set_ylabel("Most E-9 wo
 ax.set_xlim(0, 300); ax.set_ylim(0, 66); ax.legend(loc="lower right", fontsize=14); ax.grid(axis="x", visible=False)
 fig.tight_layout(); fig.savefig("fig_caps.png"); plt.close(fig)
 
-# 3. The 2023 cap rise against E-9 workers per workplace (index, 2019 = 100)
+# 3. The 2023 cap rise against E-9 workers per workplace, in levels (Dec 8, 2026: Prof. Hur found the 2019 = 100 index
+#    misleading, since it made the +18% rise look flat). Two panels, each on its own scale, both in workers.
 YS = [str(y) for y in range(2019, 2026)]
 per = np.array([MIN["e9_workers_mfg"][y] / MIN["e9_workplaces_mfg"][y] for y in YS])
 sched = {y: old for y in ("2019", "2020", "2021")} | {"2022": mid} | {y: new for y in ("2023", "2024", "2025")}
-sizes = np.arange(1, 51)                                # plants with 1-50 Korean workers
-idx = np.array([[sched[y][s - 1] / old[s - 1] * 100 for s in sizes] for y in YS])
 xs = np.array([int(y) for y in YS])
-fig, ax = plt.subplots(figsize=(16, 5.4))
-ax.axvspan(2019.6, 2021.4, **COVID); ax.text(2020.5, 40, "COVID\nentry stop", ha="center", fontsize=13, color=MUTED)
-ax.fill_between(xs, idx.min(1), idx.max(1), step="post", color=BLUE, alpha=0.18, lw=0)
-ax.step(xs, np.median(idx, 1), where="post", color=BLUE, lw=3, label="Legal cap, plants with 1–50 Korean workers (band: range across sizes)")
-ax.plot(xs, per / per[0] * 100, color=ORANGE, lw=3, marker="o", ms=8, label="E-9 workers per workplace, manufacturing")
-ax.annotate(f"×{idx[-1].min() / 100:.1f} to ×{idx[-1].max() / 100:.1f}", (2024.3, idx[-1].max()), textcoords="offset points",
-            xytext=(0, 8), ha="center", fontsize=15, color=BLUE)
-for y in ("2019", "2024"):
-    i = YS.index(y)
-    ax.annotate(f"{per[i]:.2f} per workplace", (int(y), per[i] / per[0] * 100), textcoords="offset points", xytext=(30 if y == "2019" else 0, -28),
-                ha="center", fontsize=14, color=ORANGE)
-ax.axhline(100, color=MUTED, lw=1)
-ax.set_ylabel("Index, 2019 = 100"); ax.set_ylim(0, 350); ax.set_xlim(2018.7, 2025.4)
-ax.legend(loc="upper left", fontsize=14); ax.grid(axis="x", visible=False)
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(16, 5.6), gridspec_kw=dict(width_ratios=[1, 1], wspace=0.28))
+for a in (a1, a2):
+    a.axvspan(2019.6, 2021.4, **COVID); a.grid(axis="x", visible=False); a.set_xlim(2018.7, 2025.5)
+for size, ls in ((20, "-"), (10, "--"), (5, ":")):
+    lev = np.array([sched[y][size - 1] for y in YS])
+    a1.step(xs, lev, where="post", color=BLUE, lw=3, ls=ls)
+    a1.text(2025.45, lev[-1], f"{size} Koreans: {lev[0]} → {lev[-1]}", ha="right", va="bottom", fontsize=14, color=INK)
+a1.text(2020.5, 1.5, "COVID\nentry stop", ha="center", fontsize=13, color=MUTED)
+a1.set_title("Legal cap for a plant with 5, 10 or 20 Korean workers", loc="left", fontsize=16)
+a1.set_ylabel("Most E-9 workers allowed"); a1.set_ylim(0, 34)
+a2.plot(xs, per, color=ORANGE, lw=3, marker="o", ms=8)
+for x, v in zip(xs, per):
+    a2.annotate(f"{v:.2f}", (x, v), textcoords="offset points", xytext=(0, 10), ha="center", fontsize=13, color=INK)
+i19, i24 = YS.index("2019"), YS.index("2024")
+a2.text(2023.0, 1.2, f"2019 to 2024: +{100 * (per[i24] / per[i19] - 1):.0f}%", fontsize=15, color=INK)
+a2.text(2020.5, 0.3, "COVID\nentry stop", ha="center", fontsize=13, color=MUTED)
+a2.set_title("E-9 workers per manufacturing workplace", loc="left", fontsize=16)
+a2.set_ylabel("E-9 workers per workplace"); a2.set_ylim(0, 6.5)
 fig.tight_layout(); fig.savefig("fig_cap_rise.png"); plt.close(fig)
 
 # 4. Manufacturing quota against permits issued
