@@ -556,7 +556,7 @@ write("dec8-valid-who", f"""{kicker("Validation")}{h2(f"Check 3: who uses EPS in
 write("dec8-res-equal", f"""{kicker("Result 1")}{h2("Removing the link to size barely changes output")}
 {table([["Same E-9 workforce, same eligible plants", "Net output", "Korean households' consumption"],
         [f"Equal limit, 2024 caps (L = {L24:.0f} per plant)", pct(eq24['net_Y'], 3, True), pct(eq24['welfare_korean'], 3, True)],
-        [f"Equal limit, 2019 caps (L = {RUNS['equal_2019']['x']:.0f} per plant)", pct(eq19['net_Y'], 3, True), "—"]], [50, 25, 25], 27)}
+        [f"Equal limit, 2019 caps (L = {RUNS['equal_2019']['x']:.0f} per plant)", pct(eq19['net_Y'], 3, True), pct(RUNS['equal_2019']['welfare_korean'] / RUNS['today_2019']['welfare_korean'] - 1, 3, True)]], [50, 25, 25], 27)}
 {box(f"Replacing the size-based caps with one limit for every eligible plant changes net output by {pct(eq_main, 2)} or less. Only {pct(B24['at_or_above_cap'], 1)} of EPS users are at their 2024 cap ({pct(B19['at_or_above_cap'], 1)} under 2019).", 25)}""",
       [("Table", f'''"Okay, the results. The first experiment answers our research question directly. We keep the same eligible plants and the same E-9 workers, but give every plant the same limit instead of a cap that depends on size. And output barely changes."'''),
        ("Box", f'''"The reason is simple: almost no plant is held back by its cap. The next slide shows why."''')], on=(4,))
