@@ -717,12 +717,17 @@ young_text = (f"**Young plants.** In the baseline, entrants draw $z$ from its st
               f"targets. ")
 _ys, _ya = YV.get("Y_z0_same"), YV.get("Y_z0_age")
 if _ys:
-    young_text += (f"Refitting all parameters to the same ten targets with the starting point $z_0$ free gives a loss of {_ys['loss']:.3f} "
-                   f"(baseline {loss:.3f}) at $z_0 = {_ys['params']['z0']:.2f}$ standard deviations. ")
+    young_text += (f"Refitting all parameters to the same ten targets with the starting point $z_0$ (in standard deviations of $\\log z$) "
+                   f"free does not improve the fit: the search ends at $z_0 = {_ys['params']['z0']:.2f}$ with a loss of {_ys['loss']:.3f} "
+                   f"(baseline {loss:.3f}), so we keep $z_0 = 0$. ")
 if _ya:
     young_text += (f"Adding the two age moments as targets gives $z_0 = {_ya['params']['z0']:.2f}$, {pct(_ya['fit']['share_age_0_4'], 1)} of plants "
-                   f"aged 0 to 4 with relative size {_ya['fit']['rel_size_age_0_4']:.2f}, a permit-price gain of {pct(_ya['price'], 2)}, and an "
-                   f"equal-limit change of {pct(_ya['equal'], 3)}.")
+                   f"aged 0 to 4 with relative size {_ya['fit']['rel_size_age_0_4']:.2f}, closer to the census, at the cost of a higher exit "
+                   f"rate ({pct(_ya['fit']['exit_rate'], 1)} against {pct(TG['exit_rate']['value'], 1)}) and less use of the 2019 cap "
+                   f"({_ya['fit']['use_of_cap']:.2f} against {TG['use_of_cap']['value']:.2f}). "
+                   f"In that version the permit price raises net output by {pct(_ya['price'], 2)} (baseline {pct(price['net_Y'], 2)}) and the "
+                   f"equal limit changes it by {pct(_ya['equal'], 3)} (baseline {pct(eq24['net_Y'], 3)}), so the ranking of the two policies "
+                   f"does not depend on how young plants are modeled.")
 if not (_ys and _ya):
     young_text += TODO("young_v11.json")
 

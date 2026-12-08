@@ -34,7 +34,7 @@ All model commands run from `hopenhayn_project/eps_model/`. `run_v10b.sh` runs s
 | 5. Identification and grid check | `python3 ident_v10.py jacobian`, `python3 ident_v10.py grid` | `ident_v10.json` (Section 7.3) | 15 minutes |
 | 6. Robustness with refitting | `python3 recal_v10.py`, then `RESUME=1 python3 recal_v10.py` to continue each check until it settles | `recal_v10.json` (Table 8) | 6 hours for 30 rounds each; longer to settle |
 | 7. Alternative model assumptions | `python3 tests_v9.py`, then `python3 tests_report.py` | `tests_v9.json`, `TESTS.md` (Table 9) | 8 minutes |
-| 7b. After the Dec 8 talk | `python3 access_price.py 0.0802 0.1 0.15 0.1612` (permit price with restricted access), `python3 welfare_decomp.py` (where the consumption gain comes from), `python3 young_scan.py` and `python3 young_v11.py` (entrants' productivity shift, scan and refits) | `access_price.json` (Table 7), `welfare_decomp.json` (Section 6.2), `young_scan.json`, `young_v11.json` (Section 7.1) | 2 minutes; 5 minutes; 2 minutes; about 12 hours |
+| 7b. After the Dec 8 talk | `python3 access_price.py 0.0802 0.1 0.15 0.1612` (permit price with restricted access), `python3 welfare_decomp.py` (where the consumption gain comes from), `python3 young_scan.py` and `python3 young_v11.py` (entrants' productivity shift, scan and refits) | `access_price.json` (Table 7), `welfare_decomp.json` (Section 6.2), `young_scan.json`, `young_v11.json` (Section 7.1) | 2 minutes; 5 minutes; 2 minutes; about 5 hours |
 | 8. Figures | from `presentations/dec8/`: `figs_v9.py`, `figs_data.py`, `figs_checks.py` | Figures 1–6 and A1, the fit and robustness charts | 1 minute |
 | 9. Paper | `python3 paper/build_paper.py` | `paper/EPS_paper.md`, `paper/EPS_paper.docx` | 10 seconds |
 
