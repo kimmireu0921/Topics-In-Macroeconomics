@@ -91,7 +91,7 @@ def tables(doc):
         t = re.sub(r"<w:tblCellMar>.*?</w:tblCellMar>", "", t, count=1, flags=re.S)
         return re.sub(r"(<w:tblLook|</w:tblPr>)", mar + r"\1", t, count=1)
     doc = re.sub(r"<w:tbl>.*?</w:tbl>", wide, doc, flags=re.S)
-    doc = re.sub(r"<w:tbl>.*?</w:tbl>", lambda m: m.group(0) if m.group(0).count("<w:tr>") > 14 else keep(m), doc, flags=re.S)
+    doc = re.sub(r"<w:tbl>.*?</w:tbl>", lambda m: m.group(0) if m.group(0).count("<w:tr>") > 22 else keep(m), doc, flags=re.S)
     # a little air between a table and the paragraph under it
     doc = re.sub(r'(</w:tbl>\s*<w:p><w:pPr><w:pStyle w:val="(?:FirstParagraph|BodyText)" />)', r'\1<w:spacing w:before="160" />', doc)
     # bookmark tblN on the caption paragraph "Table N. ..." so that links to #tblN land on the table
@@ -129,7 +129,10 @@ def main(path):
     wr("word/styles.xml", st)
     # links: dark blue, no underline, as in a typeset paper
     st = rd("word/styles.xml")
-    st = re.sub(r'(w:styleId="Hyperlink".*?<w:rPr>).*?(</w:rPr>)', r'\1<w:color w:val="1F4E9A" />\2', st, count=1, flags=re.S)
+    st = re.sub(r'(w:styleId="Hyperlink".*?<w:rPr>).*?(</w:rPr>)', r'\1<w:color w:val="0563C1" />\2', st, count=1, flags=re.S)
+    st = st.replace("</w:styles>", '<w:style w:type="paragraph" w:customStyle="1" w:styleId="RefEntry"><w:name w:val="Reference Entry" />'
+                    '<w:basedOn w:val="BodyText" /><w:qFormat /><w:pPr><w:spacing w:before="0" w:after="60" w:line="240" w:lineRule="auto" />'
+                    '</w:pPr><w:rPr><w:sz w:val="18" /><w:szCs w:val="18" /></w:rPr></w:style></w:styles>', 1)
     wr("word/styles.xml", st)
 
     doc = fonts(rd("word/document.xml"))
@@ -138,6 +141,11 @@ def main(path):
     doc = re.sub(r'<w:p><w:r><w:br w:type="page"/></w:r></w:p>(\s*(?:<w:bookmark(?:Start|End)[^>]*/>\s*)*)'
                  r'<w:p><w:pPr><w:pStyle w:val="(Heading\d)" />',
                  r'\1<w:p><w:pPr><w:pStyle w:val="\2" /><w:pageBreakBefore />', doc)
+    # References: 9 pt, single-spaced, little space between entries (page limit: 20 pages with references). A paragraph
+    # style (RefEntry, added to styles.xml above) carries the size, so runs inherit it and no run properties are rewritten.
+    doc = re.sub(r'(<w:t[^>]*>References</w:t></w:r></w:p>)(.*?)(?=<w:p><w:pPr><w:pStyle w:val="Heading1" /><w:pageBreakBefore />)',
+                 lambda m: m.group(1) + re.sub(r'<w:pStyle w:val="(?:BodyText|FirstParagraph)" />', '<w:pStyle w:val="RefEntry" />', m.group(2)),
+                 doc, count=1, flags=re.S)
     # the acknowledgment footnote on the title is marked with an asterisk, as in economics journals
     title = re.search(r'<w:pStyle w:val="Title" />.*?</w:p>', doc, flags=re.S)
     tn = re.search(r'<w:footnoteReference w:id="(\d+)" />', title.group(0)) if title else None

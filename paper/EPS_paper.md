@@ -147,8 +147,8 @@ hire more E-9 workers if they could, and firms below half their cap want more al
 (41 percent) as firms at or above it
 (50 percent). Something other than the cap limits most firms.
 
-**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** [Figure 2](#fig2) plots
-the cap for plants with 1 to 50 Korean workers against E-9 workers per manufacturing workplace. The caps
+**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** [Figure 2](#fig2) shows,
+in levels, the cap for plants with 5, 10, and 20 Korean workers and E-9 workers per manufacturing workplace. The caps
 rose 2.2 to 3 times; E-9 workers per workplace rose from 4.58 in 2019 to 5.39 in
 2024 (+18 percent). Permits last about three years, so the stock adjusts
 slowly, but a cap that bound for most firms would have produced a much larger response.
@@ -173,7 +173,7 @@ Koreans at small plants shows up as empty jobs, recruiting effort, and lost outp
 
 ![Figure 1. Share of the 2019 legal cap used by EPS firms: survey (772 firms) and the model.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_capuse.png){#fig1 width=6.3in}
 
-![Figure 2. Legal caps for plants with 1–50 Korean workers against E-9 workers per manufacturing workplace, index 2019 = 100. Source: Ministry reply (November 30, 2026).](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_cap_rise.png){#fig2 width=6.3in}
+![Figure 2. Legal cap for plants with 5, 10, and 20 Korean workers (left) and E-9 workers per manufacturing workplace (right), year-end, 2019–2025. Source: Ministry reply (November 30, 2026).](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_cap_rise.png){#fig2 width=6.3in}
 
 ![Figure 3. Manufacturing quota and new permits issued, 2015–2025 (thousands). Labels: issued ÷ quota. Source: Ministry reply.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_quota_fill.png){#fig3 width=6.3in}
 

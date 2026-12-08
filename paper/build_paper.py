@@ -301,8 +301,8 @@ hire more E-9 workers if they could, and firms below half their cap want more al
 ({pct(SB['by_cap_use']['under_half']['want_more'], 0)}) as firms at or above it
 ({pct(SB['by_cap_use']['at_or_above']['want_more'], 0)}). Something other than the cap limits most firms.
 
-**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** Figure 2 plots
-the cap for plants with 1 to 50 Korean workers against E-9 workers per manufacturing workplace. The caps
+**Fact 3. When caps more than doubled in 2023, EPS firms barely grew their E-9 workforce.** Figure 2 shows,
+in levels, the cap for plants with 5, 10, and 20 Korean workers and E-9 workers per manufacturing workplace. The caps
 rose 2.2 to 3 times; E-9 workers per workplace rose from {PER('2019'):.2f} in 2019 to {PER('2024'):.2f} in
 2024 ({pct(PER('2024') / PER('2019') - 1, 0, True)}). Permits last about three years, so the stock adjusts
 slowly, but a cap that bound for most firms would have produced a much larger response.
@@ -327,7 +327,7 @@ Koreans at small plants shows up as empty jobs, recruiting effort, and lost outp
 
 {fig('fig_capuse.png', 'Figure 1. Share of the 2019 legal cap used by EPS firms: survey (772 firms) and the model.')}
 
-{fig('fig_cap_rise.png', 'Figure 2. Legal caps for plants with 1–50 Korean workers against E-9 workers per manufacturing workplace, index 2019 = 100. Source: Ministry reply (November 30, 2026).')}
+{fig('fig_cap_rise.png', 'Figure 2. Legal cap for plants with 5, 10, and 20 Korean workers (left) and E-9 workers per manufacturing workplace (right), year-end, 2019–2025. Source: Ministry reply (November 30, 2026).')}
 
 {fig('fig_quota_fill.png', 'Figure 3. Manufacturing quota and new permits issued, 2015–2025 (thousands). Labels: issued ÷ quota. Source: Ministry reply.')}
 """)
