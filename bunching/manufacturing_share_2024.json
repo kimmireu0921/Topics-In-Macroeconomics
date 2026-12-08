@@ -1,0 +1,8 @@
+{
+ "note": "Manufacturing's share of all establishments and workers, 2024. Used for the restricted-access permit price (Prof. Hur, Dec 8, 2026).",
+ "manufacturing": {"establishments": 509467, "workers": 4147204, "source": "MDIS business census 2024 (전국사업체조사), KSIC section C; bunching/census_targets_2024.json"},
+ "all_industries": {"establishments": 6353673, "workers": 25731105,
+   "source": "Statistics Korea, 2024 전국사업체조사 잠정결과 (released Sep 23, 2025), as reported in https://www.imaeil.com/page/view/2025092309585079862 and https://m.korea.kr/briefing/pressReleaseView.do?newsId=156615729; provisional totals"},
+ "share_establishments": 0.0802,
+ "share_workers": 0.1612
+}

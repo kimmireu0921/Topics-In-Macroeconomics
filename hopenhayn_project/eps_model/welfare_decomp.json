@@ -1,0 +1,20 @@
+{
+ "price_vs_2024": {
+  "consumption": 0.007357602927563347,
+  "korean_wages": -0.007005892838483052,
+  "permit_revenue": 0.014641940517599783,
+  "profits_net_of_fees": -0.00027844475155338315,
+  "wage_change": -0.009354716948283381,
+  "permit_price_over_wage": 0.35567781613003546,
+  "net_output": 0.0066908296302918835
+ },
+ "price_vs_2019": {
+  "consumption": 0.007129907885627439,
+  "korean_wages": -0.006603691739667034,
+  "permit_revenue": 0.01293968820670674,
+  "profits_net_of_fees": 0.0007939114185877337,
+  "wage_change": -0.008792134382874961,
+  "permit_price_over_wage": 0.37558051451079877,
+  "net_output": 0.006595077642225444
+ }
+}
