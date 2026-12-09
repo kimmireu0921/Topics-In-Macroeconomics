@@ -37,6 +37,7 @@ WD = J("hopenhayn_project/eps_model/welfare_decomp.json")["price_vs_2024"]  # wh
 MSH = J("bunching/manufacturing_share_2024.json")
 C19 = J("bunching/census_targets_2019.json")
 BSET = opt("hopenhayn_project/eps_model/baseline_settle.json")
+FT = J("hopenhayn_project/eps_model/fit_trial.json")                   # reweighted fit trial (Dec 9)
 
 P, C, RUNS = R["params"], R["changes"], R["runs"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
@@ -529,7 +530,10 @@ plants use EPS, and how many E-9 workers they employ in both years. With nine pa
 fit is not exact: the model understates the size of EPS firms ({pct(gap_size, 0)}) and the E-9 share of
 their workforce ({pct(gap_share, 0)}), because it has more very small EPS users than the 2019 EPS survey (Appendix G).
 These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss, and " if BSET and abs(BSET['loss'] - loss) < 1e-6 else ""}calibrations started from random
-points end at worse fits (Section 7.3).
+points end at worse fits (Section 7.3). Weighting those two targets four times as heavily lowers the largest gap to
+{pct(FT['max_gap'], 1)} but puts E-9 workers per EPS plant {pct(FT['gaps']['eps_per_user'], 0)} above the data and raises the equal-weight loss
+to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 2)}, so we keep
+the equally weighted calibration.
 
 {table(fit_rows, ["l", "r", "r", "l"])}
 

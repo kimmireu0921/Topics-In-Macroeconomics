@@ -557,6 +557,7 @@ fmt = lambda v, d: pct(v, 1) if d == "p" else f"{v:.{d}f}"
 GAP_SIZE = get(B19, "lpy.workers") / TG["users_size"]["value"] - 1          # largest targeted gaps (Prof. Hur, Dec 8: fit closer to zero)
 GAP_SHARE = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
 _BS = E + "baseline_settle.json"
+FT = json.load(open(E + "fit_trial.json"))                               # reweighted fit trial (Dec 9)
 SETTLED = os.path.exists(_BS) and abs(json.load(open(_BS))["loss"] - json.load(open(E + "v9_best.json"))["loss"]) < 1e-6
 rows = [["Target", "Data", "Model", "Source"]]
 for t in CFG["targets"]:
@@ -569,7 +570,7 @@ FIT_BODY = (row(col(fig("fig_fit.png", 1150, 644, "Model against data for every 
                     box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. The largest gaps are the size of EPS firms "
                         f"({pct(GAP_SIZE, 0)}) and their E-9 share ({pct(GAP_SHARE, 0)}): the model has more very small EPS users than the 2019 survey.<br><br>"
                         "These gaps come from the model, not the search: " + ("searching further from our solution does not lower the loss, and " if SETTLED else "")
-                        + f"fits started from random points end worse.<br><br>Gray: plants aged 0–4, not targeted (slides {PG['dec8-untargeted']} and {PG['dec8-young']}).", 22)))
+                        + f"fits started from random points end worse. Weighting the two gaps 4× shrinks the largest gap to {pct(FT['max_gap'], 0)}, but E-9 workers per EPS plant rise to {pct(FT['gaps']['eps_per_user'], 0, True)}, and the price gain barely moves ({pct(FT['price'], 2, True)}).<br><br>Gray: plants aged 0–4, not targeted (slides {PG['dec8-untargeted']} and {PG['dec8-young']}).", 22)))
             if "fig_fit.png" in BLOB else table(rows, [34, 11, 11, 44], 21))
 write("dec8-fit", f"""{kicker("Calibration")}{h2("The model matches Korean manufacturing")}
 {FIT_BODY}

@@ -343,7 +343,10 @@ plants use EPS, and how many E-9 workers they employ in both years. With nine pa
 fit is not exact: the model understates the size of EPS firms (−17 percent) and the E-9 share of
 their workforce (−11 percent), because it has more very small EPS users than the 2019 EPS survey ([Appendix G](#appG)).
 These gaps come from the model rather than from the search: searching further from our solution until it settles does not lower the loss, and calibrations started from random
-points end at worse fits ([Section 7.3](#sec7-3)).
+points end at worse fits ([Section 7.3](#sec7-3)). Weighting those two targets four times as heavily lowers the largest gap to
+13.5 percent but puts E-9 workers per EPS plant 13 percent above the data and raises the equal-weight loss
+to 0.078; the permit price then raises net output by 0.66 percent and the equal limit changes it by −0.03 percent, so we keep
+the equally weighted calibration.
 
 | Moment | Data | Model | Source |
 |:--------------------------------------|----------:|----------:|:----------------------|
