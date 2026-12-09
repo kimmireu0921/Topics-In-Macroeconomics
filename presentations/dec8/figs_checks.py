@@ -48,7 +48,7 @@ ax.axvspan(-10, 10, color="#d9e0ea", zorder=0)
 y = np.arange(len(rows))
 ax.barh(y, [100 * g for _, g, _ in rows], color=[BLUE if tg else MUTED for _, _, tg in rows], height=0.6)
 for yi, (_, g, _) in zip(y, rows):
-    ax.text(100 * g + (1 if g >= 0 else -1), yi, f"{100 * g:+.0f}%".replace("-", "−"), va="center",
+    ax.text(100 * g + (1 if g >= 0 else -1), yi, ("0%" if round(100 * g) == 0 else f"{100 * g:+.0f}%".replace("-", "−")), va="center",
             ha="left" if g >= 0 else "right", fontsize=15)
 ax.set_yticks(y, [r[0] for r in rows]); ax.axvline(0, color=INK, lw=1)
 lim = max(45, 100 * max(abs(g) for _, g, _ in rows) + 12)

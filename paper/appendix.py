@@ -334,17 +334,32 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
     # ------------------------------------------------------------------------------------------------ F. Robustness
     n_better = sum(R30[k]["loss"] - v["loss"] > 5e-5 for k, v in RC.items()) if RC and R30 else 0
+    # A check counts as settled when recal_v10.json says so, or when the continued search (after the first "ALL DONE"
+    # of the 30-round pass in recal_v10.log) has logged its DONE line.
+    _SET = {k for k, v in (RC or {}).items() if v.get("settled")}
+    if os.path.exists(E + "recal_v10.log"):
+        _lg = open(E + "recal_v10.log").read().split("ALL DONE", 1)
+        _SET |= {k for k in (RC or {}) if len(_lg) > 1 and f"[{k}] DONE" in _lg[1]}
+    ALL_SET = bool(RC) and _SET >= set(RC)
     A(f"""# Appendix F. Robustness Details
 
 ## F.1. How the refits were run
 
 Each alternative is refit from the baseline parameters by the local search of Appendix D. The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. <<refits>> shows the loss at both points and the results at the settled parameters. {n_better} of the
-{len(RC or {})} checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+improvement, or 200 rounds. """ + (f"""<<refits>> shows the loss at both points and the results at the settled parameters. {n_better} of the
+{len(RC or {})} checks improved after the first 30 rounds.""" if ALL_SET else f"""In this draft the continued search had finished for {len(_SET)} of the {len(RC or {})} checks,
+so <<refits>> shows the loss and the results after 30 rounds.""") + """ Small changes in the loss can move the permit-price gain by a tenth of a point or
 more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 """)
-    if RC and R30:
+    if RC and R30 and not ALL_SET:
+        rows = [["Alternative", "Loss, 30 rounds", "Permit price", "Equal limit"],
+                ["Baseline", f"{loss:.3f}", pct(price, 2, True), pct(eq24, 3, True)]]
+        for k in RC:
+            v = R30[k]
+            rows.append([REC_LAB.get(k, k), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)])
+        tab(rows, "Robustness with refitting: fit and results after 30 rounds of the search.", key="refits")
+    elif RC and R30:
         rows = [["Alternative", "Loss, 30 rounds", "Loss, settled", "Permit price", "Equal limit"],
                 ["Baseline", f"{loss:.3f}", f"{loss:.3f}", pct(price, 2, True), pct(eq24, 3, True)]]
         for k, v in RC.items():

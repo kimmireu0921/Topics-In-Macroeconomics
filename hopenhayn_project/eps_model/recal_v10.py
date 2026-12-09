@@ -170,7 +170,7 @@ if __name__ == "__main__":
             if saved:
                 L0 = out[name].get("loss_before_recal", L0)      # keep the loss before any refit
             out[name] = dict(variant={k: val for k, val in v.items()}, loss=L, loss_before_recal=L0, fit=mo,
-                             params={k: p[k] for k in FREE + v.get("free_extra", [])}, **ex)
+                             params={k: p[k] for k in FREE + v.get("free_extra", [])}, settled=bool(saved), **ex)
             say(f"[{name}] DONE loss {L0:.3f} -> {L:.3f} | price {100 * ex['price']:+.3f}% equal {100 * ex['equal']:+.4f}%")
             save(out)
     say("ALL DONE")

@@ -517,7 +517,7 @@ GNAME = dict(share_age_0_4="the share of young plants", users_size="the size of 
              users="plants using EPS", eps_per_user="E-9 workers per EPS plant in 2024", eps_per_user_2019="E-9 workers per EPS plant in 2019")
 FT_NEW = "weighted" in FT                                                   # the v11 trial has run (fit_trial.py 4 share_age_0_4,users_size)
 FT3 = max((k for k in FT["gaps"] if k not in FT.get("weighted", TOP[:2])), key=lambda k: abs(FT["gaps"][k])) if FT_NEW else None
-FT_TEXT = (f"""Weighting the two largest gaps four times as heavily brings them to {pct(FT['gaps'][TOP[0]], 0, True)} and {pct(FT['gaps'][TOP[1]], 0, True)} but moves {GNAME.get(FT3, TLAB.get(FT3, FT3).lower())} to {pct(FT['gaps'][FT3], 0, True)} and raises the equal-weight loss to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 2)}, so we keep the equally weighted calibration.""") if FT_NEW else ""
+FT_TEXT = (f"""Weighting the two largest gaps four times as heavily brings them to {pct(FT['gaps'][TOP[0]], 0, True)} and {pct(FT['gaps'][TOP[1]], 0, True)} but moves {GNAME.get(FT3, TLAB.get(FT3, FT3).lower())} to {pct(FT['gaps'][FT3], 0, True)} and raises the equal-weight loss to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 3)}, so we keep the equally weighted calibration.""") if FT_NEW else ""
 
 A(f"""# 5. Calibration
 
@@ -717,7 +717,7 @@ if ID and "jacobian" in ID:
     g = ID.get("grid")
     grid_text = (f" On a finer productivity grid ({g[1]['grid'].get('nx')} Pareto and {g[1]['grid'].get('nz')} Tauchen nodes) "
                  f"the permit-price gain is {pct(g[1]['price'], 2)} instead of {pct(g[0]['price'], 2)}, and the equal limit "
-                 f"{pct(g[1]['equal'], 3)} instead of {pct(g[0]['equal'], 3)}: the baseline grid slightly understates the "
+                 f"{pct(g[1]['equal'], 3)} instead of {pct(g[0]['equal'], 3)}: the baseline grid slightly {'understates' if g[1]['price'] > g[0]['price'] else 'overstates'} the "
                  f"access gain, and the equal-limit effect is within numerical error of zero." if g else "")
 else:
     ident_text, grid_text = TODO("ident_v10.json"), ""
