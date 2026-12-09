@@ -1,0 +1,44 @@
+12-08 15:21 baseline loss 0.0604
+12-08 15:21 [Y_z0_same_broad] start loss 0.0807
+12-08 15:22 [Y_z0_same_broad] round 0 (step 0.100): loss 0.0740
+12-08 15:30 [Y_z0_same_broad] round 9 (step 0.050): loss 0.0725
+12-08 15:33 [Y_z0_same_broad] round 13 (step 0.050): loss 0.0678
+12-08 15:38 [Y_z0_same_broad] round 18 (step 0.050): loss 0.0675
+12-08 15:53 [Y_z0_same_broad] round 33 (step 0.015): loss 0.0662
+12-08 16:08 [Y_z0_same_broad] round 49 (step 0.015): loss 0.0659
+12-08 16:28 [Y_z0_same_broad] round 71 (step 0.015): loss 0.0651
+12-08 16:34 [Y_z0_same_broad] round 78 (step 0.015): loss 0.0643
+12-08 17:13 [Y_z0_same_broad] round 125 (step 0.015): loss 0.0643
+12-08 17:21 [Y_z0_same_broad] round 135 (step 0.015): loss 0.0637
+12-08 17:22 [Y_z0_same_broad] round 136 (step 0.015): loss 0.0637
+12-08 17:34 [Y_z0_same] start loss 0.0637
+12-08 17:50 [Y_z0_same] settled after 20 rounds
+12-08 17:51 [Y_z0_same] DONE loss 0.0807 -> 0.0637 (baseline 0.0604) | z0 0.235 | price +0.826% equal -0.0066%
+12-08 17:52 [Y_z0_age_broad] start loss 0.4662
+12-08 17:53 [Y_z0_age_broad] round 0 (step 0.100): loss 0.3822
+12-08 17:53 [Y_z0_age_broad] round 1 (step 0.100): loss 0.3652
+12-08 17:54 [Y_z0_age_broad] round 2 (step 0.100): loss 0.3454
+12-08 17:57 [Y_z0_age_broad] round 5 (step 0.100): loss 0.3346
+12-08 17:59 [Y_z0_age_broad] round 8 (step 0.100): loss 0.3046
+12-08 18:00 [Y_z0_age_broad] round 9 (step 0.100): loss 0.2371
+12-08 18:05 [Y_z0_age_broad] round 15 (step 0.050): loss 0.2259
+12-08 18:06 [Y_z0_age_broad] round 16 (step 0.050): loss 0.2225
+12-08 18:08 [Y_z0_age_broad] round 19 (step 0.050): loss 0.2092
+12-08 18:10 [Y_z0_age_broad] round 21 (step 0.050): loss 0.2022
+12-08 18:14 [Y_z0_age_broad] round 26 (step 0.050): loss 0.1982
+12-08 18:16 [Y_z0_age_broad] round 28 (step 0.050): loss 0.1894
+12-08 18:20 [Y_z0_age_broad] round 33 (step 0.050): loss 0.1855
+12-08 18:23 [Y_z0_age_broad] round 37 (step 0.050): loss 0.1834
+12-08 18:28 [Y_z0_age_broad] round 43 (step 0.025): loss 0.1786
+12-08 18:34 [Y_z0_age_broad] round 50 (step 0.015): loss 0.1786
+12-08 18:37 [Y_z0_age_broad] round 54 (step 0.015): loss 0.1781
+12-08 18:38 [Y_z0_age_broad] round 55 (step 0.015): loss 0.1755
+12-08 18:39 [Y_z0_age_broad] round 56 (step 0.015): loss 0.1740
+12-08 18:51 [Y_z0_age_broad] round 72 (step 0.015): loss 0.1729
+12-08 19:07 [Y_z0_age_broad] round 91 (step 0.015): loss 0.1726
+12-08 19:11 [Y_z0_age_broad] round 96 (step 0.015): loss 0.1725
+12-08 19:14 [Y_z0_age_broad] round 100 (step 0.015): loss 0.1721
+12-08 19:54 [Y_z0_age] start loss 0.1721
+12-08 20:10 [Y_z0_age] settled after 20 rounds
+12-08 20:11 [Y_z0_age] DONE loss 0.4662 -> 0.1721 (baseline 0.0604) | z0 1.281 | price +0.993% equal +0.0208%
+12-08 20:11 ALL DONE

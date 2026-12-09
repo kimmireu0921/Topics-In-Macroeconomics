@@ -20,8 +20,9 @@ from run_v8 import build, lpy_design, BOUNDS, NAMES as NAMES8
 
 # alpha (returns to scale) and rho_s (persistence of the transitory productivity shock) were fixed inside the
 # model builder up to v9; from v10 they are set in targets_v9.json like every other parameter.
-NAMES = list(NAMES8) + ["alpha", "rho_s"]
-BOUNDS = dict(BOUNDS, alpha=(0.5, 0.9), rho_s=(0.3, 0.99))
+NAMES = list(NAMES8) + ["alpha", "rho_s", "z0"]
+# z0 (v11, Dec 9): mean of the entrants' log z in stationary s.d.; free, pinned by the census age moments
+BOUNDS = dict(BOUNDS, alpha=(0.5, 0.9), rho_s=(0.3, 0.99), z0=(-3.0, 2.0))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "targets_v9.json")))

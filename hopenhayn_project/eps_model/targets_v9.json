@@ -47,19 +47,20 @@
    "moment": "share_age_0_4",
    "caps": 2024,
    "value": 0.265,
-   "weight": 0,
+   "weight": 1,
    "status": "sourced",
    "source": "MDIS business census 2024, manufacturing: plants founded 2020-2024 / plants with a founding year (440,821 of 509,467; bunching/census_age.py, census_age.json). 2019 census: 0.345.",
-   "note": "Untargeted check from Dec 1, 2026. Targeted in a v10 trial, the model reached only 0.156 (loss 0.298 against 0.059) and gave up fit on cap use and the EPS share: in a Hopenhayn model without growth with age, exit concentrates right after entry. Reported as a check and a limitation; the targeted fit is robustness variant R_age_target."
+   "note": "Targeted from the v11 baseline (Dec 9, 2026), with the entrants' productivity shift z0 free (Prof. Hur, Dec 8: young plants). Before: untargeted check; the v10 baseline gave 0.107 (-60%). Earlier v10 trial with rho_s free instead of z0: 0.156 (R_age_target, dropped)."
   },
   {
    "name": "rel_size_age_0_4",
    "moment": "rel_size_age_0_4",
    "caps": 2024,
    "value": 0.601,
-   "weight": 0,
-   "status": "check",
-   "source": "MDIS business census 2024: average size of plants aged 0-4 / average size of all plants with a founding year (bunching/census_age.json). 2019 census: 0.637."
+   "weight": 1,
+   "status": "sourced",
+   "source": "MDIS business census 2024: average size of plants aged 0-4 / average size of all plants with a founding year (bunching/census_age.json). 2019 census: 0.637.",
+   "note": "Targeted from the v11 baseline (Dec 9, 2026) together with share_age_0_4; the v10 baseline gave 0.368 (-39%)."
   },
   {
    "name": "users",
@@ -281,7 +282,7 @@
   "rho_s": {
    "value": 0.8975,
    "status": "set",
-   "source": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values, and R_age_target fits it to the census age distribution (0.97)."
+   "source": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values."
   }
  },
  "free": [
@@ -293,7 +294,8 @@
   "cfB",
   "shB",
   "sigma_s",
-  "ce"
+  "ce",
+  "z0"
  ],
  "_todo_external": "Done Nov 25: rho, xi, delta, gamma set externally (sources above); cm kept free (see q21_cost_lower_bound). Free: cm, psi, lamA, cfA, lamB, cfB, shB, sigma_s, ce.",
  "q21_cost_lower_bound": {
@@ -306,5 +308,6 @@
   "source": "180,335 E-9 workers in manufacturing at the end of 2019 (고용노동부 정보공개 회신 2026-11-30 (data_requests/ministry_response_2026-11-30.json), 붙임4) / 4,077,317 manufacturing workers (MDIS business census 2019, bunching/census_targets.py 2019)",
   "status": "ministry"
  },
- "_rho_s_note": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values, and R_age_target fits it to the census age distribution (0.97)."
+ "_rho_s_note": "Held at the value of our first Hopenhayn calibration of Korean manufacturing (v2, size distribution). No Korean plant-level estimate exists and published estimates range widely; robustness variants R_rho_s_0.80 and R_rho_s_0.95 refit the model at other values, and R_age_target fits it to the census age distribution (0.97).",
+ "_v11": "Dec 9, 2026: v11 baseline. z0 (mean of entrants' log z, in stationary s.d.) added as a free parameter and the two census age moments targeted: 10 free parameters, 12 targets. Start: young_v11.json Y_z0_age (settled). The v10 baseline (z0 = 0, 10 targets) is kept as v9_best_noage.json and its outputs as *_noage.json."
 }

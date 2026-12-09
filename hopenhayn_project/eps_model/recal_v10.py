@@ -45,8 +45,7 @@ VARIANTS = {
     # persistence of the transitory shock, held at 0.8975 in the baseline, refit at other values
     "R_rho_s_0.80": dict(params=dict(rho_s=0.80)),
     "R_rho_s_0.95": dict(params=dict(rho_s=0.95)),
-    # the census age distribution as an extra target, persistence free: the v10 multistart fit (loss 0.298), not refit here
-    "R_age_target": dict(add=["share_age_0_4"], free_extra=["rho_s"], start_file="v10_agetarget_best.json", rounds=0),
+    # (R_age_target, the age share targeted with rho_s free, is dropped: from v11 the age moments are baseline targets)
 }
 
 

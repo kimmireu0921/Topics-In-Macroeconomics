@@ -35,9 +35,25 @@ BOUNDS = dict(BOUNDS, shB=(0.05, 0.9), eta=(0.05, 0.98))
 def build(p, M_=M, cap=cap_2024, e0=None, **grid):
     types = [dict(lam=p["lamA"], cf=p["cfA"], share=1 - p["shB"]),
              dict(lam=p["lamB"], cf=p["cfB"], share=p["shB"])]
-    return EPSModelV8(types, e0=e0, eta=p.get("eta", 1.0), N=N, M=M_, rho=p["rho"], cm=p["cm"], psi=p["psi"], xi=p["xi"],
-                      sig_e=SIG_E, cap=cap, alpha=p.get("alpha", FIRM["alpha"]), rho_s=p.get("rho_s", FIRM["rho_s"]),
-                      sigma_s=p["sigma_s"], gamma=p["gamma"], ce=p["ce"], delta=p["delta"], **grid)
+    mod = EPSModelV8(types, e0=e0, eta=p.get("eta", 1.0), N=N, M=M_, rho=p["rho"], cm=p["cm"], psi=p["psi"], xi=p["xi"],
+                     sig_e=SIG_E, cap=cap, alpha=p.get("alpha", FIRM["alpha"]), rho_s=p.get("rho_s", FIRM["rho_s"]),
+                     sigma_s=p["sigma_s"], gamma=p["gamma"], ce=p["ce"], delta=p["delta"], **grid)
+    z0 = p.get("z0") or 0.0
+    if z0:
+        # v11 baseline (Dec 9, 2026): entrants draw log z from a normal with the stationary s.d. and mean z0 * s.d.,
+        # on the same Tauchen nodes; x (permanent, Pareto) is drawn as before. z0 is pinned by the census age moments.
+        from scipy.stats import norm
+        from eps_model import tauchen
+        nz = grid.get("nz", 11)
+        rho_s = p.get("rho_s", FIRM["rho_s"])
+        z, _ = tauchen(rho_s, p["sigma_s"], nz)
+        y = np.log(z)
+        sd = p["sigma_s"] / np.sqrt(1 - rho_s ** 2)
+        mid = np.concatenate([[-np.inf], (y[1:] + y[:-1]) / 2, [np.inf]])
+        pz = np.diff(norm.cdf((mid - z0 * sd) / sd))
+        px = mod.nu.reshape(len(mod.nu) // nz, nz).sum(1)
+        mod.nu = np.kron(px, pz / pz.sum())
+    return mod
 
 
 def flat(out, key):
