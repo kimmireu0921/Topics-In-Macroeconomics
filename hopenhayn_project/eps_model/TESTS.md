@@ -2,26 +2,27 @@
 
 Every assumption and open question in the project, with the test we ran and what it showed. Model tests change one thing, keep the other calibrated parameters (`v9_best.json`), and re-solve the economy; the eligible share, the permit price and the equal limit still clear the quota. Built by `tests_v9.py` (model) and `tests_data.py` (survey and public data); this file is written by `tests_report.py`.
 
-**Columns.** *Fit loss*: the calibration loss on the 10 targets (baseline below). *Permit price* and *Equal limit*: change in net output against today under the 2024 caps. *Users at 2024 cap*: share of EPS users at or above their cap. *Closure slope*: Lee–Peri–Yang design (data 0.152).
+**Columns.** *Fit loss*: the calibration loss on the 12 targets (baseline below). *Permit price* and *Equal limit*: change in net output against today under the 2024 caps. *Users at 2024 cap*: share of EPS users at or above their cap. *Closure slope*: Lee–Peri–Yang design (data 0.152).
 
 ## Baseline
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| v9 as calibrated | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
+| v9 as calibrated | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
 
 | Target | Data | Model |
 |---|---|---|
-| Average plant size | 8.14 | 8.40 |
-| Plants with 1-4 workers | 71.3% | 65.8% |
-| Plants with 50+ workers | 2.1% | 2.0% |
-| Exit rate | 6.6% | 6.7% |
-| Plants using EPS | 7.9% | 7.8% |
-| EPS share at EPS firms | 36.9% | 32.9% |
-| Workers at EPS firms | 20.78 | 17.28 |
-| Share of the cap used (2019) | 62.4% | 58.4% |
-| E-9 workers per EPS plant (2019) | 4.58 | 4.92 |
-| E-9 workers per EPS plant (2024) | 5.39 | 5.66 |
+| Average plant size | 8.14 | 8.14 |
+| Plants with 1-4 workers | 71.3% | 72.8% |
+| Plants with 50+ workers | 2.1% | 2.2% |
+| Exit rate | 6.6% | 7.4% |
+| Plants aged 0-4 years | 26.5% | 19.2% |
+| Plants using EPS | 7.9% | 7.3% |
+| EPS share at EPS firms | 36.9% | 32.6% |
+| Workers at EPS firms | 20.78 | 17.56 |
+| Share of the cap used (2019) | 62.4% | 53.8% |
+| E-9 workers per EPS plant (2019) | 4.58 | 4.75 |
+| E-9 workers per EPS plant (2024) | 5.39 | 5.88 |
 
 ## A1. Eligibility is permanent
 
@@ -29,9 +30,9 @@ Real permits last three years, so access can be lost and regained. We let each p
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| Redrawn, 3-year permits | 0.064 | +0.68% | -0.067% | 1.2% | 0.000 |
-| Redrawn every year | 0.064 | +0.68% | -0.067% | 1.2% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| Redrawn, 3-year permits | 0.196 | +0.90% | +0.020% | 2.0% | 0.009 |
+| Redrawn every year | 0.195 | +0.90% | +0.021% | 2.0% | 0.000 |
 
 **Verdict.** Holds (v10). Redrawing eligibility raises the permit-price gain slightly, from +0.67% to +0.68%, and moves the equal limit from −0.064% to −0.067%; the fit barely changes (loss 0.060 to 0.064). Three-year and one-year redraws give the same numbers: EPS users rarely exit, so even slow redrawing fully mixes eligibility across plants.
 
@@ -41,9 +42,9 @@ Survey Q14: EPS productivity is 74, 87 and 96 (Korean = 100) under one year, 1�
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| Productivity 0.856 | 0.094 | +0.38% | -0.019% | 2.0% | -0.000 |
-| Productivity 0.737 | 0.182 | +0.09% | +0.000% | 0.0% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| Productivity 0.856 | 0.217 | +0.57% | +0.008% | 2.3% | 0.000 |
+| Productivity 0.737 | 0.477 | +0.27% | +0.000% | 0.0% | 0.000 |
 
 **Verdict.** The size result holds; the size of the price gain does not survive low productivity (v10). With EPS workers 86% as productive and their full cost (0.96 of a Korean wage, so 1.12 per unit of work), the equal limit changes output by −0.02% and the price gain falls to +0.38%. At 74% productivity (1.30 per unit of work) the eligible share has to rise to 46% to employ the E-9 workforce, no plant is at its 2024 cap (13% are at the lower 2019 cap), the equal limit changes nothing, and the price gain is only +0.09%. These rows keep the other parameters at baseline (loss 0.094 and 0.182); refit to the same targets (recal_v10.json, R_productivity_mid and R_productivity_low) the gain is +0.45% and +0.24%. The price result therefore needs EPS workers to be close to Korean workers in output per won; survey Q14 puts them at 87–96% of a Korean worker after the first year.
 
@@ -53,8 +54,8 @@ Korean and EPS manual workers combine as l = (k^η + m^η)^(1/η). η = 0.95 is 
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| η = 0.95 | 0.061 | +0.68% | -0.033% | 1.7% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| η = 0.95 | 0.172 | +0.97% | +0.010% | 2.0% | 0.006 |
 
 **Verdict.** Holds (v10). With η = 0.95 the fit is almost unchanged (loss 0.061), the equal limit changes output by −0.03% and the price gain is +0.68%.
 
@@ -64,10 +65,10 @@ Actual caps are about 1.2 times the base schedule once industry and regional upl
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| Caps × 1.2 (uplifts) | 0.106 | +0.72% | -0.022% | 0.7% | 0.000 |
-| Caps × 0.5 | 0.379 | +0.70% | +0.044% | 3.8% | 0.000 |
-| Caps × 0.25 | 1.113 | +0.58% | +0.040% | 5.7% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| Caps × 1.2 (uplifts) | 0.232 | +0.99% | -0.011% | 1.3% | 0.006 |
+| Caps × 0.5 | 0.352 | +0.81% | +0.000% | 5.3% | 0.011 |
+| Caps × 0.25 | 1.157 | +0.54% | -0.025% | 7.5% | 0.076 |
 
 **Verdict.** Holds (v10). Counting the industry and regional uplifts (caps × 1.2) leaves 0.7% of users at their 2024 cap; the equal limit changes output by −0.02%. Halving every cap puts 3.8% of users at their 2024 cap and the equal limit changes output by +0.04%; caps at a quarter put 5.7% at the 2024 cap and 64% at the 2019 cap, and the equal limit changes output by +0.04%. Caps that tight are ruled out by the data (fit loss 1.11; the survey has 7% of EPS firms exactly at the 2019 cap), and even then the size link does not matter. The price gain stays between +0.58% and +0.72%.
 
@@ -77,9 +78,9 @@ More EPS workers mean caps bind more often.
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| E-9 workforce × 0.5 | 0.322 | +0.29% | -0.011% | 1.0% | 0.000 |
-| E-9 workforce × 2 | 0.991 | +0.85% | -0.080% | 1.1% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| E-9 workforce × 0.5 | 0.460 | +0.57% | +0.007% | 1.8% | 0.003 |
+| E-9 workforce × 2 | 0.700 | +1.25% | -0.009% | 1.8% | 0.034 |
 
 **Verdict.** Holds (v10). Halving the E-9 workforce: equal limit −0.01%, price +0.29%. Doubling it: equal limit −0.08% (the largest size effect among these tests), price +0.85%. More EPS workers make caps bind slightly more often but never enough for the size link to matter.
 
@@ -89,40 +90,16 @@ One at a time, the alternative value named, others fixed (not recalibrated).
 
 | Variant | Fit loss | Permit price | Equal limit | Users at 2024 cap | Closure slope |
 |---|---|---|---|---|---|
-| Baseline | 0.060 | +0.67% | -0.064% | 1.1% | 0.000 |
-| ξ = 0.22 (survey, firms weighted equally) | 0.097 | +2.08% | -0.014% | 1.5% | 0.003 |
-| σ = 1.4 (ρ = 0.286) | 0.213 | +0.85% | -0.031% | 0.9% | 0.003 |
-| σ = 2.0 (ρ = 0.5) | 0.704 | +0.38% | +0.043% | 2.8% | 0.000 |
-| δ = 0.3% (2023 exit rate, 50+) | 0.283 | +0.82% | -0.021% | 1.1% | 0.000 |
-| γ from the census CCDF slope (ζ = 1.56) | 0.166 | +0.75% | -0.008% | 1.2% | 0.000 |
-| ψ × 0.8 (smaller extra cost of Korean manual workers) | 0.109 | +0.49% | -0.059% | 1.3% | -0.000 |
-| ψ × 1.2 (larger extra cost) | 0.073 | +0.97% | -0.027% | 1.7% | 0.000 |
+| Baseline | 0.172 | +0.99% | +0.021% | 1.7% | 0.006 |
+| ξ = 0.22 (survey, firms weighted equally) | 0.240 | +2.46% | -0.026% | 1.9% | 0.012 |
+| σ = 1.4 (ρ = 0.286) | 0.330 | +1.25% | +0.003% | 1.4% | 0.004 |
+| σ = 2.0 (ρ = 0.5) | 0.650 | +0.47% | +0.027% | 2.3% | 0.000 |
+| δ = 0.3% (2023 exit rate, 50+) | 0.499 | +0.92% | -0.001% | 1.9% | 0.019 |
+| γ from the census CCDF slope (ζ = 1.56) | 0.240 | +0.98% | -0.007% | 1.6% | 0.043 |
+| ψ × 0.8 (smaller extra cost of Korean manual workers) | 0.186 | +0.76% | +0.008% | 1.9% | 0.000 |
+| ψ × 1.2 (larger extra cost) | 0.178 | +1.24% | +0.014% | 1.8% | 0.002 |
 
 **Verdict.** Superseded by the refitted checks (section R): these rows change one parameter without refitting, so several fit badly (σ = 2.0: loss 0.70; δ = 0.3%: 0.28). The size result holds in every row (equal limit within 0.06% of today). The price gain is positive throughout: +0.38% (σ = 2.0) to +2.08% (ξ = 0.22), and +0.49% to +0.97% for ψ ± 20%.
-
-## R. Robustness with refitting
-
-Each row changes one outside parameter, target set or assumption and refits all free parameters to the same targets (`recal_v10.py`), so the result reflects the change rather than a worse fit. These rows supersede section S.
-
-| Check | Fit loss (before refit) | Fit loss | Equal limit | Permit price | Users at 2024 cap |
-|---|---|---|---|---|---|
-| Baseline | | 0.060 | -0.064% | +0.67% | 1.1% |
-| ξ = 0.22 | 0.097 | 0.084 | -0.019% | +2.29% | 1.4% |
-| σ = 1.4 | 0.213 | 0.064 | -0.050% | +0.80% | 1.1% |
-| σ = 2.0 | 0.704 | 0.066 | -0.013% | +0.52% | 1.4% |
-| δ = 0.3% | 0.283 | 0.060 | -0.035% | +0.77% | 1.1% |
-| γ from the census CCDF slope | 0.166 | 0.070 | +0.000% | +0.53% | 1.1% |
-| E-9 workers 86% as productive, full cost | 0.094 | 0.071 | -0.015% | +0.44% | 2.2% |
-| E-9 workers 74% as productive, full cost | 0.182 | 0.144 | +0.000% | +0.24% | 0.0% |
-| σ_ε = 0.05 | 0.061 | 0.061 | -0.053% | +0.77% | 1.1% |
-| α = 0.62 | 0.396 | 0.075 | +0.000% | +0.57% | 1.3% |
-| α = 0.72 | 1.298 | 0.065 | +0.007% | +1.11% | 1.4% |
-| Without the two Ministry targets | 0.053 | 0.037 | +0.004% | +0.68% | 1.7% |
-| ρ_s = 0.80 | 0.077 | 0.071 | +0.003% | +0.78% | 1.3% |
-| ρ_s = 0.95 | 0.210 | 0.066 | +0.002% | +0.86% | 1.4% |
-| Age share 0-4 targeted, ρ_s free | 0.298 | 0.298 | -0.017% | +0.66% | 1.7% |
-
-**Verdict.** The size result holds after refitting (v10, each search run until it settles): across 14 alternatives, each refit to the same targets, the equal limit never moves net output by more than 0.053% (0.064% in the baseline). The price gain, with the E-9 market cleared exactly, is positive in every one, from +0.24% (E-9 workers 74% as productive) to +2.29% (ξ = 0.22); returns to scale 0.72 give +1.11%. Without the two Ministry targets the model fits its remaining targets better (loss 0.037) and gives +0.68%, so the Ministry targets do not drive the result. Two alternatives fit clearly worse than the baseline: 74% productivity (0.144) and the age-targeted fit (0.298).
 
 ## A6. The fixed cost of using EPS, and why no plant uses under 30% of its cap
 
@@ -130,10 +107,10 @@ Share of EPS users by share of the 2019 cap used (survey: 21% below 30%, 11% abo
 
 | Variant | Fit loss | Below 30% | 100% | Above 100% | Workers at EPS firms |
 |---|---|---|---|---|---|
-| Baseline c_m | 0.060 | 0.0% | 8.9% | 0.0% | 17.3 |
-| c_m × 0.5 | 0.338 | 25.0% | 6.3% | 0.0% | 13.3 |
-| c_m × 0.25 | 0.692 | 34.3% | 5.0% | 0.0% | 11.4 |
-| c_m = survey money cost only | 2.191 | 52.9% | 3.4% | 0.0% | 9.8 |
+| Baseline c_m | 0.172 | 19.6% | 10.1% | 0.0% | 17.6 |
+| c_m × 0.5 | 0.367 | 37.0% | 7.6% | 0.0% | 13.8 |
+| c_m × 0.25 | 0.557 | 42.5% | 6.7% | 0.0% | 12.7 |
+| c_m = survey money cost only | 2.419 | 64.8% | 4.0% | 0.0% | 10.4 |
 
 **Verdict.** The calibrated fixed cost trades off two targets (v10). Lowering it produces the survey's firms far below their cap (c_m × 0.5: 25% of users below 30% of the cap, survey 21%) but EPS firms become too small (13.3 workers against 20.8 in the data; loss 0.34). The survey's money cost alone, a lower bound on the true cost, gives 53% below 30% and 9.8 workers (loss 2.19). No single fixed cost fits both, so the model keeps the size target and misses the left tail, as stated in the limitations. No variant produces firms above 100% of their base cap because the uplifts are not in the model; D8 shows they explain most of the survey's above-cap firms. These rows report cap use only, not the experiments.
 
@@ -143,10 +120,10 @@ Share of each group in the one-worker bin just at each cap step (the bin a plant
 
 | Count | 5 | 10 | 30 | 50 | 100 | 150 | 200 |
 |---|---|---|---|---|---|---|---|
-| Korean workers, EPS users | 0.00% | 0.00% | 0.00% | 0.00% | 0.40% | 0.27% | 0.19% |
-| Korean workers, all plants | 3.07% | 1.39% | 0.00% | 0.00% | 0.03% | 0.02% | 0.01% |
-| Total workers, EPS users | 18.92% | 0.00% | 4.47% | 0.00% | 0.00% | 0.00% | 0.27% |
-| Total workers, all plants | 4.54% | 1.39% | 0.35% | 0.00% | 0.00% | 0.00% | 0.02% |
+| Korean workers, EPS users | 4.30% | 1.02% | 0.67% | 0.34% | 0.65% | 0.42% | 0.19% |
+| Korean workers, all plants | 1.23% | 0.75% | 0.08% | 0.05% | 0.05% | 0.04% | 0.01% |
+| Total workers, EPS users | 12.93% | 4.56% | 0.39% | 0.02% | 0.00% | 0.00% | 0.42% |
+| Total workers, all plants | 1.86% | 1.01% | 0.06% | 0.03% | 0.00% | 0.01% | 0.03% |
 
 **Verdict.** No bunching at the legal steps in the model, as in the census (v10). Counting Korean workers, the count the law uses, no EPS user sits at the 5, 10, 30 or 50 step, and 0.4% sit at 100. Counting total workers, as the census does, 19% of EPS users are in the 5–6 bin; this is not bunching but the smallest EPS user on the model's discrete productivity grid, whose Korean count is below the step. Across all plants the 5–6 bin holds less mass than its neighbors (ratio 0.70). The absence of bunching follows from caps rarely binding: few plants gain from crossing a step. The census shows no excess at any step either.
 

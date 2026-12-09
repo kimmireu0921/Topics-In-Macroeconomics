@@ -36,10 +36,10 @@ calibration is kept as `*_noage.json` and is used in Section 7.1 and Table 8.
 | 2. Calibration | `python3 calibrate_v9.py calib 40 120` (without the age targets), then `python3 young_v11.py Y_z0_age` | `v9_best_noage.json`, then `v9_best.json` (Table 4) | about 3 hours, then about 5 hours |
 | 3. Fit check | `python3 calibrate_v9.py check` | Table 5 | 1 minute |
 | 4. Experiments | `python3 results_v9.py` | `results_v9.json` (Section 6, Table 6) | 6 minutes |
-| 5. Identification and grid check | `python3 ident_v10.py jacobian`, `python3 ident_v10.py grid` | `ident_v10.json` (Section 7.3) | 15 minutes |
+| 5. Identification and grid check | `python3 ident_v10.py jacobian`, `python3 ident_v10.py grid`, `python3 ident_steps.py` | `ident_v10.json`, `ident_steps.json` (Section 7.3) | 50 minutes |
 | 6. Robustness with refitting | `python3 recal_v10.py`, then `RESUME=1 python3 recal_v10.py` to continue each check until it settles | `recal_v10.json` (Table 8) | 6 hours for 30 rounds each; longer to settle |
 | 7. Alternative model assumptions | `python3 tests_v9.py`, then `python3 tests_report.py` | `tests_v9.json`, `TESTS.md` (Table 9) | 8 minutes |
-| 7b. After the Dec 8 talk | `python3 access_price.py 0.0802 0.1 0.15 0.1612` (permit price with restricted access), `python3 welfare_decomp.py` (where the consumption gain comes from), `python3 young_scan.py` (entrants' productivity shift at the earlier parameters), `python3 baseline_settle.py` (the search continued until it settles), `python3 fit_trial.py 4 share_age_0_4,users_size` (refit with the two largest gaps weighted 4×) | `access_price.json` (Table 7), `welfare_decomp.json` (Section 6.2), `young_scan.json` (Section 7.1), `baseline_settle.json`, `fit_trial.json` (Section 5) | 2 minutes; 5 minutes; 2 minutes; about 5 hours; about 2 hours |
+| 7b. After the Dec 8 talk | `python3 access_price.py 0.0802 0.1 0.15 0.1612` (permit price with restricted access), `python3 welfare_decomp.py` (where the consumption gain comes from), `python3 young_scan.py` (entrants' productivity shift at the earlier parameters), `python3 baseline_settle.py` (the search continued until it settles), `python3 fit_trial.py 4 share_age_0_4,users_size` (refit with the two largest gaps weighted 4×) | `access_price.json` (Table 7), `welfare_decomp.json` (Section 6.2), `young_scan.json` (Section 7.1), `baseline_settle.json`, `fit_trial.json` (Section 5) | 2 minutes; 5 minutes; 2 minutes; about 30 minutes; about 1 hour |
 | 8. Figures | from `presentations/dec8/`: `figs_v9.py`, `figs_data.py`, `figs_checks.py` | Figures 1–6 and A1, the fit and robustness charts | 1 minute |
 | 9. Paper | `python3 paper/build_paper.py` | `paper/EPS_paper.md`, `paper/EPS_paper.docx` | 10 seconds |
 | 10. Slides | from `presentations/dec8/`: `python3 build.py <deck folder> 76` (the Dec 8 talk in the semester deck); `FINAL=1 python3 build.py <deck folder> 1` (the final presentation: the talk plus the changes after it); `FINAL=1 python3 fit_fonts.py <scratch folder>` sizes the final deck's text | slide files under `<deck folder>/project/slides/` | 10 seconds; 3 minutes to size |
@@ -59,7 +59,7 @@ calibration is kept as `*_noage.json` and is used in Section 7.1 and Table 8.
 | Table 8 (refitted robustness), young plants in Section 7.1 | `recal_v10.json`, `results_v9_noage.json`, `young_scan.json`, `young_v11.json` |
 | Table 9 (model assumptions) | `tests_v9.json` |
 | Section 2 (eligibility rules) | `data_requests/eps_rules_sources.md` |
-| Section 7.3 (identification, finer grid) | `ident_v10.json` |
+| Section 7.3 (identification, step sizes, finer grid) | `ident_v10.json`, `ident_steps.json` |
 
 Model documentation: `hopenhayn_project/eps_model/NOTES.md` (equations and code), `TARGETS.md` (each target and its
 source), `TESTS.md` (every check and its verdict). `PROJECT_LOG.md` records each decision and when it was made.

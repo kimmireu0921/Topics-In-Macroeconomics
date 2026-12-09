@@ -9,8 +9,8 @@ abstract: |
   and new administrative data, we find that most EPS firms are far below their cap and that a 2023
   reform that more than doubled the caps barely changed foreign employment per workplace. We build a
   Hopenhayn (1992) model with the EPS rules and calibrate it to these facts. Removing the link between
-  the cap and plant size changes manufacturing net output by −0.06 percent; giving access to any plant
-  willing to pay a permit price, with the same number of foreign workers, raises it by 0.67 percent, and
+  the cap and plant size changes manufacturing net output by 0.02 percent; giving access to any plant
+  willing to pay a permit price, with the same number of foreign workers, raises it by 0.99 percent, and
   almost all of that gain comes from wider access rather than from the price itself. Who can use the
   EPS matters far more than how the cap depends on size.
 
@@ -52,12 +52,12 @@ survey, Lee, Peri, and Yang (2026), and the Ministry data, and we use it to comp
 the number of Korean and foreign workers fixed and change only the allocation rule.
 
 Removing the link between the cap and plant size, by giving every eligible plant the same limit, changes
-net output by −0.06 percent. Reshaping the cap schedule in either direction moves net output by at
-most 0.18 percent. In contrast, letting any plant hire E-9 workers at a
-market-clearing permit price raises net output by 0.67 percent and Korean households'
-consumption by 0.74 percent. Workers move from large plants, which find Korean workers
+net output by 0.02 percent. Reshaping the cap schedule in either direction moves net output by at
+most 0.15 percent. In contrast, letting any plant hire E-9 workers at a
+market-clearing permit price raises net output by 0.99 percent and Korean households'
+consumption by 1.08 percent. Workers move from large plants, which find Korean workers
 easily, to mid-sized plants, where Korean manual workers are scarcest. The gain comes from access, not from the
-price: a price for today's eligible plants alone changes net output by only +0.03 percent.
+price: a price for today's eligible plants alone changes net output by only +0.09 percent.
 The model is one of manufacturing, and all percentages are percent of manufacturing output. For comparison, 25 percent more
 E-9 workers under today's rules would raise net output by 1.6 percent, but only if more plants
 could use them, since the quota is no longer full.
@@ -65,7 +65,7 @@ could use them, since the quota is no longer full.
 The size of the access gain rests on two inputs: the extra cost of hiring Korean manual workers, which we
 treat as a real cost because small plants report unfilled jobs rather than higher pay, and the productivity
 of E-9 workers relative to Koreans. The finding that the size link barely matters holds in every
-alternative we consider; the size of the access gain should be read as a range, from 0.24 percent to 2.29 percent across our refitted alternatives.
+alternative we consider; the size of the access gain should be read as a range.
 
 Our work is closest to Lee, Peri, and Yang (2026), who use the 2020–21 stop in E-9 inflows to show that
 firms more reliant on EPS workers were more likely to exit, and to Dong, Lee, and Yang (2024), who find that
@@ -196,11 +196,15 @@ workers and 0 if not, with $\Pr(\iota = 1) = e$. Productivity is $s = x z$, wher
 
 $$\log z' = \rho_s \log z + \sigma_s \varepsilon', \qquad \varepsilon' \sim N(0, 1),$$
 
-and entrants draw $z$ from its stationary distribution. The Pareto draw $x$ makes plants permanently
+and entrants draw $\log z$ from a normal distribution with the stationary standard deviation and a mean $z_0$
+standard deviations above the incumbents' mean. The Pareto draw $x$ makes plants permanently
 different and gives the size distribution its thick tail. The shock $z$ is there for exit: without it a
 plant's productivity would never change after entry, and existing plants would close only through the
-exogenous shock $\delta$ (0.6 percent a year), far below the exit rate of 6.6 percent. With it, 91 percent of exits in
-the model are plants choosing to close, and $\sigma_s$ is pinned down mainly by the exit rate ([Table 4](#tbl4)). A
+exogenous shock $\delta$ (0.6 percent a year), far below the exit rate of 6.6 percent. With it, 92 percent of exits in
+the model are plants choosing to close, and $\sigma_s$ is pinned down mainly by the exit rate ([Table 4](#tbl4)). The
+shift $z_0$ is there for young plants: with $z_0 = 0$ the model has 11 percent of plants aged 0 to 4, against
+26 percent in the census. It is pinned down by the census share and relative size of young plants
+([Section 5](#sec5)); the other targets alone leave it undetermined ([Section 7.1](#sec7-1)). A
 plant combines core Korean workers $h$ with manual work $\ell$:
 
 $$y = s\,\big(h^{\rho} + \lambda_j\,\ell^{\rho}\big)^{\alpha/\rho}, \qquad \ell = k + m,$$
@@ -297,7 +301,7 @@ finer grid.
 # 5. Calibration {#sec5}
 
 We set 8 parameters outside the model ([Table 3](#tbl3)) and choose the remaining
-9 to minimize the sum of squared percentage gaps between 10
+10 to minimize the sum of squared percentage gaps between 12
 model moments and their data counterparts, with equal weights ([Table 4](#tbl4)). Census, exit, and 2024 E-9 moments
 are computed under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang, and 2019 E-9 moments under the
 2019 caps and workforce, the rules those firms faced. The search is a local random search from our
@@ -318,15 +322,16 @@ previous calibration followed by a Nelder–Mead refinement; [Appendix D](#appD)
 
 | Parameter | Value | Most informative target |
 |:----------------------------------------|----------:|:----------------------------------------|
-| EPS fixed cost, $c_m$ | 1.144 | Share of the 2019 cap used |
-| Premium level, $\psi$ | 2.649 | Share of the 2019 cap used |
-| Manual weight, light, $\lambda_A$ | 0.025 | Plants using EPS (weakly identified; see [Section 7.3](#sec7-3)) |
-| Operating cost, light, $c_{f,A}$ | 0.670 | Average plant size |
-| Manual weight, manual-intensive, $\lambda_B$ | 0.635 | Exit rate |
-| Operating cost, manual-intensive, $c_{f,B}$ | 1.640 | Exit rate |
-| Share manual-intensive, $\pi_B$ | 0.348 | Plants with 50+ workers |
-| Shock s.d., $\sigma_s$ | 0.070 | Exit rate |
-| Entry cost, $c_e$ | 6.667 | Exit rate |
+| EPS fixed cost, $c_m$ | 0.954 | E-9 workers per EPS plant, 2024 |
+| Premium level, $\psi$ | 2.887 | Plants with 50+ workers |
+| Manual weight, light, $\lambda_A$ | 0.031 | Workers at EPS firms (weakly identified; see [Section 7.3](#sec7-3)) |
+| Operating cost, light, $c_{f,A}$ | 0.701 | Plants with 50+ workers |
+| Manual weight, manual-intensive, $\lambda_B$ | 0.638 | Workers at EPS firms |
+| Operating cost, manual-intensive, $c_{f,B}$ | 2.140 | Plants with 50+ workers |
+| Share manual-intensive, $\pi_B$ | 0.303 | Plants with 50+ workers |
+| Shock s.d., $\sigma_s$ | 0.148 | Plants using EPS |
+| Entry cost, $c_e$ | 14.239 | Exit rate |
+| Entrants' productivity shift, $z_0$ | 1.281 | Plants with 50+ workers |
 
 : Table 4: Calibrated parameters. The last column is the target whose model value moves most with the parameter ([Section 7.3](#sec7-3)).
 
@@ -336,69 +341,66 @@ $\zeta$ of plants with 50 or more workers, $\gamma = \zeta / (1 - \alpha)$. The 
 premium, $\xi$, comes from the survey: the share of planned Korean manual hires left unfilled falls with
 firm size with an elasticity of about one half. Its level, $\psi$, is calibrated, mainly to the size of EPS
 firms and the E-9 share of their workforce. A plant with no core Korean workers pays
-3.65 times the wage for a Korean manual worker and one with 150 core workers 1.22 times.
+3.89 times the wage for a Korean manual worker and one with 150 core workers 1.23 times.
 
-[Table 5](#tbl5) reports the fit (loss 0.060). The model matches the size distribution, the exit rate, how many
-plants use EPS, and how many E-9 workers they employ in both years. With nine parameters for ten targets the
-fit is not exact: the model understates the size of EPS firms (−17 percent) and the E-9 share of
-their workforce (−11 percent), because it has more very small EPS users than the 2019 EPS survey ([Appendix G](#appG)).
-These gaps come from the model rather than from the search: searching further from our solution until it settles does not lower the loss, and calibrations started from random
-points end at worse fits ([Section 7.3](#sec7-3)). Weighting those two targets four times as heavily lowers the largest gap to
-13.5 percent but puts E-9 workers per EPS plant 13 percent above the data and raises the equal-weight loss
-to 0.078; the permit price then raises net output by 0.66 percent and the equal limit changes it by −0.03 percent, so we keep
-the equally weighted calibration.
+[Table 5](#tbl5) reports the fit (loss 0.172). The model matches the size distribution, how many plants use EPS,
+and how many E-9 workers they employ in both years. With 10 parameters for 12 targets the fit is
+not exact. The largest gaps are the share of young plants (−28 percent) and
+the size of EPS firms (−16 percent). For the first, the model can add young plants only by making plants exit sooner, and the exit rate is also a target; for the second,
+the model has more very small EPS users than the 2019 EPS survey ([Appendix G](#appG)). Every other target is within
+14 percent. These gaps come from the model rather than from the search: searching further from our solution until it settles lowers the loss only from 0.1721 to 0.1720; at that point the permit price raises net output by 0.93 percent (against 0.99 percent) and the equal limit changes it by +0.006 percent, so the results do not hinge on where the search stops.
+Weighting the two largest gaps four times as heavily brings them to −13 percent and −6 percent but moves the exit rate to +23 percent and raises the equal-weight loss to 0.226; the permit price then raises net output by 0.92 percent and the equal limit changes it by 0.00 percent, so we keep the equally weighted calibration. Before we targeted the age moments, with $z_0 = 0$,
+the model had 10.7 percent of plants aged 0 to 4 (−60 percent against the census)
+and their relative size was 0.37 (−39 percent); [Section 7.1](#sec7-1) reports that version.
 
 | Moment | Data | Model | Source |
 |:--------------------------------------|----------:|----------:|:----------------------|
-| Average plant size | 8.14 | 8.40 | Census 2024 |
-| Plants with 1–4 workers | 71.3% | 65.8% | Census 2024 |
-| Plants with 50+ workers | 2.1% | 2.0% | Census 2024 |
-| Exit rate | 6.6% | 6.7% | Statistics Korea |
-| Plants using EPS | 7.9% | 7.8% | Ministry ÷ census |
-| E-9 share at EPS firms | 36.9% | 32.9% | Lee, Peri, and Yang |
-| Workers at EPS firms | 20.78 | 17.28 | Lee, Peri, and Yang |
-| Share of the 2019 cap used | 62.4% | 58.4% | EPS survey 2019 |
-| E-9 workers per EPS plant, 2019 | 4.58 | 4.92 | Ministry |
-| E-9 workers per EPS plant, 2024 | 5.39 | 5.66 | Ministry |
+| Average plant size | 8.14 | 8.14 | Census 2024 |
+| Plants with 1–4 workers | 71.3% | 72.8% | Census 2024 |
+| Plants with 50+ workers | 2.1% | 2.2% | Census 2024 |
+| Exit rate | 6.6% | 7.4% | Statistics Korea |
+| Plants aged 0–4 | 26.5% | 19.2% | Census 2024 |
+| Size of plants aged 0–4 ÷ all plants | 0.60 | 0.65 | Census 2024 |
+| Plants using EPS | 7.9% | 7.3% | Ministry ÷ census |
+| E-9 share at EPS firms | 36.9% | 32.6% | Lee, Peri, and Yang |
+| Workers at EPS firms | 20.78 | 17.56 | Lee, Peri, and Yang |
+| Share of the 2019 cap used | 62.4% | 53.8% | EPS survey 2019 |
+| E-9 workers per EPS plant, 2019 | 4.58 | 4.75 | Ministry |
+| E-9 workers per EPS plant, 2024 | 5.39 | 5.88 | Ministry |
 | *Not targeted* |  |  |  |
-| Plants aged 0–4 | 26.5% | 10.7% | Census 2024 |
-| Size of plants aged 0–4 ÷ all plants | 0.60 | 0.37 | Census 2024 |
-| Average plant size, 2019 | 9.25 | 8.37 | Census 2019 |
-| Plants with 1–4 workers, 2019 | 62.5% | 66.1% | Census 2019 |
-| Plants with 50+ workers, 2019 | 2.4% | 1.9% | Census 2019 |
+| Average plant size, 2019 | 9.25 | 8.08 | Census 2019 |
+| Plants with 1–4 workers, 2019 | 62.5% | 72.8% | Census 2019 |
+| Plants with 50+ workers, 2019 | 2.4% | 2.1% | Census 2019 |
 | Plants using EPS, 2019 | 8.9% | 7.5% | Ministry ÷ census 2019 |
-| Median use of the 2019 cap | 60% | 51% | EPS survey 2019 |
-| EPS users at or above the 2019 cap | 18% | 9% | EPS survey 2019 |
-| Closure response to losing E-9 workers | 0.152 | 0.000 | Lee, Peri, and Yang |
+| Median use of the 2019 cap | 60% | 48% | EPS survey 2019 |
+| EPS users at or above the 2019 cap | 18% | 10% | EPS survey 2019 |
+| Closure response to losing E-9 workers | 0.152 | 0.006 | Lee, Peri, and Yang |
 
 : Table 5: Targeted moments (top) and checks against data the model was not fit to (bottom).
 
 **Untargeted checks.** The bottom of [Table 5](#tbl5) compares the model with data it was not fit to. Some it
 matches roughly: the share of plants using EPS in 2019, and the survey's cap use, whose mean is targeted but
-whose spread is not ([Figure 1](#fig1)). Only 1.1 percent of E-9 users are at
+whose spread is not ([Figure 1](#fig1)). Only 1.7 percent of E-9 users are at
 their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. It has too few firms far
 below the cap, because the fixed cost of using EPS keeps very small users out. It holds technology fixed
-between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. It
-has too few young plants, and they are too small relative to the average: productivity does not grow with
-age, so most exit happens right after entry. And EPS users in the model almost never close, so it misses
-the closure response that Lee, Peri, and Yang (2026) estimate ([Appendix G](#appG)). [Section 7](#sec7) shows the results when
-the model is fit to the age distribution.
+between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. And EPS users in the model almost never close, so it misses the closure response that Lee, Peri, and Yang
+(2026) estimate ([Appendix G](#appG)).
 
 # 6. Results {#sec6}
 
 ## 6.1. The size link {#sec6-1}
 
-Replacing the size-based cap with one limit for every eligible plant, $L = 51$ E-9 workers, changes net
-output by −0.064 percent and Korean households' consumption by −0.067 percent. Under
-the 2019 caps the change is 0.015 percent. The reason is that caps rarely bind. A manual-intensive
+Replacing the size-based cap with one limit for every eligible plant, $L = 47$ E-9 workers, changes net
+output by 0.021 percent and Korean households' consumption by 0.022 percent. Under
+the 2019 caps the change is −0.004 percent. The reason is that caps rarely bind. A manual-intensive
 plant wants about 0.51 E-9 workers per core Korean worker; the 2024 cap binds only for plants with
-more than about 70 core Korean workers, and few eligible plants are that large ([Figure 4](#fig4)).
+more than about 69 core Korean workers, and few eligible plants are that large ([Figure 4](#fig4)).
 
 ![Figure 4. E-9 workers a manual-intensive plant wants against the 2019 and 2024 legal caps, by core Korean workers.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_why_caps.png){#fig4 width=6.3in}
 
 Reshaping the schedule does not change this conclusion ([Figure 5](#fig5)). Tilting the cap toward small plants or
 toward large ones, with the same eligible plants and E-9 workforce, moves net output by between
-−0.18 percent and −0.01 percent; no tilt we tried raises output above today's schedule, and the closest, $S = 1$, changes it by −0.01 percent. Steep tilts toward large plants lose output because they squeeze the small plants that
+−0.15 percent and +0.04 percent; the best tilt we tried, $S = -0.5$, gains 0.04 percent. Steep tilts toward large plants lose output because they squeeze the small plants that
 gain most from E-9 workers.
 
 ![Figure 5. Change in net output against the tilt S of the cap schedule (cap = A·n^S), same eligible plants and E-9 workforce.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_tilt.png){#fig5 width=6.3in}
@@ -406,50 +408,50 @@ gain most from E-9 workers.
 ## 6.2. Access {#sec6-2}
 
 Letting any plant hire E-9 workers at a permit price changes the allocation more. The price that uses
-exactly the E-9 workforce ([Appendix B.4](#appB-4)) is 36 percent of the wage. Net output rises by 0.67 percent,
-gross output by 0.31 percent, the number of plants by 2.5 percent, and Korean households'
-consumption by 0.74 percent. E-9 workers move away from the largest plants, which can hire
+exactly the E-9 workforce ([Appendix B.4](#appB-4)) is 44 percent of the wage. Net output rises by 0.99 percent,
+gross output by 0.37 percent, the number of plants by 2.2 percent, and Korean households'
+consumption by 1.08 percent. E-9 workers move away from the largest plants, which can hire
 Koreans at little extra cost, toward mid-sized plants where Korean manual workers are scarcest. Plants
-with 10 to 29 core Korean workers employ 34 percent of E-9 workers today and
-91 percent under the price. [Table 6](#tbl6) follows three eligible manual-intensive
+with 10 to 29 core Korean workers employ 32 percent of E-9 workers today and
+63 percent under the price. [Table 6](#tbl6) follows three eligible manual-intensive
 plants: the largest replaces its E-9 workers with Korean manual workers, for whom it pays little extra.
 
 | Eligible manual-intensive plant | E-9 workers: today → price | Korean manual workers: today → price |
 |:-------------------------------|--------------------------:|------------------------------------:|
 | Small (10th percentile) | 0 → 0 | 0 → 0 |
-| Median | 2 → 0 | 0 → 1 |
-| Top 1 percent | 34 → 0 | 0 → 28 |
+| Median | 2 → 0 | 0 → 0 |
+| Top 1 percent | 40 → 0 | 0 → 39 |
 
 : Table 6: Hiring of three eligible manual-intensive plants today and under the permit price.
 
 The gain is the extra
 cost of Korean manual workers that E-9 workers save. If that cost were higher pay rather than a real cost,
-the gain would be −0.08 percent; Facts 5 and 6 are why we treat it as a real cost.
+the gain would be −0.14 percent; Facts 5 and 6 are why we treat it as a real cost.
 
 The permit price works like auctioning the licenses of an import quota: the number of E-9 workers stays
 fixed, but the scarcity rent that eligible plants now receive for free goes to households as permit revenue.
-Korean households' consumption rises by 0.74 percent. The returned revenue is worth
-1.46 percent of their consumption; the Korean wage falls by 0.94 percent, which costs
-0.70 percent, because the fee lowers the value of entering and free entry then requires a lower
-wage; and profits net of the fees barely change (−0.03 percent). The revenue is a transfer
-within Korea and does not enter net output: the 0.67 percent gain in net output is the saved
+Korean households' consumption rises by 1.08 percent. The returned revenue is worth
+1.87 percent of their consumption; the Korean wage falls by 1.06 percent, which costs
+0.82 percent, because the fee lowers the value of entering and free entry then requires a lower
+wage; and profits net of the fees barely change (0.02 percent). The revenue is a transfer
+within Korea and does not enter net output: the 0.99 percent gain in net output is the saved
 hiring cost.
 
 Access, not the price, does the work. [Table 7](#tbl7) opens the permit market only to a random share $a$ of new plants.
-With today's eligible share ($a$ = 21 percent), replacing the caps with a price changes net output
-by +0.03 percent. The gain rises with access, to +0.32 percent at 30 percent
-and +0.53 percent at half of all plants, and reaches +0.67 percent when every plant may buy.
+With today's eligible share ($a$ = 23 percent), replacing the caps with a price changes net output
+by +0.09 percent. The gain rises with access, to +0.33 percent at 30 percent
+and +0.75 percent at half of all plants, and reaches +0.99 percent when every plant may buy.
 Below today's share, the plants with access do not want all E-9 workers even at a zero price, and part of
 the workforce goes unused.
 
 | Plants that may buy permits | Permit price ÷ wage | E-9 workforce used | Net output | Korean consumption |
 |:------------------------------|-------------------:|------------------:|----------:|------------------:|
-| 8.0% | 0.00 | 44% | −3.44% | −1.24% |
-| 16.1% | 0.00 | 90% | −0.81% | −0.40% |
-| 21.2% (today's eligible share) | 0.06 | 100% | +0.03% | +0.04% |
-| 30.0% | 0.17 | 100% | +0.32% | +0.35% |
-| 50.0% | 0.29 | 100% | +0.53% | +0.58% |
-| 100.0% | 0.36 | 100% | +0.67% | +0.74% |
+| 8.0% | 0.00 | 42% | −3.95% | −1.64% |
+| 16.1% | 0.00 | 86% | −1.07% | −0.51% |
+| 23.3% (today's eligible share) | 0.08 | 100% | +0.09% | +0.11% |
+| 30.0% | 0.16 | 100% | +0.33% | +0.37% |
+| 50.0% | 0.29 | 100% | +0.75% | +0.81% |
+| 100.0% | 0.44 | 100% | +0.99% | +1.08% |
 
 : Table 7: Permit price with access limited to a random share of new plants (2024 caps baseline, same E-9 workforce).
 
@@ -466,8 +468,8 @@ it for future work.
 
 Under today's rules, 25 percent more E-9 workers would raise net output by 1.6 percent and Korean
 households' consumption by 0.6 percent; the difference is the E-9 workers' wages. The caps are
-unchanged: the extra workers are used because the eligible share rises, from 21.2 percent to
-26.1 percent of new plants, so this experiment widens access rather than raising a quota. Because
+unchanged: the extra workers are used because the eligible share rises, from 23.3 percent to
+29.0 percent of new plants, so this experiment widens access rather than raising a quota. Because
 the quota went unfilled in 2024 and 2025, more E-9 workers would require more plants able to use them, not
 only a larger quota. [Figure 6](#fig6) puts the experiments side by side.
 
@@ -479,30 +481,12 @@ only a larger quota. [Figure 6](#fig6) puts the experiments side by side.
 
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit ([Table 8](#tbl8)). We also refit the
-model without the two Ministry targets ([Appendix F](#appF) gives the refitted parameters), at two other values of productivity persistence, and with the
-census age distribution as an additional target. Across these alternatives the equal limit never moves net output by more than 0.06 percent, while the permit-price gain ranges from +0.24 percent to +2.29 percent. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive. Most alternatives fit about as well as the baseline; the version with E-9 workers 74 percent as productive (loss 0.144) and the version that targets the age distribution (loss 0.298) fit clearly worse, so we put less weight on them.
+model without the two Ministry targets ([Appendix F](#appF) gives the refitted parameters), at two other values of productivity persistence, and
+without the two age targets. 
 
-| Alternative (all free parameters refit) | Fit loss | Equal limit | Permit price |
-|:----------------------------------------|----------:|-----------:|------------:|
-| Baseline | 0.060 | −0.064% | 0.67% |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | −0.019% | 2.29% |
-| Elasticity core/manual 1.4 | 0.064 | −0.050% | 0.80% |
-| Elasticity core/manual 2.0 | 0.066 | −0.013% | 0.52% |
-| Exogenous exit δ = 0.3% | 0.060 | −0.035% | 0.77% |
-| Pareto tail from the census CCDF slope | 0.070 | 0.000% | 0.53% |
-| E-9 workers 86% as productive, full cost | 0.071 | −0.015% | 0.44% |
-| E-9 workers 74% as productive, full cost | 0.144 | 0.000% | 0.24% |
-| Exit taste shock σε = 0.05 | 0.061 | −0.053% | 0.77% |
-| Returns to scale α = 0.62 | 0.075 | 0.000% | 0.57% |
-| Returns to scale α = 0.72 | 0.065 | 0.007% | 1.11% |
-| Without the Ministry targets | 0.037 | 0.004% | 0.68% |
-| Persistence ρs = 0.80 | 0.071 | 0.003% | 0.78% |
-| Persistence ρs = 0.95 | 0.066 | 0.002% | 0.86% |
-| Age distribution targeted, ρs free | 0.298 | −0.017% | 0.66% |
+**[To be filled from recal_v10.json when the run finishes.]**
 
-: Table 8: Robustness with recalibration.
-
-**Young plants.** In the baseline, entrants draw $z$ from its stationary distribution, so young plants do not grow on average. A natural way to make them grow is to have entrants draw $z$ below its mean, so that it rises over their first years (half-life 6.4 years at $\rho_s = 0.8975$). In our model this moves both age moments the wrong way. At the baseline parameters, entrants starting one standard deviation below the mean give 9.0 percent of plants aged 0 to 4 and a relative size of 0.27 (baseline 10.7 percent and 0.37; census 26.5 percent and 0.60), and the loss on the ten targets rises from 0.060 to 0.259: entrants that start lower exit more often at once, and the survivors are smaller. Starting entrants above the mean moves both age moments toward the data but worsens the other targets. Refitting all parameters to the same ten targets with the starting point $z_0$ (in standard deviations of $\log z$) free does not improve the fit: the search ends at $z_0 = 0.24$ with a loss of 0.064 (baseline 0.060), so we keep $z_0 = 0$. Adding the two age moments as targets gives $z_0 = 1.28$, 19.2 percent of plants aged 0 to 4 with relative size 0.65, closer to the census, at the cost of a higher exit rate (7.4 percent against 6.6 percent) and less use of the 2019 cap (0.54 against 0.62). In that version the permit price raises net output by 0.99 percent (baseline 0.67 percent) and the equal limit changes it by 0.021 percent (baseline −0.064 percent), so the ranking of the two policies does not depend on how young plants are modeled.
+**Young plants.** Without the shift $z_0$, entrants draw $z$ from its stationary distribution and the model has far too few young plants (10.7 percent aged 0 to 4, against 26.5 percent in the census), and they are too small (0.37 of the average size, against 0.60). A natural fix is to have entrants start below the mean, so that $z$ rises over their first years (half-life 6.4 years at $\rho_s = 0.8975$) and young plants grow. In our model this moves both age moments the wrong way: with entrants one standard deviation below the mean, 9.0 percent of plants are aged 0 to 4 and their relative size is 0.27, because entrants that start lower exit at once and the survivors are small. Freeing $z_0$ without the age targets does not improve the fit to the other ten targets (loss 0.064 against 0.060), so those targets do not pin it down. With the age targets, $z_0 = 1.28$: entrants start above the incumbents' mean, more of them survive their first years, and young plants are more numerous and closer to the average size. The cost is a higher exit rate (7.4 percent against 6.6 percent). Without the age targets the permit price raises net output by 0.67 percent (baseline 0.99 percent) and the equal limit changes it by −0.064 percent (baseline 0.021 percent), so the ranking of the two policies does not depend on how young plants are modeled.
 
 ## 7.2. Model assumptions {#sec7-2}
 
@@ -511,24 +495,24 @@ redrawing eligibility over time, imperfect substitution between Korean and E-9 m
 tighter caps, and a smaller or larger E-9 workforce. The equal limit never matters much; tighter caps make
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
 assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
-full cost, the gain falls to 0.09 percent with the other parameters at their
-baseline values, and to 0.24 percent when the model is refit to the same targets ([Table 8](#tbl8)). In the survey,
+full cost, the gain falls to 0.27 percent with the other parameters at their
+baseline values, and to [refit] when the model is refit to the same targets ([Table 8](#tbl8)). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 | Alternative model assumption | Equal limit | Permit price | Users at 2024 cap |
 |:----------------------------------------|-----------:|------------:|-----------------:|
-| Eligibility redrawn every three years | −0.067% | 0.68% | 1.2% |
-| Imperfect substitutes, η = 0.95 | −0.033% | 0.68% | 1.7% |
-| Caps × 1.2 (industry and regional uplifts) | −0.022% | 0.72% | 0.7% |
-| Caps × 0.5 | 0.044% | 0.70% | 3.8% |
-| E-9 workforce × 0.5 | −0.011% | 0.29% | 1.0% |
-| E-9 workforce × 2 | −0.080% | 0.85% | 1.1% |
+| Eligibility redrawn every three years | 0.020% | 0.90% | 2.0% |
+| Imperfect substitutes, η = 0.95 | 0.010% | 0.97% | 2.0% |
+| Caps × 1.2 (industry and regional uplifts) | −0.011% | 0.99% | 1.3% |
+| Caps × 0.5 | 0.000% | 0.81% | 5.3% |
+| E-9 workforce × 0.5 | 0.007% | 0.57% | 1.8% |
+| E-9 workforce × 2 | −0.009% | 1.25% | 1.8% |
 
 : Table 9: Alternative model assumptions (other parameters at baseline).
 
 ## 7.3. Identification and numerical accuracy {#sec7-3}
 
-The Jacobian of the targets with respect to the free parameters ([Appendix D](#appD)) has full rank (9 of 9), but its condition number is 6,574. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.09 percent. With it held fixed, the condition number is 330. The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either direction moves the gain between 0.48 percent and 0.90 percent, so it is a range rather than a point, as in the refitted alternatives of [Table 8](#tbl8). Calibrations started from random points ([Appendix D](#appD)) end at worse fits than ours (losses 0.075 to 0.198, against 0.060) but at different parameters, and their permit-price gains range from 0.44 percent to 5.68 percent, while the equal limit stays within 0.06 percent. The targets therefore support the ranking of the two reforms more firmly than the size of the access gain. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.83 percent instead of 0.67 percent, and the equal limit −0.003 percent instead of −0.064 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ exactly ([Appendix B.4](#appB-4)).
+The Jacobian of the targets with respect to the free parameters ([Appendix D](#appD)) has full rank (10 of 10), but its condition number is 1,015. Almost all of this comes from one parameter, the weight of manual work in light plants, $\lambda_A$: a 1 percent change in it moves no target by more than 0.09 percent. With it held fixed, the condition number is 142. The permit-price gain itself is too uneven on the productivity grid for local sensitivity measures of the kind in Andrews, Gentzkow, and Shapiro (2017): its derivative with respect to several parameters changes sign when the step goes from 1 to 10 percent. We therefore report what larger changes do. Changing one free parameter at a time by 10 percent in either direction moves the gain between 0.48 percent and 0.90 percent, so it is a range rather than a point, as in the refitted alternatives of [Table 8](#tbl8). For the calibration without the age targets, calibrations started from random points ([Appendix D](#appD)) end at worse fits (losses 0.075 to 0.198, against 0.060) but at different parameters, and their permit-price gains range from 0.44 percent to 5.68 percent, while the equal limit stays within 0.06 percent. The targets therefore support the ranking of the two reforms more firmly than the size of the access gain. On a finer productivity grid (36 Pareto and 15 Tauchen nodes) the permit-price gain is 0.93 percent instead of 0.99 percent, and the equal limit 0.000 percent instead of 0.021 percent: the baseline grid slightly understates the access gain, and the equal-limit effect is within numerical error of zero. At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ exactly ([Appendix B.4](#appB-4)).
 
 # 8. Policy Implications and Limitations {#sec8}
 
@@ -538,10 +522,10 @@ employment per workplace. Second, reforms should focus on who can use EPS: the e
 Korean recruitment requirement, the points system, and the paperwork of hosting foreign workers. These rules
 have a purpose, protecting Korean workers' jobs ([Section 2](#sec2)), and the model shows the trade-off: under the
 permit price, Korean manual employment in manufacturing falls by 8 percent,
-as Korean workers move into core jobs at a 0.9 percent lower wage. Policy would need to weigh that
+as Korean workers move into core jobs at a 1.1 percent lower wage. Policy would need to weigh that
 cost against the output gain; the returned permit revenue is one way to offset it. Third, a
 priced permit, such as a levy or an auction with the revenue returned, would send workers to the plants
-that value them most; in our model it raises net output by 0.67 percent with the same E-9 workforce.
+that value them most; in our model it raises net output by 0.99 percent with the same E-9 workforce.
 Fourth, such a reform has losers: under a price the smallest plants give up E-9 workers to mid-sized plants,
 and the distributional consequences should be weighed.
 
@@ -558,9 +542,9 @@ measure cap use, exits by EPS status, and the cost of Korean recruitment directl
 
 Korea ties the number of foreign workers a manufacturer may employ to its size. The data and our model agree
 that this link is not where output is lost: caps rarely bind, a large increase in caps barely changed E-9
-employment, and removing the size link changes net output by −0.06 percent. What matters is access.
+employment, and removing the size link changes net output by 0.02 percent. What matters is access.
 Allocating the same foreign workers to any plant willing to pay for them raises net output by
-0.67 percent, and expanding their number helps only if more plants can use them. Debates over the
+0.99 percent, and expanding their number helps only if more plants can use them. Debates over the
 EPS should focus on who can use the program rather than on the size schedule.
 
 **Replication package and presentations.** The code, the model results, and the steps that rebuild every table and figure are at
@@ -762,13 +746,14 @@ also not be the same unit. The share of plants using EPS, 7.9 percent, inherits 
 [Table A5](#tblA5) lists the model's assumptions and where each is relaxed or tested.
 
 | Assumption | Why | Relaxed or tested |
-|:----------------------------------------|:----------------------------------------|:--------------------------------|
+|:----------------------------------------|:----------------------------------------|:----------------------------------------|
 | Eligibility is random and permanent | Stands in for the points ranking and the eligibility rules | Redrawn over time, [Table 9](#tbl9) |
 | Korean and E-9 manual workers are perfect substitutes | Same jobs at the same firm in the survey | Imperfect substitutes, [Table 9](#tbl9) |
 | An E-9 worker is as productive as a Korean and costs $w$ | Survey: 87 to 96 percent after the first year | 86 and 74 percent, [Table 8](#tbl8) |
 | The extra cost of Korean manual workers is a resource cost | Unfilled jobs, not higher pay (Facts 5 and 6) | Treated as pay, [Section 6.2](#sec6-2) |
 | One base cap schedule; no industry or regional uplifts | The survey does not say which firms have them | Caps 1.2 times the base, [Table 9](#tbl9) |
 | Permanent Pareto productivity with an AR(1) shock | Size tail of the census | Other tail, persistence, [Table 8](#tbl8) |
+| Entrants' AR(1) draw is shifted by $z_0$ standard deviations | Share and size of young plants in the census | $z_0 = 0$ without the age targets, [Section 7.1](#sec7-1) |
 | Korean labor supply is fixed; wages clear one market | Keeps the experiments about allocation | Limitation, [Section 8](#sec8) |
 | E-9 workers do not choose plants | Workplace changes need approval | Limitation, [Section 8](#sec8) |
 
@@ -824,16 +809,16 @@ core workers: below that the saving does not cover the fixed cost $c_m$.
 
 ## C.2. Who uses EPS {#appC-2}
 
-Light plants do almost no manual work and never use EPS, whether eligible or not. Among eligible manual-intensive plants, 76 percent
-use EPS. The eligible share of entrants, 21.2 percent, sets 7.8 percent of all plants as users; 34 percent of all
-plants would use EPS today if they were eligible, so 23 percent of them have access. In the model the rest are the plants without access.
+Light plants do almost no manual work and never use EPS, whether eligible or not. Among eligible manual-intensive plants, 75 percent
+use EPS. The eligible share of entrants, 23.3 percent, sets 7.3 percent of all plants as users; 27 percent of all
+plants would use EPS today if they were eligible, so 27 percent of them have access. In the model the rest are the plants without access.
 
 | Plants | Share of plants | Share using EPS | Average size | Exit rate |
 |:------------------------------|---------------:|---------------:|------------:|----------:|
-| Light, eligible | 12.0% | 0% | 4.2 | 7.7% |
-| Light, not eligible | 44.6% | 0% | 4.2 | 7.7% |
-| Manual-intensive, eligible | 10.2% | 76% | 15.1 | 4.8% |
-| Manual-intensive, not eligible | 33.2% | 0% | 13.6 | 5.5% |
+| Light, eligible | 15.4% | 0% | 4.1 | 7.8% |
+| Light, not eligible | 50.5% | 0% | 4.1 | 7.8% |
+| Manual-intensive, eligible | 9.7% | 75% | 16.1 | 5.4% |
+| Manual-intensive, not eligible | 24.5% | 0% | 15.9 | 7.0% |
 
 : Table A6: Plants by type and eligibility, 2024.
 
@@ -841,18 +826,18 @@ plants would use EPS today if they were eligible, so 23 percent of them have acc
 
 [Table A7](#tblA7) reports EPS use by number of Korean workers under the 2019 and 2024 caps. Under the 2024 caps no user with 50 or fewer
 Korean workers is above 90 percent of its cap. Users with 51 to 100 Korean workers are at or near it, and every user with 101 to 300 is at it.
-Plants with 101 to 300 Korean workers employ 7 percent of E-9 workers, so a binding cap affects few of them. In the 2019 economy the cap binds from fewer
-workers, and 9 percent of users are at it, against 1.1 percent in 2024.
+Plants with 101 to 300 Korean workers employ 10 percent of E-9 workers, so a binding cap affects few of them. In the 2019 economy the cap binds from fewer
+workers, and 10 percent of users are at it, against 1.7 percent in 2024.
 
 | Korean workers | Plants | Use EPS, 2024 | E-9 workers, 2024 | Mean cap use, 2024 | At cap, 2024 | Use EPS, 2019 | Mean cap use, 2019 | At cap, 2019 |
 |:--------------|----------:|-------------:|-----------------:|------------------:|------------:|-------------:|------------------:|------------:|
-| 1–5 | 65.2% | 5% | 15% | 15% | 0% | 4% | 44% | 0% |
-| 6–10 | 16.0% | 15% | 20% | 21% | 0% | 15% | 54% | 0% |
-| 11–30 | 11.2% | 17% | 34% | 30% | 0% | 17% | 78% | 19% |
-| 31–50 | 2.2% | 12% | 12% | 70% | 0% | 5% | 100% | 100% |
-| 51–100 | 1.0% | 15% | 12% | 95% | 21% | 12% | 100% | 100% |
-| 101–300 | 0.6% | 8% | 7% | 100% | 100% | 11% | 100% | 100% |
-| 301+ | 0.1% | 0% | 0% | — | — | 0% | — | — |
+| 1–5 | 64.8% | 6% | 15% | 13% | 0% | 6% | 35% | 0% |
+| 6–10 | 11.2% | 14% | 15% | 22% | 0% | 15% | 56% | 0% |
+| 11–30 | 9.4% | 16% | 31% | 31% | 0% | 18% | 81% | 17% |
+| 31–50 | 2.0% | 13% | 12% | 64% | 0% | 12% | 100% | 100% |
+| 51–100 | 1.2% | 19% | 17% | 90% | 21% | 12% | 100% | 100% |
+| 101–300 | 0.6% | 12% | 10% | 100% | 100% | 15% | 100% | 100% |
+| 301+ | 0.2% | 0% | 0% | — | — | 0% | — | — |
 
 : Table A7: EPS use and caps by number of Korean workers in the model.
 
@@ -861,43 +846,47 @@ workers, and 9 percent of users are at it, against 1.1 percent in 2024.
 ## D.1. Search {#appD-1}
 
 
-The calibrated parameters come from a local random search from the previous calibration, with 8 candidates per round over 9 free
-parameters, for 40 rounds, and a Nelder–Mead refinement of 120 steps. Each candidate solves the economy twice, under the 2024 and the 2019 rules. The
-loss fell from 0.17 to 0.060.
+The calibration without the age targets ($z_0 = 0$, 9 free parameters, ten targets) comes from a local random search with
+8 candidates per round, for 40 rounds, and a Nelder–Mead refinement of 120 steps; its loss is 0.060. Each candidate solves the economy twice,
+under the 2024 and the 2019 rules. From those parameters, with $z_0$ free and the two age moments added, we ran the same kind of random search for
+150 rounds and then until 15 rounds in a row at the smallest step brought no improvement. The loss on all 12 targets fell from
+0.466 to 0.172.
 
 We then ran the baseline through the stopping rule of the refitted alternatives ([Section 7.1](#sec7-1), [Appendix F](#appF)), starting from the reported
-parameters: at least 15 rounds in a row without improvement at a step of 0.015. The loss went from 0.0604 to 0.0604 and the
-permit-price gain from +0.67 percent to +0.67 percent with the equal limit at −0.064 percent.
+parameters: at least 15 rounds in a row without improvement at a step of 0.015. The loss went from 0.1721 to 0.1720 and the
+permit-price gain from +0.99 percent to +0.93 percent with the equal limit at +0.006 percent.
 
 
-As a check that the search did not stop at a local optimum, we drew 400 random points over the parameter box (306 of them solve) and ran
-the local search from the best 5. [Table A8](#tblA8) lists them. The starts end at losses between 0.075 and 0.198, against 0.060 for the reported
-parameters, which are the best of the points we found. The other fits sit at different parameters and give permit-price gains from
+For the calibration without the age targets, as a check that the search did not stop at a local optimum, we drew 400 random points over the parameter box (306 of them solve) and ran
+the local search from the best 5. [Table A8](#tblA8) lists them. The starts end at losses between 0.075 and 0.198, against 0.060 for that
+calibration, which is the best of the points we found. The other fits sit at different parameters and give permit-price gains from
 +0.44 percent to +5.68 percent; the equal limit stays small in all of them. A search from more starting points might find a fit as good as ours with a different gain, which is why we read the gain as a range.
 
 | Start | Loss at start | Loss at end | $\lambda_B$ | $c_m$ | $\psi$ | Permit price | Equal limit |
-|:-------------------|-------------:|-----------:|----------:|----------:|----------:|------------:|-----------:|
-| Reported parameters |  | 0.060 | 0.64 | 1.14 | 2.65 | +0.67% | −0.064% |
+|:-----------------------|-------------:|-----------:|----------:|----------:|----------:|------------:|-----------:|
+| Without the age targets |  | 0.060 | 0.64 | 1.14 | 2.65 | +0.67% | −0.064% |
 | Random draw 95 | 0.25 | 0.077 | 0.66 | 0.44 | 8.89 | +5.68% | −0.060% |
 | Random draw 274 | 0.31 | 0.165 | 0.75 | 0.14 | 1.28 | +0.90% | +0.008% |
 | Random draw 175 | 0.39 | 0.198 | 0.80 | 0.06 | 3.60 | +2.77% | +0.017% |
 | Random draw 137 | 0.54 | 0.084 | 0.66 | 0.87 | 3.72 | +1.43% | +0.041% |
 | Random draw 114 | 0.76 | 0.075 | 1.03 | 0.54 | 0.71 | +0.44% | +0.008% |
 
-: Table A8: Multistart check of the calibration: random starting points for the reported targets.
+: Table A8: Multistart check of the calibration without the age targets: random starting points.
 
-| Target ↓ / Parameter → | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ |
-|:-------------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
-| Average plant size | 0.02 | 0.14 | 0.01 | 0.90 | 0.36 | 0.66 | 0.54 | 0.24 | −0.00 |
-| Plants with 1–4 workers | 0.02 | −0.00 | −0.00 | −0.36 | −0.44 | −0.09 | −0.51 | −0.18 | 0.46 |
-| Plants with 50+ workers | −0.06 | 0.16 | 0.01 | 0.62 | 0.73 | 0.60 | 1.46 | 0.56 | −1.34 |
-| Exit rate | −0.06 | 0.19 | 0.01 | 0.66 | 0.87 | 0.67 | 0.87 | 0.61 | −1.47 |
-| Plants using EPS | −0.13 | −0.18 | 0.01 | 0.48 | −0.46 | 0.06 | 1.05 | 0.34 | −0.55 |
-| E-9 share at EPS firms | 0.16 | 0.30 | −0.00 | 0.34 | 0.49 | 0.24 | −0.17 | −0.05 | −0.13 |
-| Workers at EPS firms | 0.08 | 0.17 | −0.00 | 0.18 | 0.07 | 0.27 | −0.30 | −0.12 | 0.45 |
-| Share of the 2019 cap used | 0.25 | 0.50 | −0.01 | 0.59 | 0.59 | 0.60 | −0.59 | −0.26 | 0.59 |
-| E-9 workers per EPS plant, 2019 | 0.17 | 0.42 | −0.00 | 0.54 | 0.54 | 0.57 | −0.55 | −0.21 | 0.54 |
-| E-9 workers per EPS plant, 2024 | 0.16 | 0.34 | −0.00 | 0.40 | 0.87 | 0.61 | −0.58 | −0.12 | 0.60 |
+| Target ↓ / Parameter → | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ | $z_0$ |
+|:------------------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
+| Average plant size | −0.02 | 0.03 | 0.00 | 0.70 | 0.18 | 0.33 | 0.30 | −0.69 | 0.42 | −0.27 |
+| Plants with 1–4 workers | −0.00 | 0.01 | −0.00 | −0.22 | −0.18 | −0.01 | −0.24 | −0.04 | −0.09 | −0.07 |
+| Plants with 50+ workers | 0.01 | −0.75 | 0.00 | 1.17 | 1.02 | 0.87 | −0.69 | 0.91 | 0.80 | −1.05 |
+| Exit rate | −0.01 | 0.03 | 0.00 | 0.70 | 0.74 | 0.46 | 0.47 | 1.16 | −1.12 | 0.64 |
+| Plants aged 0–4 | −0.01 | 0.03 | 0.00 | 0.16 | 0.16 | 0.23 | 0.14 | 0.78 | −0.39 | 0.48 |
+| Size of plants aged 0–4 ÷ all plants | 0.02 | 0.00 | −0.00 | −0.21 | −0.35 | −0.11 | −0.15 | 0.12 | 0.30 | 0.32 |
+| Plants using EPS | −1.29 | −0.13 | 0.00 | 0.42 | 0.81 | −0.20 | 0.61 | −1.17 | −0.11 | 0.26 |
+| E-9 share at EPS firms | −0.06 | −0.04 | 0.00 | −0.06 | 0.92 | −0.08 | 0.07 | −0.05 | 0.01 | 0.05 |
+| Workers at EPS firms | 1.18 | 0.16 | −0.01 | 0.09 | −1.62 | 0.45 | −0.35 | 0.61 | 0.40 | −0.41 |
+| Share of the 2019 cap used | 0.89 | 0.02 | 0.00 | 0.02 | −0.09 | 0.13 | −0.20 | 0.52 | 0.08 | −0.35 |
+| E-9 workers per EPS plant, 2019 | 1.36 | 0.16 | 0.00 | 0.09 | −1.02 | 0.45 | −0.35 | 0.70 | 0.44 | −0.42 |
+| E-9 workers per EPS plant, 2024 | 1.51 | 0.18 | 0.00 | 0.26 | −0.77 | 0.60 | −0.40 | 0.64 | 0.59 | −0.61 |
 
 : Table A9: Elasticity of each target with respect to each free parameter, at the calibrated point.
 
@@ -911,11 +900,10 @@ percent), and at 10 percent this is also true of $c_m$ and $\psi$. The share of 
 
 ## D.3. Fit {#appD-3}
 
-![Figure A3. Model divided by data, minus one, for every target and for the untargeted share of young plants.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_fit.png){#figA3 width=5.6in}
+![Figure A3. Model divided by data, minus one, for every target.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_fit.png){#figA3 width=5.6in}
 
-Eight of the 10 targets are within 10 percent of the data. The largest gaps are workers at EPS firms
-(17 percent too low) and the E-9 share at EPS firms
-(11 percent too low).
+Seven of the 12 targets are within 10 percent of the data. The largest gaps are the share of young plants
+(−28 percent) and the size of EPS firms (−16 percent).
 
 # Appendix E. Additional Results {#appE}
 
@@ -923,49 +911,49 @@ Eight of the 10 targets are within 10 percent of the data. The largest gaps are 
 
 | Economy | Cleared by | Value | E-9 use ÷ $M$ − 1 | Wage | Net output ÷ today |
 |:------------------|----------------:|----------:|---------------:|----------:|------------------:|
-| Today, 2024 caps | Eligible share $e$ | 0.2117 | 0.0001% | 1.1699 | +0.0000% |
-| Today, 2019 caps | Eligible share $e$ | 0.2063 | 0.0000% | 1.1684 | +0.0000% |
-| Permit price, 2024 | Price $p$ | 0.4122 | 0.0000% | 1.1590 | +0.6691% |
-| Permit price, 2019 | Price $p$ | 0.4350 | 0.0000% | 1.1581 | +0.6595% |
-| Equal limit, 2024 | Limit $L$ | 50.5220 | 0.0000% | 1.1700 | −0.0641% |
-| Equal limit, 2019 | Limit $L$ | 15.6540 | 0.0000% | 1.1683 | +0.0149% |
+| Today, 2024 caps | Eligible share $e$ | 0.2334 | 0.0000% | 1.4267 | +0.0000% |
+| Today, 2019 caps | Eligible share $e$ | 0.2422 | 0.0000% | 1.4254 | +0.0000% |
+| Permit price, 2024 | Price $p$ | 0.6262 | 0.0000% | 1.4115 | +0.9925% |
+| Permit price, 2019 | Price $p$ | 0.6473 | 0.0000% | 1.4104 | +0.6521% |
+| Equal limit, 2024 | Limit $L$ | 46.9211 | 0.0000% | 1.4266 | +0.0208% |
+| Equal limit, 2019 | Limit $L$ | 15.0483 | 0.0000% | 1.4253 | −0.0036% |
 
 : Table A10: The variable that clears the E-9 market under each rule and cap schedule.
 
-The equal limit of 50.5 E-9 workers under the 2024 rules is above what almost any plant would want: only the largest plants are near it. Net
-output falls by 0.064 percent, which is close to the numerical accuracy of the grid, and the finer grid in [Section 7.3](#sec7-3) gives −0.0025 percent.
+The equal limit of 46.9 E-9 workers under the 2024 rules is above what almost any plant would want: only the largest plants are near it. Net
+output falls by 0.021 percent, which is close to the numerical accuracy of the grid, and the finer grid in [Section 7.3](#sec7-3) gives 0.0000 percent.
 
 ## E.2. Where the E-9 workers work {#appE-2}
 
 | Core Korean workers | 2–4 | 5–9 | 10–29 | 30 or more |
 |:---------------------------|----------:|----------:|----------:|----------:|
-| Share of E-9 workers, today | 15% | 20% | 34% | 31% |
-| Under the permit price | 0% | 9% | 91% | 0% |
-| Under the equal limit | 15% | 20% | 34% | 31% |
+| Share of E-9 workers, today | 13% | 16% | 32% | 39% |
+| Under the permit price | 7% | 31% | 63% | 0% |
+| Under the equal limit | 13% | 16% | 32% | 39% |
 
 : Table A11: Distribution of E-9 workers by plant size.
 
-Plants with fewer than 5 core workers employ 15 percent of E-9 workers today and none under the price, and plants with 5 to 9 fall from
-20 percent to 9 percent. Small eligible plants hire few E-9 workers each, and once they pay the price
+Plants with fewer than 5 core workers employ 13 percent of E-9 workers today and none under the price, and plants with 5 to 9 fall from
+16 percent to 31 percent. Small eligible plants hire few E-9 workers each, and once they pay the price
 their savings no longer cover the fixed cost of using EPS. The
-number of plants rises by 2.5 percent.
+number of plants rises by 2.2 percent.
 
 ## E.3. Cap tilts {#appE-3}
 
 | Tilt $S$ | Net output | Korean households' consumption |
 |:----------|----------:|------------------------------:|
-| −1 | −0.049% | −0.051% |
-| −0.5 | −0.061% | −0.064% |
-| −0.25 | −0.056% | −0.059% |
-| 0 | −0.064% | −0.067% |
-| 0.15 | −0.064% | −0.066% |
-| 0.32 | −0.035% | −0.036% |
-| 0.5 | −0.035% | −0.037% |
-| 0.75 | −0.060% | −0.063% |
-| 1 | −0.013% | −0.014% |
-| 1.25 | −0.122% | −0.126% |
-| 1.5 | −0.027% | −0.028% |
-| 2 | −0.179% | −0.185% |
+| −1 | +0.025% | +0.026% |
+| −0.5 | +0.036% | +0.037% |
+| −0.25 | +0.028% | +0.029% |
+| 0 | +0.021% | +0.022% |
+| 0.15 | +0.014% | +0.014% |
+| 0.32 | +0.018% | +0.018% |
+| 0.5 | +0.016% | +0.017% |
+| 0.75 | +0.027% | +0.028% |
+| 1 | +0.003% | +0.002% |
+| 1.25 | −0.033% | −0.033% |
+| 1.5 | −0.079% | −0.079% |
+| 2 | −0.151% | −0.152% |
 
 : Table A12: Change from today under every cap tilt (cap $= A n^S$), same eligible plants and E-9 workforce.
 
@@ -973,8 +961,8 @@ number of plants rises by 2.5 percent.
 
 | E-9 workforce | × 0.5 | × 0.75 | × 1.25 | × 1.5 | × 2.0 |
 |:------------------------------|----------:|----------:|----------:|----------:|----------:|
-| Net output vs. today | −3.03% | −1.56% | +1.63% | +3.24% | +6.32% |
-| Korean households' consumption | −1.07% | −0.58% | +0.65% | +1.27% | +2.34% |
+| Net output vs. today | −3.32% | −1.62% | +1.64% | +3.38% | +6.75% |
+| Korean households' consumption | −1.32% | −0.61% | +0.63% | +1.35% | +2.65% |
 
 : Table A13: Net output and Korean consumption against the size of the E-9 workforce, under today's rules.
 
@@ -987,10 +975,10 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
 | Count | 5 | 10 | 30 | 50 | 100 | 150 | 200 |
 |:--------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
-| Korean workers, EPS users | 0.00% | 0.00% | 0.00% | 0.00% | 0.40% | 0.27% | 0.19% |
-| Korean workers, all plants | 3.07% | 1.39% | 0.00% | 0.00% | 0.03% | 0.02% | 0.01% |
-| Total workers, EPS users | 18.92% | 0.00% | 4.47% | 0.00% | 0.00% | 0.00% | 0.27% |
-| Total workers, all plants | 4.54% | 1.39% | 0.35% | 0.00% | 0.00% | 0.00% | 0.02% |
+| Korean workers, EPS users | 4.30% | 1.02% | 0.67% | 0.34% | 0.65% | 0.42% | 0.19% |
+| Korean workers, all plants | 1.23% | 0.75% | 0.08% | 0.05% | 0.05% | 0.04% | 0.01% |
+| Total workers, EPS users | 12.93% | 4.56% | 0.39% | 0.02% | 0.00% | 0.00% | 0.42% |
+| Total workers, all plants | 1.86% | 1.01% | 0.06% | 0.03% | 0.00% | 0.01% | 0.03% |
 
 : Table A14: Share of plants at each cap step in the model.
 
@@ -1000,68 +988,28 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
 Each alternative is refit from the baseline parameters by the local search of [Appendix D](#appD). The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. [Table A15](#tblA15) shows the loss at both points and the results at the settled parameters. 9 of the
-14 checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+improvement, or 200 rounds. **[table pending]** shows the loss at both points and the results at the settled parameters. 0 of the
+0 checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
 more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
-
-| Alternative | Loss, 30 rounds | Loss, settled | Permit price | Equal limit |
-|:----------------------------------------|---------------:|-------------:|------------:|-----------:|
-| Baseline | 0.060 | 0.060 | +0.67% | −0.064% |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.084 | 0.084 | +2.29% | −0.019% |
-| Elasticity core/manual 1.4 | 0.066 | 0.064 | +0.80% | −0.050% |
-| Elasticity core/manual 2.0 | 0.066 | 0.066 | +0.52% | −0.013% |
-| Exogenous exit δ = 0.3% | 0.071 | 0.060 | +0.77% | −0.035% |
-| Pareto tail from the census CCDF slope | 0.074 | 0.070 | +0.53% | +0.000% |
-| E-9 workers 86% as productive, full cost | 0.075 | 0.071 | +0.44% | −0.015% |
-| E-9 workers 74% as productive, full cost | 0.148 | 0.144 | +0.24% | +0.000% |
-| Exit taste shock σε = 0.05 | 0.061 | 0.061 | +0.77% | −0.053% |
-| Returns to scale α = 0.62 | 0.079 | 0.075 | +0.57% | +0.000% |
-| Returns to scale α = 0.72 | 0.069 | 0.065 | +1.11% | +0.007% |
-| Without the Ministry targets | 0.038 | 0.037 | +0.68% | +0.004% |
-| Persistence ρs = 0.80 | 0.071 | 0.071 | +0.78% | +0.003% |
-| Persistence ρs = 0.95 | 0.069 | 0.066 | +0.86% | +0.002% |
-| Age distribution targeted, ρs free | 0.298 | 0.298 | +0.66% | −0.017% |
-
-: Table A15: Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.
 
 ![Figure A4. Permit-price gain and equal-limit change under every robustness check.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_robust.png){#figA4 width=6.3in}
 
 ## F.2. Refitted parameters {#appF-2}
 
-| Alternative | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ |
-|:----------------------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
-| Baseline | 1.14 | 2.65 | 0.025 | 0.670 | 0.635 | 1.64 | 0.348 | 0.070 | 6.67 |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 1.00 | 2.95 | 0.022 | 0.718 | 0.625 | 1.66 | 0.365 | 0.067 | 6.71 |
-| Elasticity core/manual 1.4 | 1.26 | 2.88 | 0.024 | 0.656 | 0.598 | 1.71 | 0.229 | 0.069 | 6.99 |
-| Elasticity core/manual 2.0 | 0.779 | 2.33 | 0.027 | 0.826 | 0.723 | 1.19 | 0.370 | 0.118 | 6.88 |
-| Exogenous exit δ = 0.3% | 1.34 | 2.42 | 0.023 | 0.731 | 0.638 | 1.76 | 0.436 | 0.070 | 4.02 |
-| Pareto tail from the census CCDF slope | 0.782 | 2.09 | 0.023 | 0.530 | 0.619 | 2.29 | 0.474 | 0.077 | 5.63 |
-| E-9 workers 86% as productive, full cost | 1.16 | 2.45 | 0.026 | 0.656 | 0.699 | 1.53 | 0.387 | 0.076 | 7.69 |
-| E-9 workers 74% as productive, full cost | 1.36 | 3.22 | 0.025 | 0.697 | 0.691 | 1.62 | 0.336 | 0.067 | 6.91 |
-| Exit taste shock σε = 0.05 | 1.14 | 2.65 | 0.025 | 0.670 | 0.635 | 1.64 | 0.348 | 0.070 | 6.67 |
-| Returns to scale α = 0.62 | 1.10 | 2.54 | 0.016 | 0.893 | 0.645 | 2.13 | 0.348 | 0.059 | 7.37 |
-| Returns to scale α = 0.72 | 0.945 | 3.30 | 0.023 | 0.447 | 0.642 | 1.36 | 0.254 | 0.089 | 6.00 |
-| Without the Ministry targets | 1.22 | 2.58 | 0.029 | 0.621 | 0.647 | 1.87 | 0.356 | 0.070 | 6.90 |
-| Persistence ρs = 0.80 | 1.27 | 2.59 | 0.024 | 0.698 | 0.640 | 1.66 | 0.378 | 0.074 | 6.47 |
-| Persistence ρs = 0.95 | 1.13 | 2.88 | 0.033 | 0.722 | 0.642 | 1.18 | 0.263 | 0.059 | 7.33 |
-| Age distribution targeted, ρs free | 0.869 | 2.40 | 0.019 | 0.547 | 0.587 | 1.73 | 0.316 | 0.074 | 8.56 |
-
-: Table A16: Free parameters in each refitted alternative.
-
 ## F.3. Model assumptions at the baseline parameters {#appF-3}
 
-[Table A17](#tblA17) extends [Table 9](#tbl9) with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
+[Table A15](#tblA15) extends [Table 9](#tbl9) with the cases that are not in the main text. These change one assumption and keep the other parameters, so several fit badly.
 
 | Assumption | Fit loss | Permit price | Equal limit | Users at 2024 cap |
 |:----------------------------------------|----------:|------------:|-----------:|-----------------:|
-| Eligibility redrawn every year | 0.064 | +0.68% | −0.067% | 1.2% |
-| E-9 workers 86% as productive, full cost | 0.094 | +0.38% | −0.019% | 2.0% |
-| E-9 workers 74% as productive, full cost | 0.182 | +0.09% | +0.000% | 0.0% |
-| Caps × 0.25 | 1.113 | +0.58% | +0.040% | 5.7% |
-| Premium level × 0.8 | 0.109 | +0.49% | −0.059% | 1.3% |
-| Premium level × 1.2 | 0.073 | +0.97% | −0.027% | 1.7% |
+| Eligibility redrawn every year | 0.195 | +0.90% | +0.021% | 2.0% |
+| E-9 workers 86% as productive, full cost | 0.217 | +0.57% | +0.008% | 2.3% |
+| E-9 workers 74% as productive, full cost | 0.477 | +0.27% | +0.000% | 0.0% |
+| Caps × 0.25 | 1.157 | +0.54% | −0.025% | 7.5% |
+| Premium level × 0.8 | 0.186 | +0.76% | +0.008% | 1.9% |
+| Premium level × 1.2 | 0.178 | +1.24% | +0.014% | 1.8% |
 
-: Table A17: Other model checks, other parameters at baseline.
+: Table A15: Other model checks, other parameters at baseline.
 
 # Appendix G. Checks Against Data We Did Not Target {#appG}
 
@@ -1070,38 +1018,34 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | Total workers | 0–9 | 10–19 | 20–49 | 50–99 | 100–199 | 200–299 |
 |:----------------------------|----------:|----------:|----------:|----------:|----------:|----------:|
 | Share of EPS firms, survey | 41% | 26% | 25% | 4% | 2% | 1% |
-| Share of EPS users, model | 57% | 23% | 16% | 2% | 1% | 0% |
+| Share of EPS users, model | 56% | 23% | 16% | 3% | 1% | 0% |
 | E-9 share of workers, survey | 52% | 34% | 26% | 17% | 11% | 6% |
-| E-9 share of workers, model | 34% | 34% | 32% | 22% | 16% | 12% |
+| E-9 share of workers, model | 34% | 34% | 31% | 22% | 16% | 12% |
 
-: Table A18: EPS firms by size and the E-9 share of their workforce: survey 2019 and model under the 2019 caps.
+: Table A16: EPS firms by size and the E-9 share of their workforce: survey 2019 and model under the 2019 caps.
 
-The model has more EPS users below 10 workers than the survey (57 percent against 41 percent) and gives small EPS firms
+The model has more EPS users below 10 workers than the survey (56 percent against 41 percent) and gives small EPS firms
 a lower E-9 share of workers (34 percent against 52 percent). It gets the decline of the E-9 share with size.
 
 ![Figure A5. EPS users by firm size and E-9 share of their workforce: survey and model.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_size.png){#figA5 width=6.3in}
 
 ## G.2. Other untargeted checks {#appG-2}
 
-[Table A19](#tblA19) lists the remaining checks. The change in E-9 workers per plant between 2019 and 2024 has both ends targeted; we show it because the model reaches both with one plant distribution.
+[Table A17](#tblA17) lists the remaining checks. The change in E-9 workers per plant between 2019 and 2024 has both ends targeted; we show it because the model reaches both with one plant distribution.
 
 | Check | Data | Model |
 |:----------------------------------------|-----------------:|----------:|
-| Plants aged 0–4 | 26.5% | 10.7% |
-| Average size of plants aged 0–4 relative to all | 0.60 | 0.37 |
 | Plants using EPS, 2019 | 8.9% | 7.5% |
-| E-9 workers per plant, change 2019 to 2024 | +18% | +15% |
-| EPS users at the 2019 cap | 18% (at or above) | 9% |
-| Median use of the 2019 cap | 60% | 51% |
-| Closure response to losing E-9 workers (slope on exposure, Lee, Peri, and Yang 2026) | 0.152 | 0.000 |
+| E-9 workers per plant, change 2019 to 2024 | +18% | +24% |
+| EPS users at the 2019 cap | 18% (at or above) | 10% |
+| Median use of the 2019 cap | 60% | 48% |
+| Closure response to losing E-9 workers (slope on exposure, Lee, Peri, and Yang 2026) | 0.152 | 0.006 |
 
-: Table A19: Untargeted checks.
+: Table A17: Untargeted checks.
 
 The closure slope is the model's clearest failure. In Lee, Peri, and Yang, firms more exposed to the stop in inflows closed more often. In the
 model EPS users rarely close: an EPS user exits only with probability $\delta$ and its value is far from the exit margin, so losing E-9 workers does not push it to exit. We treat this as a limitation
 ([Section 8](#sec8)). It means that the model says nothing about closures, and that it likely understates how much a loss of access costs.
-
-The share of young plants is also far too low. Productivity does not grow with age in the model, so most exit happens soon after entry. Targeting the age share changes the gain to the value in [Table A15](#tblA15).
 
 ## G.3. Replication package {#appG-3}
 

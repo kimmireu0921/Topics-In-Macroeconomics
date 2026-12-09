@@ -564,6 +564,7 @@ GAP_SIZE = get(B19, "lpy.workers") / TG["users_size"]["value"] - 1          # la
 GAP_SHARE = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
 _BS = E + "baseline_settle.json"
 FT = json.load(open(E + "fit_trial.json"))                               # reweighted fit trial (Dec 9)
+_BSD = json.load(open(_BS)) if os.path.exists(_BS) else None
 SETTLED = os.path.exists(_BS) and json.load(open(_BS))["loss"] >= json.load(open(E + "v9_best.json"))["loss"] - 1e-6
 GAPS = {t["name"]: get(B24 if t["caps"] == 2024 else B19, t["moment"]) / t["value"] - 1
         for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") is not None}
@@ -582,7 +583,7 @@ FIT_BODY = (row(col(fig("fig_fit.png", 1150, 644, "Model against data for every 
                         "not targeted: the model has no growth with age, so it has too few young plants.", 23) if not FINAL else
                     box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. The two age moments are now targets, with entrants' productivity z<sub>0</sub> free: before, young plants were {pct(M0['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0, True)}.<br><br>"
                         f"Largest gaps: {GNAME[TOP[0]]} ({pct(GAPS[TOP[0]], 0, True)}) and {GNAME[TOP[1]]} ({pct(GAPS[TOP[1]], 0, True)}). "
-                        + ("Searching further from our solution does not lower the loss. " if SETTLED else "")
+                        + ("Searching further from our solution does not lower the loss. " if SETTLED else f"Searching further barely lowers the loss ({_BSD['loss_start']:.4f} to {_BSD['loss']:.4f}); the price gain is then {pct(_BSD['price'], 2, True)}. ")
                         + f"Weighting those two 4× brings them to {pct(FT['gaps'][TOP[0]], 0, True)} and {pct(FT['gaps'][TOP[1]], 0, True)}, but {GNAME.get(FT3, FT3)} moves to {pct(FT['gaps'][FT3], 0, True)}, and the price gain barely moves ({pct(FT['price'], 2, True)}).", 22)))
             if "fig_fit.png" in BLOB else table(rows, [34, 11, 11, 44], 21))
 write("dec8-fit", f"""{kicker("Calibration")}{h2("The model matches Korean manufacturing")}

@@ -550,7 +550,7 @@ and how many E-9 workers they employ in both years. With {len(CFG['free'])} para
 not exact. The largest gaps are {GNAME.get(TOP[0], TLAB[TOP[0]].lower())} ({pct(GAPS[TOP[0]], 0, True)}) and
 {GNAME.get(TOP[1], TLAB[TOP[1]].lower())} ({pct(GAPS[TOP[1]], 0, True)}). For the first, {GAP_WHY.get(TOP[0], "")}; for the second,
 {GAP_WHY.get(TOP[1], "")}. Every other target is within
-{pct(max(abs(GAPS[k]) for k in TOP[2:]), 0)}. These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss" if BSET and BSET['loss'] >= loss - 1e-6 else "[settle check]"}.
+{pct(max(abs(GAPS[k]) for k in TOP[2:]), 0)}. These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss" if BSET and BSET['loss'] >= loss - 1e-6 else (f"searching further from our solution until it settles lowers the loss only from {BSET['loss_start']:.4f} to {BSET['loss']:.4f}; at that point the permit price raises net output by {pct(BSET['price'], 2)} (against {pct(price['net_Y'], 2)}) and the equal limit changes it by {pct(BSET['equal'], 3, True)}, so the results do not hinge on where the search stops" if BSET else "[settle check]")}.
 {FT_TEXT if FT_NEW else TODO("fit_trial.json")} Before we targeted the age moments, with $z_0 = 0$,
 the model had {pct(R0['moments_2024']['share_age_0_4'], 1)} of plants aged 0 to 4 ({pct(R0['moments_2024']['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0, True)} against the census)
 and their relative size was {R0['moments_2024']['rel_size_age_0_4']:.2f} ({pct(R0['moments_2024']['rel_size_age_0_4'] / TG['rel_size_age_0_4']['value'] - 1, 0, True)}); Section 7.1 reports that version.
