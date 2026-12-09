@@ -38,6 +38,8 @@ MSH = J("bunching/manufacturing_share_2024.json")
 C19 = J("bunching/census_targets_2019.json")
 BSET = opt("hopenhayn_project/eps_model/baseline_settle.json")
 FT = J("hopenhayn_project/eps_model/fit_trial.json")                   # reweighted fit trial (Dec 9)
+R0 = J("hopenhayn_project/eps_model/results_v9_noage.json")             # v10 baseline: z0 = 0, age moments untargeted
+L0 = J("hopenhayn_project/eps_model/v9_best_noage.json")["loss"]
 
 P, C, RUNS = R["params"], R["changes"], R["runs"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
@@ -353,11 +355,15 @@ workers and 0 if not, with $\\Pr(\\iota = 1) = e$. Productivity is $s = x z$, wh
 
 $$\\log z' = \\rho_s \\log z + \\sigma_s \\varepsilon', \\qquad \\varepsilon' \\sim N(0, 1),$$
 
-and entrants draw $z$ from its stationary distribution. The Pareto draw $x$ makes plants permanently
+and entrants draw $\\log z$ from a normal distribution with the stationary standard deviation and a mean $z_0$
+standard deviations above the incumbents' mean. The Pareto draw $x$ makes plants permanently
 different and gives the size distribution its thick tail. The shock $z$ is there for exit: without it a
 plant's productivity would never change after entry, and existing plants would close only through the
 exogenous shock $\\delta$ ({pct(P['delta'])} a year), far below the exit rate of {pct(TG['exit_rate']['value'])}. With it, {pct(RUNS['today_2024']['endo_exit_share'], 0)} of exits in
-the model are plants choosing to close, and $\\sigma_s$ is pinned down mainly by the exit rate (Table 4). A
+the model are plants choosing to close, and $\\sigma_s$ is pinned down mainly by the exit rate (Table 4). The
+shift $z_0$ is there for young plants: with $z_0 = 0$ the model has {pct(R0['moments_2024']['share_age_0_4'], 0)} of plants aged 0 to 4, against
+{pct(TG['share_age_0_4']['value'], 0)} in the census. It is pinned down by the census share and relative size of young plants
+(Section 5); the other targets alone leave it undetermined (Section 7.1). A
 plant combines core Korean workers $h$ with manual work $\\ell$:
 
 $$y = s\\,\\big(h^{{\\rho}} + \\lambda_j\\,\\ell^{{\\rho}}\\big)^{{\\alpha/\\rho}}, \\qquad \\ell = k + m,$$
@@ -464,18 +470,20 @@ ext_rows = [["Parameter", "Value", "Source"]] + [[LAB[k], f"{EXT[k]['value']:g}"
 FREE_LAB = dict(cm="EPS fixed cost, $c_m$", psi="Premium level, $\\psi$", lamA="Manual weight, light, $\\lambda_A$",
                 cfA="Operating cost, light, $c_{f,A}$", lamB="Manual weight, manual-intensive, $\\lambda_B$",
                 cfB="Operating cost, manual-intensive, $c_{f,B}$", shB="Share manual-intensive, $\\pi_B$",
-                sigma_s="Shock s.d., $\\sigma_s$", ce="Entry cost, $c_e$")
+                sigma_s="Shock s.d., $\\sigma_s$", ce="Entry cost, $c_e$", z0="Entrants' productivity shift, $z_0$")
 main_t = (ID or {}).get("jacobian", {}).get("main_target_for_param", {})
 TLAB = dict(avg_size="Average plant size", share_small="Plants with 1–4 workers", share_50plus="Plants with 50+ workers",
             exit_rate="Exit rate", users="Plants using EPS", eps_share_users="E-9 share at EPS firms",
             users_size="Workers at EPS firms", use_of_cap="Share of the 2019 cap used", eps_per_user_2019="E-9 workers per EPS plant, 2019",
-            eps_per_user="E-9 workers per EPS plant, 2024", share_age_0_4="Plants aged 0–4 (untargeted)")
+            eps_per_user="E-9 workers per EPS plant, 2024", share_age_0_4="Plants aged 0–4",
+            rel_size_age_0_4="Size of plants aged 0–4 ÷ all plants")
 free_rows = [["Parameter", "Value", "Most informative target"]] + [
     [FREE_LAB[k], f"{P[k]:.3f}", TLAB.get(main_t.get(k), "[identification run]") + (" (weakly identified; see Section 7.3)" if k == "lamA" and main_t else "")] for k in CFG["free"]]
 SRCT = dict(avg_size="Census 2024", share_small="Census 2024", share_50plus="Census 2024", exit_rate="Statistics Korea",
             users="Ministry ÷ census", eps_share_users="Lee, Peri, and Yang", users_size="Lee, Peri, and Yang",
-            use_of_cap="EPS survey 2019", eps_per_user_2019="Ministry", eps_per_user="Ministry", share_age_0_4="Census 2024")
-fmt = lambda name, v: f"{v:.2f}" if name in ("avg_size", "users_size", "eps_per_user", "eps_per_user_2019") else pct(v, 1)
+            use_of_cap="EPS survey 2019", eps_per_user_2019="Ministry", eps_per_user="Ministry", share_age_0_4="Census 2024",
+            rel_size_age_0_4="Census 2024")
+fmt = lambda name, v: f"{v:.2f}" if name in ("avg_size", "users_size", "eps_per_user", "eps_per_user_2019", "rel_size_age_0_4") else pct(v, 1)
 fit_rows = [["Moment", "Data", "Model", "Source"]]
 for t in CFG["targets"]:
     if t.get("value") is None or t["name"] not in TLAB or t.get("weight", 0) == 0:
@@ -486,8 +494,6 @@ for t in CFG["targets"]:
     fit_rows.append([TLAB[t["name"]], fmt(t["name"], t["value"]), fmt(t["name"], mv), SRCT.get(t["name"], "")])
 # Checks against data the model was not fit to (Prof. Hur, Dec 8: show a mix of hits and explained misses)
 fit_rows += [["*Not targeted*", "", "", ""],
-             ["Plants aged 0–4", pct(TG['share_age_0_4']['value'], 1), pct(B24['share_age_0_4'], 1), "Census 2024"],
-             ["Size of plants aged 0–4 ÷ all plants", f"{TG['rel_size_age_0_4']['value']:.2f}", f"{B24['rel_size_age_0_4']:.2f}", "Census 2024"],
              ["Average plant size, 2019", f"{C19['average_size']:.2f}", f"{B19['avg_size']:.2f}", "Census 2019"],
              ["Plants with 1–4 workers, 2019", pct(C19['share_1_4'], 1), pct(B19['share_small'], 1), "Census 2019"],
              ["Plants with 50+ workers, 2019", pct(C19['share_50plus'], 1), pct(B19['share_50plus'], 1), "Census 2019"],
@@ -498,6 +504,20 @@ fit_rows += [["*Not targeted*", "", "", ""],
 loss = json.load(open(os.path.join(E, "v9_best.json"))).get("loss")
 gap_size = get(B19, "lpy.workers") / TG["users_size"]["value"] - 1
 gap_share = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
+_tg = [t for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") is not None]
+GAPS = {t["name"]: get(B24 if t["caps"] == 2024 else B19, t["moment"]) / t["value"] - 1 for t in _tg}
+TOP = sorted(GAPS, key=lambda k: -abs(GAPS[k]))
+GAP_WHY = dict(share_age_0_4="the model can add young plants only by making plants exit sooner, and the exit rate is also a target",
+               users_size="the model has more very small EPS users than the 2019 EPS survey (Appendix G)",
+               eps_share_users="the model has more very small EPS users than the 2019 EPS survey (Appendix G)",
+               use_of_cap="the fixed cost of using EPS keeps the smallest users, who use the most of their cap, out",
+               exit_rate="young plants exit more often than older ones, so matching the age moments raises the exit rate")
+GNAME = dict(share_age_0_4="the share of young plants", users_size="the size of EPS firms", eps_share_users="the E-9 share of their workforce",
+             use_of_cap="the share of the 2019 cap used", exit_rate="the exit rate",
+             users="plants using EPS", eps_per_user="E-9 workers per EPS plant in 2024", eps_per_user_2019="E-9 workers per EPS plant in 2019")
+FT_NEW = "weighted" in FT                                                   # the v11 trial has run (fit_trial.py 4 share_age_0_4,users_size)
+FT3 = max((k for k in FT["gaps"] if k not in FT.get("weighted", TOP[:2])), key=lambda k: abs(FT["gaps"][k])) if FT_NEW else None
+FT_TEXT = (f"""Weighting the two largest gaps four times as heavily brings them to {pct(FT['gaps'][TOP[0]], 0, True)} and {pct(FT['gaps'][TOP[1]], 0, True)} but moves {GNAME.get(FT3, TLAB.get(FT3, FT3).lower())} to {pct(FT['gaps'][FT3], 0, True)} and raises the equal-weight loss to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 2)}, so we keep the equally weighted calibration.""") if FT_NEW else ""
 
 A(f"""# 5. Calibration
 
@@ -525,15 +545,15 @@ firm size with an elasticity of about one half. Its level, $\\psi$, is calibrate
 firms and the E-9 share of their workforce. A plant with no core Korean workers pays
 {prem(0):.2f} times the wage for a Korean manual worker and one with 150 core workers {prem(150):.2f} times.
 
-Table 5 reports the fit (loss {loss:.3f}). The model matches the size distribution, the exit rate, how many
-plants use EPS, and how many E-9 workers they employ in both years. With nine parameters for ten targets the
-fit is not exact: the model understates the size of EPS firms ({pct(gap_size, 0)}) and the E-9 share of
-their workforce ({pct(gap_share, 0)}), because it has more very small EPS users than the 2019 EPS survey (Appendix G).
-These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss, and " if BSET and abs(BSET['loss'] - loss) < 1e-6 else ""}calibrations started from random
-points end at worse fits (Section 7.3). Weighting those two targets four times as heavily lowers the largest gap to
-{pct(FT['max_gap'], 1)} but puts E-9 workers per EPS plant {pct(FT['gaps']['eps_per_user'], 0)} above the data and raises the equal-weight loss
-to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 2)}, so we keep
-the equally weighted calibration.
+Table 5 reports the fit (loss {loss:.3f}). The model matches the size distribution, how many plants use EPS,
+and how many E-9 workers they employ in both years. With {len(CFG['free'])} parameters for {len(_tg)} targets the fit is
+not exact. The largest gaps are {GNAME.get(TOP[0], TLAB[TOP[0]].lower())} ({pct(GAPS[TOP[0]], 0, True)}) and
+{GNAME.get(TOP[1], TLAB[TOP[1]].lower())} ({pct(GAPS[TOP[1]], 0, True)}). For the first, {GAP_WHY.get(TOP[0], "")}; for the second,
+{GAP_WHY.get(TOP[1], "")}. Every other target is within
+{pct(max(abs(GAPS[k]) for k in TOP[2:]), 0)}. These gaps come from the model rather than from the search: {"searching further from our solution until it settles does not lower the loss" if BSET and BSET['loss'] >= loss - 1e-6 else "[settle check]"}.
+{FT_TEXT if FT_NEW else TODO("fit_trial.json")} Before we targeted the age moments, with $z_0 = 0$,
+the model had {pct(R0['moments_2024']['share_age_0_4'], 1)} of plants aged 0 to 4 ({pct(R0['moments_2024']['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0, True)} against the census)
+and their relative size was {R0['moments_2024']['rel_size_age_0_4']:.2f} ({pct(R0['moments_2024']['rel_size_age_0_4'] / TG['rel_size_age_0_4']['value'] - 1, 0, True)}); Section 7.1 reports that version.
 
 {table(fit_rows, ["l", "r", "r", "l"])}
 
@@ -544,11 +564,8 @@ matches roughly: the share of plants using EPS in 2019, and the survey's cap use
 whose spread is not (Figure 1). Only {pct(B24.get('at_or_above_cap', float('nan')), 1)} of E-9 users are at
 their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. It has too few firms far
 below the cap, because the fixed cost of using EPS keeps very small users out. It holds technology fixed
-between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. It
-has too few young plants, and they are too small relative to the average: productivity does not grow with
-age, so most exit happens right after entry. And EPS users in the model almost never close, so it misses
-the closure response that Lee, Peri, and Yang (2026) estimate (Appendix G). Section 7 shows the results when
-the model is fit to the age distribution.
+between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. And EPS users in the model almost never close, so it misses the closure response that Lee, Peri, and Yang
+(2026) estimate (Appendix G).
 """)
 
 PL = RUNS["plans"]
@@ -643,18 +660,19 @@ REC_LAB = {"R_xi_0.22": "Premium slope ξ = 0.22 (firm-weighted survey slope)",
     "R_delta_0.003": "Exogenous exit δ = 0.3%", "R_gamma_ccdf": "Pareto tail from the census CCDF slope",
     "R_productivity_mid": "E-9 workers 86% as productive, full cost", "R_productivity_low": "E-9 workers 74% as productive, full cost",
     "R_sig_e_0.05": "Exit taste shock σε = 0.05", "R_alpha_0.62": "Returns to scale α = 0.62", "R_alpha_0.72": "Returns to scale α = 0.72",
-    "R_no_ministry_targets": "Without the Ministry targets", "R_rho_s_0.80": "Persistence ρs = 0.80", "R_rho_s_0.95": "Persistence ρs = 0.95",
-    "R_age_target": "Age distribution targeted, ρs free"}
+    "R_no_ministry_targets": "Without the Ministry targets", "R_rho_s_0.80": "Persistence ρs = 0.80", "R_rho_s_0.95": "Persistence ρs = 0.95"}
+C0 = R0["changes"]
 if RC:
     rrows = [["Alternative (all free parameters refit)", "Fit loss", "Equal limit", "Permit price"],
              ["Baseline", f"{loss:.3f}", pct(eq24['net_Y'], 3), pct(price['net_Y'], 2)]]
     rrows += [[REC_LAB.get(k, k), f"{v['loss']:.3f}", pct(v['equal'], 3), pct(v['price'], 2)] for k, v in RC.items()]
+    rrows += [["Without the age targets, $z_0 = 0$ (loss on the other ten targets)", f"{L0:.3f}", pct(C0['equal_vs_2024']['net_Y'], 3), pct(C0['price_vs_2024']['net_Y'], 2)]]
     rec_table = table(rrows) + "\n\n: Table 8. Robustness with recalibration."
-    lo = min(v["price"] for v in RC.values()); hi = max(v["price"] for v in RC.values())
-    eqm = max([abs(v["equal"]) for v in RC.values()] + [abs(eq24["net_Y"])])
+    lo = min([v["price"] for v in RC.values()] + [C0['price_vs_2024']['net_Y']]); hi = max([v["price"] for v in RC.values()] + [C0['price_vs_2024']['net_Y']])
+    eqm = max([abs(v["equal"]) for v in RC.values()] + [abs(eq24["net_Y"]), abs(C0['equal_vs_2024']['net_Y'])])
     worse = [(k, v["loss"]) for k, v in RC.items() if v["loss"] > 2 * loss]
     WORSE_LAB = {"R_productivity_low": "the version with E-9 workers 74 percent as productive",
-                 "R_age_target": "the version that targets the age distribution", "R_xi_0.22": "the version with the flatter premium slope"}
+                 "R_xi_0.22": "the version with the flatter premium slope"}
     rec_text = (f"Across these alternatives the equal limit never moves net output by more than {pct(eqm, 2)}, while "
                 f"the permit-price gain ranges from {pct(lo, 2, True)} to {pct(hi, 2, True)}. The gain is largest with a flatter "
                 f"premium schedule and smallest when E-9 workers are less productive."
@@ -692,8 +710,8 @@ if ID and "jacobian" in ID:
     MS = opt("hopenhayn_project/eps_model/multistart_check.json")
     if MS and MS.get("starts"):
         _ms = MS["starts"]
-        ident_text += (f" Calibrations started from random points (Appendix D) end at worse fits than ours (losses {min(x['loss'] for x in _ms):.3f} to "
-                       f"{max(x['loss'] for x in _ms):.3f}, against {loss:.3f}) but at different parameters, and their permit-price gains range from "
+        ident_text += (f" For the calibration without the age targets, calibrations started from random points (Appendix D) end at worse fits (losses {min(x['loss'] for x in _ms):.3f} to "
+                       f"{max(x['loss'] for x in _ms):.3f}, against {L0:.3f}) but at different parameters, and their permit-price gains range from "
                        f"{pct(min(x['price'] for x in _ms), 2)} to {pct(max(x['price'] for x in _ms), 2)}, while the equal limit stays within "
                        f"{pct(max(abs(x['equal']) for x in _ms), 2)}. The targets therefore support the ranking of the two reforms more firmly than the size of the access gain.")
     g = ID.get("grid")
@@ -709,31 +727,22 @@ import math as _m
 YSC = {r["z0"]: r for r in J("hopenhayn_project/eps_model/young_scan.json")}
 YV = opt("hopenhayn_project/eps_model/young_v11.json") or {}
 _hl = _m.log(0.5) / _m.log(EXT["rho_s"]["value"])
-young_text = (f"**Young plants.** In the baseline, entrants draw $z$ from its stationary distribution, so young plants do not "
-              f"grow on average. A natural way to make them grow is to have entrants draw $z$ below its mean, so that it rises over "
-              f"their first years (half-life {_hl:.1f} years at $\\rho_s = {EXT['rho_s']['value']:g}$). In our model this moves both age "
-              f"moments the wrong way. At the baseline parameters, entrants starting one standard deviation below the mean give "
-              f"{pct(YSC[-1.0]['share_age_0_4'], 1)} of plants aged 0 to 4 and a relative size of {YSC[-1.0]['rel_size_age_0_4']:.2f} "
-              f"(baseline {pct(YSC[0.0]['share_age_0_4'], 1)} and {YSC[0.0]['rel_size_age_0_4']:.2f}; census "
-              f"{pct(TG['share_age_0_4']['value'], 1)} and {TG['rel_size_age_0_4']['value']:.2f}), and the loss on the ten targets rises "
-              f"from {YSC[0.0]['loss']:.3f} to {YSC[-1.0]['loss']:.3f}: entrants that start lower exit more often at once, and the "
-              f"survivors are smaller. Starting entrants above the mean moves both age moments toward the data but worsens the other "
-              f"targets. ")
-_ys, _ya = YV.get("Y_z0_same"), YV.get("Y_z0_age")
+_ys = YV.get("Y_z0_same")
+young_text = (f"**Young plants.** Without the shift $z_0$, entrants draw $z$ from its stationary distribution and the model has far too "
+              f"few young plants ({pct(R0['moments_2024']['share_age_0_4'], 1)} aged 0 to 4, against {pct(TG['share_age_0_4']['value'], 1)} in the census), "
+              f"and they are too small ({R0['moments_2024']['rel_size_age_0_4']:.2f} of the average size, against {TG['rel_size_age_0_4']['value']:.2f}). "
+              f"A natural fix is to have entrants start below the mean, so that $z$ rises over their first years (half-life {_hl:.1f} years at "
+              f"$\\rho_s = {EXT['rho_s']['value']:g}$) and young plants grow. In our model this moves both age moments the wrong way: with entrants "
+              f"one standard deviation below the mean, {pct(YSC[-1.0]['share_age_0_4'], 1)} of plants are aged 0 to 4 and their relative size is "
+              f"{YSC[-1.0]['rel_size_age_0_4']:.2f}, because entrants that start lower exit at once and the survivors are small. ")
 if _ys:
-    young_text += (f"Refitting all parameters to the same ten targets with the starting point $z_0$ (in standard deviations of $\\log z$) "
-                   f"free does not improve the fit: the search ends at $z_0 = {_ys['params']['z0']:.2f}$ with a loss of {_ys['loss']:.3f} "
-                   f"(baseline {loss:.3f}), so we keep $z_0 = 0$. ")
-if _ya:
-    young_text += (f"Adding the two age moments as targets gives $z_0 = {_ya['params']['z0']:.2f}$, {pct(_ya['fit']['share_age_0_4'], 1)} of plants "
-                   f"aged 0 to 4 with relative size {_ya['fit']['rel_size_age_0_4']:.2f}, closer to the census, at the cost of a higher exit "
-                   f"rate ({pct(_ya['fit']['exit_rate'], 1)} against {pct(TG['exit_rate']['value'], 1)}) and less use of the 2019 cap "
-                   f"({_ya['fit']['use_of_cap']:.2f} against {TG['use_of_cap']['value']:.2f}). "
-                   f"In that version the permit price raises net output by {pct(_ya['price'], 2)} (baseline {pct(price['net_Y'], 2)}) and the "
-                   f"equal limit changes it by {pct(_ya['equal'], 3)} (baseline {pct(eq24['net_Y'], 3)}), so the ranking of the two policies "
-                   f"does not depend on how young plants are modeled.")
-if not (_ys and _ya):
-    young_text += TODO("young_v11.json")
+    young_text += (f"Freeing $z_0$ without the age targets does not improve the fit to the other ten targets (loss {_ys['loss']:.3f} against "
+                   f"{L0:.3f}), so those targets do not pin it down. With the age targets, $z_0 = {P['z0']:.2f}$: entrants start above the "
+                   f"incumbents' mean, more of them survive their first years, and young plants are more numerous and closer to the average size. ")
+young_text += (f"The cost is a higher exit rate ({pct(B24['exit_rate'], 1)} against {pct(TG['exit_rate']['value'], 1)}). Without the age "
+               f"targets the permit price raises net output by {pct(C0['price_vs_2024']['net_Y'], 2)} (baseline {pct(price['net_Y'], 2)}) and the "
+               f"equal limit changes it by {pct(C0['equal_vs_2024']['net_Y'], 3)} (baseline {pct(eq24['net_Y'], 3)}), so the ranking of the two "
+               f"policies does not depend on how young plants are modeled.")
 
 PC = opt("hopenhayn_project/eps_model/price_clear.json")
 clear_text = (" At the permit price that clears the market, some plants are indifferent; we split them so that E-9 use equals $M$ "
@@ -745,8 +754,8 @@ A(f"""# 7. Robustness
 
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit (Table 8). We also refit the
-model without the two Ministry targets (Appendix F gives the refitted parameters), at two other values of productivity persistence, and with the
-census age distribution as an additional target. {rec_text}
+model without the two Ministry targets (Appendix F gives the refitted parameters), at two other values of productivity persistence, and
+without the two age targets. {rec_text}
 
 {rec_table}
 

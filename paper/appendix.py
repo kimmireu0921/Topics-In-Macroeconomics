@@ -137,6 +137,7 @@ also not be the same unit. The share of plants using EPS, {pct(TG['users']['valu
          ["The extra cost of Korean manual workers is a resource cost", "Unfilled jobs, not higher pay (Facts 5 and 6)", "Treated as pay, Section 6.2"],
          ["One base cap schedule; no industry or regional uplifts", "The survey does not say which firms have them", "Caps 1.2 times the base, Table 9"],
          ["Permanent Pareto productivity with an AR(1) shock", "Size tail of the census", "Other tail, persistence, Table 8"],
+         ["Entrants' AR(1) draw is shifted by $z_0$ standard deviations", "Share and size of young plants in the census", "$z_0 = 0$ without the age targets, Section 7.1"],
          ["Korean labor supply is fixed; wages clear one market", "Keeps the experiments about allocation", "Limitation, Section 8"],
          ["E-9 workers do not choose plants", "Workplace changes need approval", "Limitation, Section 8"]],
         "Assumptions.", ["l", "l", "l"], key="assume")
@@ -228,9 +229,12 @@ workers, and {pct(B19['at_or_above_cap'], 0)} of users are at it, against {pct(B
 ## D.1. Search
 
 """)
-    A(f"""The calibrated parameters come from a local random search from the previous calibration, with 8 candidates per round over {len(CFG['free'])} free
-parameters, for 40 rounds, and a Nelder–Mead refinement of 120 steps. Each candidate solves the economy twice, under the 2024 and the 2019 rules. The
-loss fell from 0.17 to {loss:.3f}.""")
+    YA = J(E + "young_v11.json")["Y_z0_age"]
+    A(f"""The calibration without the age targets ($z_0 = 0$, {len(CFG['free']) - 1} free parameters, ten targets) comes from a local random search with
+8 candidates per round, for 40 rounds, and a Nelder–Mead refinement of 120 steps; its loss is {g['L0']:.3f}. Each candidate solves the economy twice,
+under the 2024 and the 2019 rules. From those parameters, with $z_0$ free and the two age moments added, we ran the same kind of random search for
+150 rounds and then until 15 rounds in a row at the smallest step brought no improvement. The loss on all {len(g['_tg'])} targets fell from
+{YA['loss_start']:.3f} to {loss:.3f}.""")
     if BS:
         A(f"""
 We then ran the baseline through the stopping rule of the refitted alternatives (Section 7.1, Appendix F), starting from the reported
@@ -239,17 +243,19 @@ permit-price gain from {pct(price, 2, True)} to {pct(BS['price'], 2, True)} with
 """)
     if MS and MS.get("starts"):
         lo, hi = min(s["loss"] for s in MS["starts"]), max(s["loss"] for s in MS["starts"])
+        P0 = g["R0"]["params"]
         A(f"""
-As a check that the search did not stop at a local optimum, we drew {MS['draws']} random points over the parameter box ({MS['solved']} of them solve) and ran
-the local search from the best {len(MS['starts'])}. <<multi>> lists them. The starts end at losses between {lo:.3f} and {hi:.3f}, against {loss:.3f} for the reported
-parameters, which are the best of the points we found. The other fits sit at different parameters and give permit-price gains from
+For the calibration without the age targets, as a check that the search did not stop at a local optimum, we drew {MS['draws']} random points over the parameter box ({MS['solved']} of them solve) and ran
+the local search from the best {len(MS['starts'])}. <<multi>> lists them. The starts end at losses between {lo:.3f} and {hi:.3f}, against {g['L0']:.3f} for that
+calibration, which is the best of the points we found. The other fits sit at different parameters and give permit-price gains from
 {pct(min(x['price'] for x in MS['starts']), 2, True)} to {pct(max(x['price'] for x in MS['starts']), 2, True)}; the equal limit stays small in all of them. A search from more starting points might find a fit as good as ours with a different gain, which is why we read the gain as a range.
 """)
         tab([["Start", "Loss at start", "Loss at end", "$\\lambda_B$", "$c_m$", "$\\psi$", "Permit price", "Equal limit"],
-             ["Reported parameters", "", f"{loss:.3f}", num(P["lamB"]), num(P["cm"]), num(P["psi"]), pct(price, 2, True), pct(eq24, 3, True)]]
+             ["Without the age targets", "", f"{g['L0']:.3f}", num(P0["lamB"]), num(P0["cm"]), num(P0["psi"]),
+              pct(g["C0"]["price_vs_2024"]["net_Y"], 2, True), pct(g["C0"]["equal_vs_2024"]["net_Y"], 3, True)]]
             + [[s["tag"].replace("draw", "Random draw "), f"{s['start_loss']:.2f}", f"{s['loss']:.3f}", num(s["lamB"]), num(s["cm"]), num(s["psi"]),
                 pct(s["price"], 2, True), pct(s["equal"], 3, True)] for s in MS["starts"]],
-            "Multistart check of the calibration: random starting points for the reported targets.", key="multi")
+            "Multistart check of the calibration without the age targets: random starting points.", key="multi")
     else:
         A("\n" + TODO("multistart_check.json") + "\n")
     if jac:
@@ -267,14 +273,14 @@ percent), and at 10 percent this is also true of $c_m$ and $\\psi$. The share of
 """)
     get = g["get"]
     gaps = [abs(get(B24 if t["caps"] == 2024 else B19, t["moment"]) / t["value"] - 1) for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value")]
-    n_in = {7: "Seven", 8: "Eight", 9: "Nine", 10: "All"}[sum(x < 0.10 for x in gaps)]
+    _w = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    n_in = _w[sum(x < 0.10 for x in gaps)] if sum(x < 0.10 for x in gaps) < len(gaps) else "All"
     A(f"""## D.3. Fit
 
-{fig('fig_fit.png', 'Figure A3. Model divided by data, minus one, for every target and for the untargeted share of young plants.', '5.6in')}
+{fig('fig_fit.png', 'Figure A3. Model divided by data, minus one, for every target.', '5.6in')}
 
-{n_in} of the {len(gaps)} targets are within 10 percent of the data. The largest gaps are workers at EPS firms
-({pct(1 - B19['lpy']['workers'] / TG['users_size']['value'], 0)} too low) and the E-9 share at EPS firms
-({pct(1 - B19['lpy']['mean_share'] / TG['eps_share_users']['value'], 0)} too low).
+{n_in} of the {len(gaps)} targets are within 10 percent of the data. The largest gaps are {g['GNAME'].get(g['TOP'][0])}
+({pct(g['GAPS'][g['TOP'][0]], 0, True)}) and {g['GNAME'].get(g['TOP'][1])} ({pct(g['GAPS'][g['TOP'][1]], 0, True)}).
 """)
 
     # ------------------------------------------------------------------------------------------------ E. More results
@@ -335,7 +341,7 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 Each alternative is refit from the baseline parameters by the local search of Appendix D. The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
 improvement, or 200 rounds. <<refits>> shows the loss at both points and the results at the settled parameters. {n_better} of the
-{len(RC)} checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+{len(RC or {})} checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
 more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 """)
     if RC and R30:
@@ -388,8 +394,6 @@ a lower E-9 share of workers ({pct(ms['0-10']['eps_share'], 0)} against {pct(sz[
 """)
     PERm = lambda d: d["eps_per_user"]
     tab([["Check", "Data", "Model"],
-         ["Plants aged 0–4", pct(TG["share_age_0_4"]["value"], 1), pct(B24["share_age_0_4"], 1)],
-         ["Average size of plants aged 0–4 relative to all", num(TG["rel_size_age_0_4"]["value"]), num(B24["rel_size_age_0_4"])],
          ["Plants using EPS, 2019", pct(TG["users_2019"]["value"], 1), pct(B19["users"], 1)],
          ["E-9 workers per plant, change 2019 to 2024", pct(MIN["e9_workers_mfg"]["2024"] / MIN["e9_workplaces_mfg"]["2024"] / (MIN["e9_workers_mfg"]["2019"] / MIN["e9_workplaces_mfg"]["2019"]) - 1, 0, True),
           pct(PERm(B24) / PERm(B19) - 1, 0, True)],
@@ -400,11 +404,11 @@ a lower E-9 share of workers ({pct(ms['0-10']['eps_share'], 0)} against {pct(sz[
     A("""The closure slope is the model's clearest failure. In Lee, Peri, and Yang, firms more exposed to the stop in inflows closed more often. In the
 model EPS users rarely close: an EPS user exits only with probability $\\delta$ and its value is far from the exit margin, so losing E-9 workers does not push it to exit. We treat this as a limitation
 (Section 8). It means that the model says nothing about closures, and that it likely understates how much a loss of access costs.
-
-The share of young plants is also far too low. Productivity does not grow with age in the model, so most exit happens soon after entry. Targeting the age share changes the gain to the value in <<refits>>.
 """)
     text = "\n".join(out)
     for k, v in ref.items():
         text = text.replace(f"<<{k}>>", f"Table A{v}")
+    for k in ("refits", "multi"):                          # tables whose run has not finished yet
+        text = text.replace(f"<<{k}>>", "**[table pending]**")
     assert "<<" not in text, text[text.index("<<"):][:40]
     return text
