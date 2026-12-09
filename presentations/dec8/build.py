@@ -679,8 +679,10 @@ if RC:   # with the refits in, the ranges cover exactly what the robustness char
 PROD_LOW = (RC.get("R_productivity_low") or TR["A2_productivity_low"])["price"]
 HEAD = ["Change (one at a time, others fixed)", "Permit price", "Equal limit", "Users at 2024 cap"]
 if RC and "fig_robust.png" in BLOB:
-    rc_lo, rc_hi = min(v["price"] for v in RC.values()), max(v["price"] for v in RC.values())
-    rc_eq = max(abs(v["equal"]) for v in RC.values())
+    _na = dict(price=C0["price_vs_2024"]["net_Y"], equal=C0["equal_vs_2024"]["net_Y"])   # the calibration without the age targets
+    rc_lo = min([v["price"] for v in RC.values()] + [_na["price"]])
+    rc_hi = max([v["price"] for v in RC.values()] + [_na["price"]])
+    rc_eq = max([abs(v["equal"]) for v in RC.values()] + [abs(_na["equal"])])
     write("dec8-robust-a", f"""{h2("Robustness: the size link never matters; the price gain is a range")}
 {row(col(fig("fig_robust.png", 900, 690, "Price gain and equal-limit change under every robustness check"), "0 0 920px"),
      col(box(f"<b>Equal limit:</b> never more than {pct(max(rc_eq, eq_max), 2)} of net output.<br><br><b>Permit price:</b> positive in every check, from {pct(min(rc_lo, pr_lo), 2, True)} to {pct(max(rc_hi, pr_hi), 2, True)}. It depends most on the premium slope and on how productive E-9 workers are.", 24)
@@ -689,7 +691,8 @@ if RC and "fig_robust.png" in BLOB:
           [("Chart", f'''"The obvious next question is how much to trust these numbers. So we changed every parameter we set from outside, refitting the model each time, and we relaxed the main assumptions. The equal limit never moves net output by more than {pct(max(rc_eq, eq_max), 2)}. So the size result holds everywhere."'''),
            ("Price", f'''"The price gain is positive in every check, but its size moves around, from {pct(min(rc_lo, pr_lo), 2)} to {pct(max(rc_hi, pr_hi), 2)}. So read {pct(price["net_Y"], 1)} as a middle value, not a precise number. What moves it most is the premium slope and how productive EPS workers are. If they're only 74 percent as productive as a Korean worker, at full cost, the gain drops to {pct(PROD_LOW, 2)}. But in the survey that's only the first year. After that, firms rate them at 87 to 96 percent."''')])
     rc_rows = [["Check (all free parameters refit)", "Fit loss", "Permit price", "Equal limit"]] + [
-        [RC_LAB.get(n, n), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)] for n, v in RC.items()]
+        [RC_LAB.get(n, n), f"{v['loss']:.3f}", pct(v["price"], 2, True), pct(v["equal"], 3, True)] for n, v in RC.items()] + [
+        ["Without the age targets, z<sub>0</sub> = 0 (loss on the other ten targets)", f"{L0:.3f}", pct(_na["price"], 2, True), pct(_na["equal"], 3, True)]]
     write("dec8-robust-b", f"""{h2("Robustness checks with refitting: the numbers")}
 {table(rc_rows, [52, 14, 17, 17], 19)}""",
           [("Table", '"The numbers behind the chart, for questions. The fit loss shows how well each refit matches the same targets."')])
@@ -834,7 +837,7 @@ if FINAL:
 
     _ys = YV["Y_z0_same"]
     write("dec8-young", f"""{h2("Young plants: entrants start at a different productivity")}
-{table([["", "Plants aged 0–4", "Their size ÷ average", "Exit rate", "Permit price", "Equal limit"],
+{table([["", "Plants aged <span style=\"white-space:nowrap\">0–4</span>", "Their size ÷ average", "Exit rate", "Permit price", "Equal limit"],
         ["Data (census 2024; exit: Statistics Korea)", pct(TG['share_age_0_4']['value'], 1), f"{TG['rel_size_age_0_4']['value']:.2f}", pct(TG['exit_rate']['value'], 1), "", ""],
         ["Before: entrants drawn like incumbents (z<sub>0</sub> = 0)", pct(M0['share_age_0_4'], 1), f"{M0['rel_size_age_0_4']:.2f}", pct(M0['exit_rate'], 1), pct(C0['price_vs_2024']['net_Y'], 2, True), pct(C0['equal_vs_2024']['net_Y'], 3, True)],
         ["Entrants one s.d. below the mean (earlier parameters)", pct(YSC[-1.0]['share_age_0_4'], 1), f"{YSC[-1.0]['rel_size_age_0_4']:.2f}", "", "", ""],
