@@ -59,7 +59,9 @@ def make(p, cap, Mx, v, e0=None):
 
 def targets(v):
     extra = [dict(t, weight=1) for t in CFG["targets"] if t["name"] in v.get("add", [])]
-    return [t for t in TARGETS if t["name"] not in v.get("drop", [])] + extra
+    out = [t for t in TARGETS if t["name"] not in v.get("drop", [])] + extra
+    w = v.get("weights", {})                   # optional per-target weights (fit trial after Dec 8)
+    return [dict(t, weight=w.get(t["name"], t["weight"])) for t in out]
 
 
 def fit(p, v):

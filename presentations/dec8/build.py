@@ -53,7 +53,7 @@ ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", 
 if FINAL:
     ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", "dec8-eligibility", "dec8-question",
              "dec8-data", "dec8-fact-users", "dec8-fact-capuse", "dec8-fact-2023", "dec8-fact-access", "dec8-fact-hiring", "dec8-fact-wages",
-             "dec8-model-map", "dec8-model-prod", "dec8-model-premium", "dec8-model-rules", "dec8-model-plant", "dec8-model-eq", "dec8-experiments",
+             "dec8-model-map", "dec8-model-prod", "dec8-model-premium", "dec8-model-rules", "dec8-model-plant", "dec8-model-eq", "dec8-model-why", "dec8-experiments",
              "dec8-params", "dec8-fit", "dec8-untargeted", "dec8-valid-hist", "dec8-res-equal", "dec8-res-why", "dec8-res-tilt",
              "dec8-res-price", "dec8-res-access", "dec8-res-decomp", "dec8-res-quota", "dec8-res-summary", "dec8-robust-a", "dec8-young",
              "dec8-policy", "dec8-limits", "dec8-advice", "dec8-links", "dec8-refs",
@@ -311,7 +311,7 @@ open(os.path.join(SL, "dec8-cover.html"), "w").write(f'''<section id="dec8-cover
 write("dec8-answer", f"""{kicker("Our answer, in one slide")}{h2("The size rule barely matters; access and the number of EPS workers do")}
 {cards([card(pct(eq24['net_Y'], 2), "change in net output if every eligible plant got the <b>same cap</b>, with no link to size"),
         card(pct(price['net_Y'], 2, True), "if the same EPS workers went to <b>any plant willing to pay a permit price</b>", True),
-        card(pct(q125['net_Y'], 1, True), "if there were <b>25% more EPS workers</b>, through wider access")])}
+        card(pct(q125['net_Y'], 1, True), "if <b>wider eligibility</b> put 25% more EPS workers to use" if FINAL else "if there were <b>25% more EPS workers</b>, through wider access")])}
 {box("Why: the legal caps rarely bind, in our model and in the data (when caps more than doubled in 2023, EPS firms barely grew their EPS workforce). What holds plants back is whether they can use EPS at all. The price gain depends on how costly it is for small plants to hire Korean manual workers, and on how productive EPS workers are.")}
 {foot("Model of Korean manufacturing calibrated to 2024 and 2019 data; same total EPS workers in the first two experiments.")}""",
       [("Why start here", f'''"Let me give you the answer up front, so you know where we're going. There are three numbers on this slide."'''),
@@ -632,14 +632,14 @@ write("dec8-res-mech", f"""{kicker("Mechanism")}{h2("With a price, EPS workers m
 {box("Large plants find Koreans easily, so an EPS worker saves them little; with a price they switch to Korean workers. The workers move to mid-sized plants, where Korean manual workers are scarcest.", 23)}""",
       [("Top table", f'"Where EPS workers go. Today {pct(byh_t['30-1e+09'])} are at plants with 30 or more core Koreans, where Korean workers are easy to find. With a price, {pct(byh_p['10-30'])} of them are at plants with 10 to 29 core Koreans."'),
        ("Bottom table", '"Individual plants: the top plant gives up its EPS workers and hires Koreans instead; the workers go where they save the most."')], on=(2, 4))
-write("dec8-res-quota", f"""{kicker("Result 4")}{h2("The number of EPS workers in use matters far more than how caps depend on size")}
+write("dec8-res-quota", f"""{kicker("Result 4")}{h2("Wider eligibility, which puts more EPS workers to use, matters far more than the size rule" if FINAL else "The number of EPS workers in use matters far more than how caps depend on size")}
 {fig("fig_quota.png", 1664, 600, "Change in net output and Korean consumption against the number of EPS workers")}
-{foot("Same rules; the eligible share adjusts. Korean households' consumption = net output minus EPS workers' wages. The 2024 quota was not filled, so more EPS workers would need wider access, not only a larger quota.")}""",
+{foot("The E-9 workforce in use changes and the eligible share rises or falls to absorb it: wider or narrower eligibility, not a larger quota (the 2024 quota was not filled). Korean consumption = net output minus EPS workers' wages." if FINAL else "Same rules; the eligible share adjusts. Korean households' consumption = net output minus EPS workers' wages. The 2024 quota was not filled, so more EPS workers would need wider access, not only a larger quota.")}""",
       [("Chart", f'''"For comparison, what if there were simply more EPS workers? 25 percent more raises net output by about {pct(q125["net_Y"], 1)}. Korean households gain less, {pct(q125["welfare_korean"], 1)}, because a lot of the extra output goes to the EPS workers as wages."'''),
        ("Caveat", f'''"But remember, in 2024 the manufacturing quota was only {pct(MIN["mfg_new_permits_issued"]["2024"] / MIN["mfg_quota"]["2024"])} used. So this isn't a case for raising the quota. More workers would only come if more plants could use EPS."''')])
 write("dec8-res-summary", f"""{kicker("Putting it together")}{h2("Where the gains are: access and quantity, not the size rule")}
 {fig("fig_summary.png", 1664, 600, "Gains from each change")}
-{foot(f"Korean households' consumption: permit price {pct(price['welfare_korean'], 2, True)}, 25% more EPS workers {pct(q125['welfare_korean'], 2, True)}.")}""",
+{foot(f"Korean households' consumption: permit price {pct(price['welfare_korean'], 2, True)}, " + ("wider eligibility with 25% more EPS workers " if FINAL else "25% more EPS workers ") + f"{pct(q125['welfare_korean'], 2, True)}.")}""",
       [("Chart", f'''"Here's everything side by side. Reshaping the caps gives almost nothing. A permit price gives about {pct(price["net_Y"], 1)} of net output, and 25 percent more workers about {pct(q125["net_Y"], 1)}. For Korean households it's closer, {pct(price["welfare_korean"], 2)} against {pct(q125["welfare_korean"], 2)}, because with a price there are no extra wages to pay out."''')])
 def trow(lab, k):
     v = TR.get(k, {})
@@ -696,7 +696,7 @@ write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
 {row(col(h3("What we learn") + bullets([
     f"<b>The size rule is not where output is lost.</b> Removing the link to size: {pct(eq24['net_Y'], 2)}; {"the best reshaping of the caps: " + pct(tilt_best, 2, True) if tilt_best > 0 else "no reshaping of the caps we tried raises output"}. When caps rose 2.2–3× in 2023, E-9 workers per workplace rose {pct(PER('2024') / PER('2019') - 1)}",
     f"<b>Access is.</b> Letting any plant buy permits: {pct(price['net_Y'], 2, True)} net output, {pct(price['welfare_korean'], 2, True)} Korean households' consumption, with the same E-9 workforce",
-    f"<b>Quantity matters, through access.</b> 25% more EPS workers: {pct(q125['net_Y'], 1, True)}; but the quota was only {pct(YF('2024'))} used in 2024 and {pct(YF('2025'))} in 2025"], 24)),
+    f"<b>Quantity matters, through {'wider eligibility' if FINAL else 'access'}.</b> 25% more EPS workers: {pct(q125['net_Y'], 1, True)}; but the quota was only {pct(YF('2024'))} used in 2024 and {pct(YF('2025'))} in 2025"], 24)),
      col(h3("For policy") + bullets([
     "<b>Raising or reshaping caps is a weak lever</b>: few plants are at their cap",
     "<b>Reform who can use EPS</b>: eligibility rules, the Korean-recruitment requirement, the points system and the paperwork",
@@ -749,6 +749,22 @@ write("dec8-advice", f"""{h2("Prof. Hur's advice after each talk, and what we di
       [("Table", '"This slide keeps track of how the project changed. After each talk Professor Hur told us what to fix, and the right column is what we did about it before the next one."')])
 
 if FINAL:
+    # every model element needs a stated reason (Prof. Hur, Dec 8, said twice)
+    _ex = CFG["external"]
+    WHY = [("Two plant types, light and manual-intensive", f"Only some plants need many manual workers: {pct(TG['users']['value'], 1)} of plants use EPS (Fact 1)",
+            "λ<sub>A</sub>, λ<sub>B</sub>, π<sub>B</sub>, c<sub>f,A</sub>, c<sub>f,B</sub>: chosen to match users, plant sizes and exit"),
+           ("Pareto productivity x", "A few very large plants: the census size tail", f"γ = {_ex['gamma']['value']:g}, set from the census tail of plants with 50+ workers"),
+           ("Persistent shock z", f"Incumbents shrink and close: the exit rate is {pct(TG['exit_rate']['value'], 1)}, the exogenous shock only {pct(P['delta'], 1)}",
+            f"σ<sub>s</sub> chosen to match the exit rate; ρ<sub>s</sub> = {_ex['rho_s']['value']:g} held fixed and varied in robustness"),
+           ("Extra cost of Korean manual workers", "Small plants cannot fill manual jobs with Koreans, yet do not pay them more (Facts 5–6)",
+            f"ξ = {_ex['xi']['value']:g} from the survey's size slope; ψ chosen to match cap use"),
+           ("Fixed cost of using EPS", "Few tiny EPS users; the median EPS firm uses about 60% of its cap (Fact 2)", "c<sub>m</sub> chosen to match cap use"),
+           ("Random eligibility", "Access, not the cap, limits most firms (Facts 2–4)", "e is not chosen: it adjusts until all E-9 workers are used"),
+           ("Logit exit shocks", "A numerical device that smooths the exit choice; σ<sub>ε</sub> → 0 gives Hopenhayn's cutoff", f"σ<sub>ε</sub> = {_ex['sig_e']['value']:g}, refit at 0.05 in robustness"),
+           ("Free entry", "Standard Hopenhayn closure: the number of plants is endogenous", "c<sub>e</sub> chosen with the others")]
+    write("dec8-model-why", f"""{h2("Why each part of the model is there")}
+{table([["Model element", "What in the data it answers", "Its parameters and how they are set"]] + [[f"<b>{a}</b>", b, c] for a, b, c in WHY], [24, 40, 36], 20)}""",
+          [("Table", '"The professor asked us to give a reason for every piece of the model. Each row is one piece, the fact it is there to explain, and how its parameters are set. The logit shocks are the one piece with no economic job: they only make the exit choice smooth enough to solve."')])
     write("dec8-eligibility", f"""{h2("Who may use EPS, and why the rules exist")}
 {row(col(h3("The rules") + bullets([
     "A plant must first look for Korean workers through a public employment office, and may apply only if it could not hire: 14 days of search in most sectors in 2023, 7 days in 2026",
