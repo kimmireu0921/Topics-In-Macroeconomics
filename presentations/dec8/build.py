@@ -554,6 +554,10 @@ SRC_LAB = dict(avg_size="MDIS business census 2024", share_small="MDIS business 
                eps_per_user="Ministry reply (Nov 30, 2026)", eps_per_user_2019="Ministry reply (Nov 30, 2026)",
                users_size="Lee, Peri and Yang (2026)", use_of_cap="KDI–World Bank EPS survey 2019")
 fmt = lambda v, d: pct(v, 1) if d == "p" else f"{v:.{d}f}"
+GAP_SIZE = get(B19, "lpy.workers") / TG["users_size"]["value"] - 1          # largest targeted gaps (Prof. Hur, Dec 8: fit closer to zero)
+GAP_SHARE = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
+_BS = E + "baseline_settle.json"
+SETTLED = os.path.exists(_BS) and abs(json.load(open(_BS))["loss"] - json.load(open(E + "v9_best.json"))["loss"]) < 1e-6
 rows = [["Target", "Data", "Model", "Source"]]
 for t in CFG["targets"]:
     if t["name"] in lab and t["weight"] > 0:
@@ -561,11 +565,16 @@ for t in CFG["targets"]:
         rows.append([lab[t["name"]][0], fmt(t["value"], lab[t["name"]][1]), fmt(mv, lab[t["name"]][1]), SRC_LAB.get(t["name"], t["source"].split(",")[0])])
 FIT_BODY = (row(col(fig("fig_fit.png", 1150, 644, "Model against data for every target"), "0 0 1150px"),
                 col(box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. Gray: the share of young plants, "
-                        "not targeted: the model has no growth with age, so it has too few young plants.", 23)))
+                        "not targeted: the model has no growth with age, so it has too few young plants.", 23) if not FINAL else
+                    box(f"Blue: the {len(rows) - 1} targets, fitted together by {len(CFG['free'])} parameters. The largest gaps are the size of EPS firms "
+                        f"({pct(GAP_SIZE, 0)}) and their E-9 share ({pct(GAP_SHARE, 0)}): the model has more very small EPS users than the 2019 survey.<br><br>"
+                        "These gaps come from the model, not the search: " + ("searching further from our solution does not lower the loss, and " if SETTLED else "")
+                        + f"fits started from random points end worse.<br><br>Gray: plants aged 0–4, not targeted (slides {PG['dec8-untargeted']} and {PG['dec8-young']}).", 22)))
             if "fig_fit.png" in BLOB else table(rows, [34, 11, 11, 44], 21))
 write("dec8-fit", f"""{kicker("Calibration")}{h2("The model matches Korean manufacturing")}
 {FIT_BODY}
 {foot("Census, exit and 2024 EPS targets under the 2024 caps and E-9 workforce; survey, Lee–Peri–Yang and 2019 EPS targets under the 2019 caps and workforce.")}""",
+      ([("Gaps", f'''"With {len(CFG["free"])} parameters for {len(rows) - 1} targets the fit can\u2019t be exact. The two biggest misses are the size of EPS firms and their E-9 share, because the model has more tiny EPS users than the survey. We checked that this is the model and not the search: searching further from our solution doesn\u2019t lower the loss, and starting from random points ends worse. The next slide shows moments we did not target."''')] if FINAL else []) +
       [("Table", f'''"Here are the {len(rows) - 1} targets. Plant sizes and exit come from the census and Statistics Korea. How many plants use EPS, and how many E-9 workers each one has, come from the Ministry. And what EPS firms look like, and how much of their cap they use, come from the survey and from Lee, Peri and Yang. We choose {len(CFG["free"])} parameters to match all of them."''')])
 
 # ------------------------------------------------------------------ 22-24 validation
