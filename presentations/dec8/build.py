@@ -4,6 +4,7 @@ Audience: people who do not know the topic. Presenters by part: PARTS below."""
 import json, os, sys
 
 ROOT, FIRST = sys.argv[1], int(sys.argv[2])
+FINAL = os.environ.get("FINAL") == "1"   # the standalone final deck: the Dec 8 talk plus the changes made after it
 SL = os.path.join(ROOT, "project/slides")
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = os.path.join(HERE, "../../hopenhayn_project/eps_model/")
@@ -14,7 +15,7 @@ PE = json.load(open(os.path.join(HERE, "../../bunching/premium_evidence.json")))
 SB = json.load(open(E + "baseline/survey_binding.json"))
 ML = json.load(open(os.path.join(HERE, "mlfs_2026h1.json")))
 RV = json.load(open(E + "v8_review.json"))
-BLOB = json.load(open(os.path.join(HERE, "blobs.json")))
+BLOB = json.load(open(os.path.join(HERE, "blobs_final.json" if FINAL else "blobs.json")))   # image addresses differ by deck
 MIN = json.load(open(os.path.join(HERE, "../../data_requests/ministry_response_2026-11-30.json")))
 TD = {d["title"].split(".")[0]: d for d in json.load(open(E + "tests_data.json"))["items"]}
 TG = {t["name"]: t for t in CFG["targets"]}
@@ -35,6 +36,12 @@ D8N = [d for d in json.load(open(E + "tests_data.json"))["items"] if d.get("numb
 P, C = R["params"], R["changes"]
 B24, B19 = R["moments_2024"], R["moments_2019"]
 RUNS = R["runs"]
+AP = json.load(open(E + "access_price.json"))                       # permit price with restricted access (after Dec 8)
+WD = json.load(open(E + "welfare_decomp.json"))["price_vs_2024"]    # where the consumption gain comes from
+MSH = json.load(open(os.path.join(HERE, "../../bunching/manufacturing_share_2024.json")))
+C19 = json.load(open(os.path.join(HERE, "../../bunching/census_targets_2019.json")))
+YSC = {r["z0"]: r for r in json.load(open(E + "young_scan.json"))}
+YV = json.load(open(E + "young_v11.json"))
 
 ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", "dec8-question",
          "dec8-data", "dec8-fact-users", "dec8-fact-capuse", "dec8-fact-2023", "dec8-fact-access", "dec8-fact-hiring", "dec8-fact-wages",
@@ -43,17 +50,32 @@ ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", 
          "dec8-res-price", "dec8-res-quota", "dec8-res-summary", "dec8-robust-a", "dec8-policy", "dec8-limits", "dec8-refs",
          # backup slides, for questions
          "dec8-approach", "dec8-valid-size", "dec8-valid-who", "dec8-res-mech", "dec8-robust-b"]
+if FINAL:
+    ORDER = ["dec8-cover", "dec8-answer", "dec8-shortage", "dec8-eps", "dec8-caps", "dec8-eligibility", "dec8-question",
+             "dec8-data", "dec8-fact-users", "dec8-fact-capuse", "dec8-fact-2023", "dec8-fact-access", "dec8-fact-hiring", "dec8-fact-wages",
+             "dec8-model-map", "dec8-model-prod", "dec8-model-premium", "dec8-model-rules", "dec8-model-plant", "dec8-model-eq", "dec8-experiments",
+             "dec8-params", "dec8-fit", "dec8-untargeted", "dec8-valid-hist", "dec8-res-equal", "dec8-res-why", "dec8-res-tilt",
+             "dec8-res-price", "dec8-res-access", "dec8-res-decomp", "dec8-res-quota", "dec8-res-summary", "dec8-robust-a", "dec8-young",
+             "dec8-policy", "dec8-limits", "dec8-advice", "dec8-links", "dec8-refs",
+             "dec8-approach", "dec8-valid-size", "dec8-valid-who", "dec8-res-mech", "dec8-robust-b"]
 BACKUP = ORDER[ORDER.index("dec8-refs") + 1:]
 TOTAL = FIRST - 1 + len(ORDER)
-NUMBERED = ORDER[:ORDER.index("dec8-limits") + 1]       # references and backup slides carry no page number
+NUMBERED = ORDER[:ORDER.index("dec8-links" if FINAL else "dec8-limits") + 1]       # references and backup slides carry no page number
 LAST = FIRST - 1 + len(NUMBERED)
 PG = {k: FIRST + i for i, k in enumerate(ORDER)}
 SERIF, SANS = "'Source Serif 4', Georgia, serif", "'IBM Plex Sans', Arial, sans-serif"
 NAVY, INK, BODY, MUTED, RUST, STEEL = "#000000", "#000000", "#000000", "#6b6b6b", "#a8432c", "#2f5d8a"
-COURSE = "ISA6327 Topics in Macroeconomics · Prof. Sewon Hur · December 8, 2026"
-LOGO = "/_blob/921ccfeb3c9f6d9c3ed1cc4a5be8bdd4"
+COURSE = "ISA6327 Topics in Macroeconomics · Prof. Sewon Hur · " + ("December 15, 2026" if FINAL else "December 8, 2026")
+LOGO = BLOB.get("_logo", "/_blob/921ccfeb3c9f6d9c3ed1cc4a5be8bdd4")
+REPO = "https://github.com/kimmireu0921/Topics-In-Macroeconomics"
+DECK_ALL = "https://claude.ai/artifact/232yGbzBu7EdLqBGKQZ3jE"         # every talk of the semester
+DECK_FINAL = "https://claude.ai/artifact/15ENfEoXZsK8TApxN9TK7r"       # this final version only
 EQS = ["(1) y = s·(h^ρ + λₜ ℓ^ρ)^(α/ρ), ℓ = k + m", "(2) cost of k = w·(1 + ψ(1 + h)^−ξ); of m = w", "(3) Eligible (share e): m ≤ q(h + k), h + k &lt; 300",
        "(4) Price: m at w + p; equal limit: m ≤ L", "(5) Stay with Pr(stay | s); entry: ∫V dν = cₑ", "(6) Σμ(h + k) = N, Σμ m = M"]
+if FINAL:   # notation after Dec 8: j for the plant type (t read as time), the productivity argument written out, E-9 summed over eligible plants
+    EQS = [e.replace("λₜ", "λ<sub>j</sub>") for e in EQS]
+    EQS[4] = "(5) Stay with Pr(stay | s); entry: ∫V(s) dν(s) = cₑ"
+    EQS[5] = "(6) Σ∫(h + k) dμ = N, Σ<sub>j</sub>∫m dμ<sub>j,1</sub> = M"
 
 
 def pct(x, d=0, sign=False):
@@ -188,7 +210,7 @@ def notes(blocks, sid=None):
 
 
 import re as _re
-_FS = os.path.join(HERE, "font_scale.json")
+_FS = os.path.join(HERE, "font_scale_final.json" if FINAL else "font_scale.json")
 SCALE = json.load(open(_FS)) if os.path.exists(_FS) else {}
 
 
@@ -217,14 +239,25 @@ for _k in BACKUP:
     PRESENTER[_k] = None
 
 
+J_FIX = [("Σ<sub>t,ι</sub> ∫m dμ<sub>t,ι</sub> = M", "Σ<sub>j</sub> ∫m dμ<sub>j,1</sub> = M"),
+         ("<sub>t,1</sub> dν", "<sub>j,1</sub>(s) dν(s)"), ("<sub>t,0</sub> dν", "<sub>j,0</sub>(s) dν(s)"),
+         ("<sub>t,ι</sub>", "<sub>j,ι</sub>"), ("<sub>f,t</sub>", "<sub>f,j</sub>"), ("f<sub>t</sub>", "f<sub>j</sub>"), ("λ<sub>t</sub>", "λ<sub>j</sub>"),
+         ("Σ<sub>t</sub>", "Σ<sub>j</sub>"), ("μ<sub>t</sub>", "μ<sub>j</sub>"), ("Pr(t)", "Pr(j)"), ("type t ∈", "type j ∈")]
+
+
 def presenter(i, dark=False):
+    if FINAL or i not in PRESENTER:
+        return ""
     return (f'<p style="position:absolute; top:56px; right:136px; width:480px; font-family:{SANS}; font-size:24px; font-weight:600; '
             f'text-align:right; color:{"#c9d1de" if dark else MUTED}">{"Presenter: " + PRESENTER[i] if PRESENTER[i] else "Backup slide"}</p>')
 
 
 def write(i, body, blocks, on=None):
     band = on is not None
-    body = scale_fonts(body, SCALE.get(i, 1.0)) + presenter(i)
+    body = scale_fonts(body, SCALE.get(i, SCALE.get("*", 1.0))) + presenter(i)
+    if FINAL:
+        for a, b in J_FIX:
+            body = body.replace(a, b)
     html = (f'<section id="{i}" data-transition="fade" style="display:flex; flex-direction:column; gap:24px; padding:120px 128px {220 if band else 140}px; background:#ffffff">\n'
             f'{body}{eqs(on) if band else ""}{page(i)}{course()}{logo()}{notes(blocks, i)}\n</section>\n')
     open(os.path.join(SL, i + ".html"), "w").write(html)
@@ -267,9 +300,10 @@ open(os.path.join(SL, "dec8-cover.html"), "w").write(f'''<section id="dec8-cover
 <p style="position:absolute; top:120px; left:128px; width:1600px; font-family:{SANS}; font-size:30px; color:#c9d1de">{COURSE}</p>
 <h1 style="position:absolute; top:200px; left:128px; width:1664px; font-family:{SERIF}; font-size:84px; font-weight:600; line-height:1.1; color:#f7f5f0">Who should get Korea's<br>guest workers?</h1>
 <p style="position:absolute; top:420px; left:128px; width:1664px; font-family:{SANS}; font-size:36px; line-height:1.4; color:#c9d1de">Plant size, access and output under the Employment Permit System</p>
-<p style="position:absolute; top:520px; left:128px; width:1600px; padding-left:28px; border-left:6px solid #e07a5f; font-family:{SERIF}; font-size:38px; line-height:1.3; color:#f7f5f0">Does tying EPS workers to plant size distort which plants operate and grow, and how much would output change if the same workers were allocated differently?</p>
+{'<p style="position:absolute; top:470px; left:128px; width:1664px; font-family:' + SANS + '; font-size:26px; color:#e9c46a">Final version, with the changes made after the December 8 talk</p>' if FINAL else ''}
+<p style="position:absolute; top:{560 if FINAL else 520}px; left:128px; width:1600px; padding-left:28px; border-left:6px solid #e07a5f; font-family:{SERIF}; font-size:38px; line-height:1.3; color:#f7f5f0">Does tying EPS workers to plant size distort which plants operate and grow, and how much would output change if the same workers were allocated differently?</p>
 <p style="position:absolute; bottom:96px; left:128px; width:1664px; font-family:{SANS}; font-size:26px; line-height:1.5; color:#f7f5f0">Sara Ambre Chekroune · Yitang Donny Chen · Kim Mireu (Mimi) · Julian Henry Raymundo · Zachary Benjamin Yoo<br><span style="color:#c9d1de">Yonsei University GSIS</span></p>
-<p style="position:absolute; bottom:40px; left:128px; width:1300px; font-family:{SANS}; font-size:16px; color:#9aa6b8">Photo: Banwol industrial complex, Ansan, December 1979 (KOGL Type 1, via Wikimedia Commons)</p>{presenter("dec8-cover", dark=True)}{page("dec8-cover", dark=True)}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '''"Good afternoon, everyone. I'm Julian, and I'm presenting today with Mimi, Benjamin, Sara and Donny. Korea brings in low-skilled foreign workers through what's called the Employment Permit System, or EPS. Our question is simple: who should get those workers? The law ties how many a plant can hire to its size, and we ask whether that costs the economy output."''')])}
+<p style="position:absolute; bottom:40px; left:128px; width:1300px; font-family:{SANS}; font-size:16px; color:#9aa6b8">Photo: Banwol industrial complex, Ansan, December 1979 (KOGL Type 1, via Wikimedia Commons)</p>{presenter("dec8-cover", dark=True)}{page("dec8-cover", dark=True)}{logo()}{notes(sid="dec8-cover", blocks=[("Title", '''"This is the final version of our project. Korea brings in low-skilled foreign workers through the Employment Permit System, or EPS, and the law ties how many a plant can hire to its size. We ask whether that costs output, and what a different allocation of the same workers would do. Compared with the December 8 talk, it adds the changes we made after the professor's comments."''')] if FINAL else [("Title", '''"Good afternoon, everyone. I'm Julian, and I'm presenting today with Mimi, Benjamin, Sara and Donny. Korea brings in low-skilled foreign workers through what's called the Employment Permit System, or EPS. Our question is simple: who should get those workers? The law ties how many a plant can hire to its size, and we ask whether that costs the economy output."''')])}
 </section>
 ''')
 
@@ -377,11 +411,11 @@ write("dec8-fact-capuse", f"""{kicker("Fact 2")}{h2("Fact 2. Most EPS firms are 
 # ------------------------------------------------------------------ fact: the 2023 cap increase (Ministry)
 YS = [y for y in sorted(WP)]
 write("dec8-fact-2023", f"""{h2("Fact 3. When caps more than doubled in 2023, EPS firms barely grew their EPS workforce")}
-{fig("fig_cap_rise.png", 1664, 520, "Legal caps against E-9 workers per workplace, index 2019 = 100")}
+{fig("fig_cap_rise.png", 1664, 520, "Legal cap for plants with 5, 10 and 20 Korean workers (left) and E-9 workers per manufacturing workplace (right), 2019 to 2025")}
 {box(f"Caps for plants with up to 50 Korean workers rose 2.2 to 3 times, the per-plant limit on new permits was abolished, and the 2024 quota was not filled. Yet E-9 workers per workplace rose only from {PER('2019'):.2f} to {PER('2024'):.2f} (+{pct(PER('2024') / PER('2019') - 1)}). <b>For most firms the cap was not what held them back.</b>", 23)}
 {foot("Ministry reply (Nov 30, 2026): E-9 workplaces and workers by industry, summed over manufacturing (KSIC C, incl. shipbuilding); cap rules, annex 1. Year-end; the 2022 schedule applied from September 2022.")}""",
-      [("Chart", f'''"Fact three is the cleanest test we have of whether caps bind. In September 2023 the government raised the caps a lot. The blue line is the cap for plants with up to 50 Korean workers, as an index. It went up to between 2.2 and 3 times its 2019 level. The orange line is E-9 workers per workplace, from the Ministry. It went from {PER("2019"):.1f} in 2019 to just {PER("2024"):.1f} in 2024."'''),
-       ("Box", f'''"If caps were binding for most firms, that orange line should have jumped. It went up by less than a fifth. To be fair, the number adjusts slowly, because permits last about three years. But it's still a small move for such a big change in the rules."''')])
+      [("Chart", f'''"Fact three is the cleanest test we have of whether caps bind. In September 2023 the government raised the caps a lot. On the left, a plant with 5 Korean workers could hire 5 EPS workers in 2019 and 15 after 2023; a plant with 20 went from 10 to 30. On the right is E-9 workers per workplace, from the Ministry. It went from {PER("2019"):.2f} in 2019 to just {PER("2024"):.2f} in 2024."'''),
+       ("Box", f'''"If caps were binding for most firms, that line should have jumped. It went up by less than a fifth. To be fair, the number adjusts slowly, because permits last about three years. But it's still a small move for such a big change in the rules."''')])
 
 # ------------------------------------------------------------------ fact: access and the quota (Ministry)
 QY = ["2015", "2016", "2017", "2018", "2019", "2022", "2023", "2024", "2025"]
@@ -430,7 +464,9 @@ write("dec8-model-prod", f"""{kicker("Model")}{h2("Environment and technology")}
 {bullets([
     "<b>h</b>: core Korean workers; <b>ℓ</b>: manual work, done by Korean manual workers <b>k</b> or EPS workers <b>m</b>, one for one",
     f"<b>λ<sub>t</sub></b>: weight on manual work, {P['lamA']:.3f} for light plants and {P['lamB']:.2f} for manual-intensive plants; ρ = 1 − 1/1.5",
-    "Korean labor N is fixed and supplied at wage w; the E-9 workforce M is fixed. One good; annual periods; stationary equilibrium"], 24)}""",
+    "Korean labor N is fixed and supplied at wage w; the E-9 workforce M is fixed. One good; annual periods; stationary equilibrium"]
+    + ([f"<b>ι</b> is the plant's EPS status (1 = may hire EPS workers), drawn once at entry; e is the probability that ι = 1",
+        f"<b>Why z:</b> it makes incumbents shrink and close. The exit rate is {pct(TG['exit_rate']['value'], 1)} but the exogenous shock δ only {pct(P['delta'], 1)}; with z, {pct(RUNS['today_2024']['endo_exit_share'])} of exits are plants' choices"] if FINAL else []), 24)}""",
       [("Equations", f'''"Let's start with production. A plant combines core Korean workers with manual work. Manual work can be done by a Korean or by an EPS worker, one for one. Productivity has a permanent part, with a Pareto tail so that a few plants get very large, and a part that changes every year. When it enters, a plant also learns its type and whether it's eligible for EPS."''')], on=(1,))
 
 # ------------------------------------------------------------------ 15. premium
@@ -438,7 +474,7 @@ write("dec8-model-premium", f"""{kicker("Model")}{h2("Korean manual workers cost
 {eqbox("cost of a Korean manual worker = w·(1 + ψ(1 + h)<sup>−ξ</sup>); &nbsp;cost of an EPS worker = w, plus a fixed c<sub>m</sub>", 30)}
 {table([["Core Korean workers h", "0", "7", "28", "150"], ["Cost of a Korean manual worker ÷ wage"] + [f"{PREM(x):.2f}" for x in (0, 7, 28, 150)]], [44, 14, 14, 14, 14], 26)}
 {bullets(["The extra cost captures Fact 5: small plants cannot fill manual jobs with Koreans",
-          "It is a <b>real cost</b> (empty jobs, recruiting), not pay (Fact 6)",
+          ("It is a <b>hiring cost</b> (empty jobs, recruiting) that no worker receives: all Korean workers earn the same wage w (Fact 6)" if FINAL else "It is a <b>real cost</b> (empty jobs, recruiting), not pay (Fact 6)"),
           f"Calibrated: ψ = {P['psi']:.2f}, ξ = {P['xi']:.2f}. An EPS worker saves this extra cost, so EPS is worth most to small plants"], 25)}""",
       [("Equation", f'''"This is where Fact 5 comes in. Hiring a Korean manual worker costs a plant more than the wage, and the smaller the plant, the more it costs. At a plant with no core staff it's {PREM(0):.1f} times the wage. At a plant with 150 core workers it's about {PREM(150):.1f}."'''),
        ("Why", f'''"And following Fact 6, that extra cost is empty jobs and recruiting, not higher pay. An EPS worker costs just the wage, so hiring one saves exactly this extra cost."''')], on=(2,))
@@ -461,7 +497,7 @@ write("dec8-model-plant", f"""{kicker("Model")}{h2("The plant's problem")}
 {eqbox("V<sub>t,ι</sub>(s) = π<sub>t,ι</sub>(s) + σ<sub>ε</sub> log(1 + e<sup>C(s)/σ<sub>ε</sub></sup>), &nbsp;&nbsp;C(s) = β(1 − δ)·E[V<sub>t,ι</sub>(s′) | s]", 27)}
 {eqbox("Pr(stay | s) = 1 / (1 + e<sup>−C(s)/σ<sub>ε</sub></sup>); &nbsp;&nbsp;exit probability = 1 − (1 − δ)·Pr(stay | s)", 27)}
 {bullets(["An EPS worker costs w and a Korean manual worker more, so an eligible plant that uses EPS fills its manual work with EPS workers, up to its cap",
-          "Exit: an exogenous shock δ, then a logit choice to stay (σ<sub>ε</sub> = 0.1 only smooths the choice)"], 24)}""",
+          (f"Exit: an exogenous shock δ, then a choice to stay with Type I extreme-value (logit) shocks, a numerical device that only smooths the choice: as σ<sub>ε</sub> → 0 it becomes Hopenhayn's cutoff rule. Refit at σ<sub>ε</sub> = 0.05: price {pct(RC['R_sig_e_0.05']['price'], 2, True)}, equal limit {pct(RC['R_sig_e_0.05']['equal'], 3, True)}" if FINAL else "Exit: an exogenous shock δ, then a logit choice to stay (σ<sub>ε</sub> = 0.1 only smooths the choice)")], 24)}""",
       [("Equations", f'''"Now the plant's problem. Every year a plant chooses its core workers, Korean manual workers and EPS workers to maximize profit, within the EPS rule. Its value is today's profit plus the option to keep going. It stays open if the future is worth more than closing. The logit term here just smooths that choice."''')], on=(5,))
 
 # ------------------------------------------------------------------ 18. equilibrium
@@ -656,7 +692,7 @@ write("dec8-policy", f"""{h2("What we learn, and what it means for policy")}
     "<b>Raising or reshaping caps is a weak lever</b>: few plants are at their cap",
     "<b>Reform who can use EPS</b>: eligibility rules, the Korean-recruitment requirement, the points system and the paperwork",
     "<b>A priced permit</b> (a levy or an auction, with the revenue returned) would send workers to the plants that value them most",
-    "<b>Say who loses</b>: under a price the smallest plants give up EPS workers to mid-sized plants"], 24)))}
+    (f"<b>Say who loses</b>: under a price, Korean manual jobs fall {pct(-(RUNS['price']['korean_manual'] / RUNS['today_2024']['korean_manual'] - 1))} and the wage {pct(-WD['wage_change'], 1)}, and the smallest plants give up EPS workers to mid-sized plants" if FINAL else "<b>Say who loses</b>: under a price the smallest plants give up EPS workers to mid-sized plants")], 24)))}
 {box(f"The access gain rests on the extra cost of Korean manual workers being a real cost, not pay, and on EPS workers being nearly as productive as Koreans; across our tests it ranges from {pct(pr_lo, 2, True)} to {pct(pr_hi, 2, True)}. Welfare here leaves out the EPS workers themselves.", 23)}""",
       [("Left", f'''"So what do we take from all this? Three things. First, the size rule, which looked like the obvious distortion, isn't where output is lost, and the 2023 cap increase is a real-world check that agrees. Second, access is what matters. Third, more workers help, but only if more plants can actually use EPS, because the quota isn't full anymore."'''),
        ("Right", f'''"For policy, that means changing the caps won't do much. Reform should focus on who can use EPS. A permit price is one way to send workers where they save the most. But it also moves workers away from the smallest plants, and we think that has to be said openly."'''),
@@ -667,6 +703,7 @@ write("dec8-limits", f"""{kicker("Conclusion")}{h2("Limitations, and the data th
     f"<b>EPS users rarely close in the model</b>; Lee, Peri and Yang find that exposed firms closed more often",
     "<b>Too few EPS firms far below their cap</b>: the fixed cost of using EPS keeps tiny users out",
     "<b>Eligibility is random</b>; in reality rules and the points system decide. Redrawing it over time changes little",
+    *(["<b>Manufacturing only</b>: all percentages are of manufacturing output; other sectors are outside the model"] if FINAL else []),
     "<b>EPS workers are outside the model</b>: we count their wages, not their wider welfare",
     "<b>Data that would settle these</b>: employment-insurance records of E-9 and Korean workers by plant, exits by E-9 status, and applications by plant size. The Ministry does not hold them in tables"], 25)}""",
       [("Bullets", f'''"Before we finish, we want to be upfront about what the model leaves out. For the numbers, the key inputs are the extra cost of hiring Korean manual workers and how productive EPS workers are. For interpretation, the model probably understates how fragile EPS firms are. Employment-insurance records by plant would settle most of this. The Ministry doesn't keep them as tables, so that's the natural next step."''')])
@@ -683,8 +720,101 @@ write("dec8-refs", f"""{h2("References")}
 {foot("We worked with the AI assistant Claude (Anthropic) for literature search, fact-checking, coding, model runs and drafting, in line with the course AI policy.")}""",
       [("Close", f'''"That's our talk. Thank you, and we're happy to take questions."''')])
 
+# ------------------------------------------------------------------ after the Dec 8 talk: Prof. Hur's advice, week by week (both decks)
+ADVICE = [
+    ("Oct 13<br>Four project ideas", "EPS and sales-tiered card fees are the most promising, since both have a threshold firms respond to. Check the data for bunching.",
+     "Bunching tests on the business census and the small-business survey: no bunching at the card-fee tiers, so we chose EPS."),
+    ("Oct 27<br>First EPS model", "If plants bunch at the cap steps, the model must show it. Use a Pareto tail for productivity. Write down every assumption.",
+     "Pareto productivity tail, a grid that lets plants bunch at every cap step, and a written list of assumptions."),
+    ("Nov 3<br>Survey and bunching", "Understand the baseline before running policies: policy functions, who uses EPS and why, whether the cap binds. Keep the model simple.",
+     "Policy functions and checks of whether the cap binds, by plant size, under the 2019 and 2024 caps."),
+    ("Nov 17<br>Model and targets", "The cap-share parameter is not supported by the survey. Use random eligibility with the full legal cap, and send a complete model write-up.",
+     "Model v8: random eligibility and the full legal cap; the full write-up was sent that week."),
+    ("Nov 24<br>Settled model", "Justify the extra cost of Korean manual workers. Use as many targets as parameters. Check the 0.00% equal limit. Tilt the cap schedule.",
+     "Premium slope from the survey; ρ, ξ, δ and γ set from data or the literature; the variable that clears each market reported; the cap-tilt experiment."),
+    ("Dec 8<br>Final talk", "Explain the taste shock and fix the notation. Add untargeted moments. Say why the eligibility rules exist. Limit open access to manufacturing's share. Show Fact 3 in levels.",
+     "All in the paper and this deck: the rules and their aims, untargeted checks, access versus price, the consumption breakdown, young plants, redrawn charts."),
+]
+write("dec8-advice", f"""{h2("Prof. Hur's advice after each talk, and what we did")}
+{table([["Talk", "What he advised", "What we did"]] + [[f"<b>{a}</b>", b, c] for a, b, c in ADVICE], [16, 44, 40], 21)}""",
+      [("Table", '"This slide keeps track of how the project changed. After each talk Professor Hur told us what to fix, and the right column is what we did about it before the next one."')])
+
+if FINAL:
+    write("dec8-eligibility", f"""{h2("Who may use EPS, and why the rules exist")}
+{row(col(h3("The rules") + bullets([
+    "A plant must first look for Korean workers through a public employment office, and may apply only if it could not hire: 14 days of search in most sectors in 2023, 7 days in 2026",
+    "Manufacturing plants with fewer than 300 regular workers, or capital of 8 billion won or less; since late 2023, larger root-industry plants outside the capital area too",
+    "Applications are ranked by points; lower-ranked plants wait for a later round",
+    "A committee under the Prime Minister sets the sectors and the number of workers each year"], 23)),
+     col(h3("Their stated aims") + bullets([
+    "Let small firms that cannot find Korean workers hire foreign workers",
+    "Keep the stay temporary, so workers do not settle permanently",
+    "Limit the effect on Korean workers: changes are made “while minimizing the effect on the Korean labor market” (Ministry, 2022)"], 23)))}
+{box("For 2026 the government cut the E-9 quota from 130,000 to 80,000 and raised the cap uplift for plants outside the capital area from 20% to 30%.", 23)}
+{foot("Act on the Employment of Foreign Workers, Articles 1, 4, 6 and 8; Ministry of Employment and Labor press releases (Dec 29, 2022; Sep 2023; Dec 22, 2025; 2026); Suwon City business support portal.")}""",
+          [("Rules", '"Since our results say access is what matters, it helps to know who decides access today. A plant has to try to hire Koreans first, it has to be small enough, and then it is ranked by points."'),
+           ("Aims", '"The rules have reasons. They protect Korean jobs and keep the program temporary. So when we say wider access raises output, there is a cost on the other side, which we come back to at the end."')])
+
+    untg = [["Not targeted", "Data", "Model", "Source"],
+            ["Plants aged 0–4", pct(TG['share_age_0_4']['value'], 1), pct(B24['share_age_0_4'], 1), "Census 2024"],
+            ["Size of plants aged 0–4 ÷ all plants", f"{TG['rel_size_age_0_4']['value']:.2f}", f"{B24['rel_size_age_0_4']:.2f}", "Census 2024"],
+            ["Average plant size, 2019", f"{C19['average_size']:.2f}", f"{B19['avg_size']:.2f}", "Census 2019"],
+            ["Plants with 1–4 workers, 2019", pct(C19['share_1_4'], 1), pct(B19['share_small'], 1), "Census 2019"],
+            ["Plants with 50+ workers, 2019", pct(C19['share_50plus'], 1), pct(B19['share_50plus'], 1), "Census 2019"],
+            ["Plants using EPS, 2019", pct(TG['users_2019']['value'], 1), pct(B19['users'], 1), "Ministry ÷ census 2019"],
+            ["Median use of the 2019 cap", pct(H['median']), pct(RUNS['hist_2019']['median']), "EPS survey 2019"],
+            ["EPS users at or above the 2019 cap", pct(H['at_or_above_cap']), pct(B19['at_or_above_cap']), "EPS survey 2019"],
+            ["Closure response to losing E-9 workers", "0.152", f"{B19['slope_lpy']:.3f}", "Lee, Peri and Yang (2026)"]]
+    write("dec8-untargeted", f"""{h2("Checks against data the model was not fit to")}
+{table(untg, [42, 14, 14, 30], 22)}
+{box("Hits: the 2019 size distribution, EPS use in 2019 and the share of users at their cap. Misses, with reasons: too few young plants (productivity does not grow with age), and almost no closure response (EPS users rarely exit in the model).", 22)}""",
+          [("Table", '"The professor asked for moments we did not target. The model gets the 2019 plant sizes and EPS use about right without being fit to them. It misses on young plants and on closures, and we say why rather than hide it."')])
+
+    _acc = lambda a: min(AP["rows"].values(), key=lambda r: abs(r["access"] - a))
+    _alist = [MSH["share_establishments"], MSH["share_workers"], AP["e_2024"], 0.3, 0.5, 1.0]
+    _alab = {MSH["share_establishments"]: " (manufacturing's share of establishments)", MSH["share_workers"]: " (its share of workers)",
+             AP["e_2024"]: " (today's eligible share)", 1.0: " (any plant)"}
+    write("dec8-res-access", f"""{h2("Access, not the price, does the work")}
+{table([["Plants that may buy permits", "Price ÷ wage", "E-9 workforce used", "Net output", "Korean consumption"]] +
+       [[pct(_acc(a)["access"], 1) + _alab.get(a, ""), f"{_acc(a)['p_over_w']:.2f}", pct(_acc(a)["eps_used_share"]),
+         pct(_acc(a)["net_Y"], 2, True), pct(_acc(a)["welfare_korean"], 2, True)] for a in _alist], [40, 13, 17, 15, 15], 23, hi=(5,))}
+{box(f"A permit price for today's eligible plants alone changes net output by only {pct(_acc(AP['e_2024'])['net_Y'], 2, True)}. The gain grows as more plants may buy permits, up to {pct(_acc(1.0)['net_Y'], 2, True)} when any plant can. With access below today's share, part of the E-9 workforce goes unused even at a zero price.", 23)}
+{foot("Permits open to a random share of new plants; 2024 caps baseline; same E-9 workforce. Manufacturing shares: MDIS business census 2024 and Statistics Korea 2024 business census (provisional).")}""",
+          [("Table", f'''"The professor asked what happens if open access applies only to a share of plants. So we limit who may buy permits. At today's eligible share, a price adds almost nothing. All the gain comes from letting more plants in."'''),
+           ("Box", '"If access is as small as manufacturing’s share of all establishments, there are not even enough buyers to use all the E-9 workers. So the headline really is about access."')])
+
+    _dc = [(WD["permit_revenue"], "permit revenue, returned to households"), (WD["korean_wages"], "Korean workers' wages"),
+           (WD["profits_net_of_fees"], "plant profits, after permit fees")]
+    write("dec8-res-decomp", f"""{h2("Where Korean households' gain comes from under a permit price")}
+{cards([card(pct(WD['consumption'], 2, True), "Korean households' consumption", True)] + [card(pct(v, 2, True), t) for v, t in _dc])}
+{box(f"The permit works like an auctioned quota rather than a tariff: the same number of workers, and the government collects the price. Korean wages fall {pct(-WD['wage_change'], 1)} because EPS workers now do more of the manual work, and Korean manual jobs fall {pct(-(RUNS['price']['korean_manual'] / RUNS['today_2024']['korean_manual'] - 1))}. Returned to households, the revenue more than makes up for it.", 23)}
+{foot(f"Changes against today, as a share of today's Korean consumption; permit price = {WD['permit_price_over_wage']:.2f} of the wage. Korean consumption = net output minus EPS workers' wages.")}""",
+          [("Cards", f'''"Where does the money go? The government collects {pct(WD["permit_revenue"], 1)} of consumption in permit revenue. Korean wages fall by {pct(-WD["korean_wages"], 1)} of consumption, and profits barely move. Net, Korean households gain {pct(WD["consumption"], 2)}."'''),
+           ("Box", '"So it is like a quota license that is sold rather than given away. Korean manual workers lose some jobs and some wage, and the revenue is what compensates them."')])
+
+    _ys, _ya = YV["Y_z0_same"], YV["Y_z0_age"]
+    write("dec8-young", f"""{h2("Young plants: letting entrants start at a different productivity")}
+{table([["", "Plants aged 0–4", "Their size ÷ average", "Permit price", "Equal limit"],
+        ["Census 2024", pct(TG['share_age_0_4']['value'], 1), f"{TG['rel_size_age_0_4']['value']:.2f}", "", ""],
+        ["Baseline (entrants drawn like incumbents)", pct(YSC[0.0]['share_age_0_4'], 1), f"{YSC[0.0]['rel_size_age_0_4']:.2f}", pct(price['net_Y'], 2, True), pct(eq24['net_Y'], 3, True)],
+        ["Entrants one s.d. below, baseline parameters", pct(YSC[-1.0]['share_age_0_4'], 1), f"{YSC[-1.0]['rel_size_age_0_4']:.2f}", "", ""],
+        [f"Refit with the age moments targeted (z<sub>0</sub> = {_ya['params']['z0']:.2f})", pct(_ya['fit']['share_age_0_4'], 1), f"{_ya['fit']['rel_size_age_0_4']:.2f}", pct(_ya['price'], 2, True), pct(_ya['equal'], 3, True)]],
+       [40, 15, 15, 15, 15], 23, hi=(3,))}
+{box(f"Starting entrants below the mean, so that they grow, moves both age moments the wrong way: they exit at once and survivors are small. With z<sub>0</sub> free and the same ten targets, the fit does not improve (loss {_ys['loss']:.3f} vs {YV['Y_z0_same']['baseline_loss']:.3f}), so we keep z<sub>0</sub> = 0. Matching the age moments costs a higher exit rate ({pct(_ya['fit']['exit_rate'], 1)} vs {pct(TG['exit_rate']['value'], 1)}). <b>Either way the ranking of the two policies holds.</b>", 22)}""",
+          [("Table", f'''"The professor suggested letting young plants grow, by having entrants start with low productivity. In our model that makes young plants even fewer and smaller. Fitting the age moments instead needs entrants that start high, and then the permit price gains {pct(_ya["price"], 2)} instead of {pct(price["net_Y"], 2)}. The equal limit still does almost nothing."''')])
+
+    _lk = lambda u: f'<a href="{u}" style="color:{STEEL}">{u.replace("https://", "")}</a>'
+    write("dec8-links", f"""{h2("The paper, the code and every talk")}
+{table([["What", "Where"],
+        ["Paper: “Who Should Get Korea's Guest Workers? Plant Size, Access, and Output under the Employment Permit System” (December 15, 2026)", "Submitted to Prof. Sewon Hur"],
+        ["Replication package: code, model results and the steps to rebuild every table and figure", _lk(REPO)],
+        ["This final presentation", _lk(DECK_FINAL)],
+        ["All our presentations this semester, by date", _lk(DECK_ALL)]], [52, 48], 24)}
+{box("Survey and census microdata are not in the repository, under the MDIS terms of use; the repository records where they come from and how each sample is built.", 23)}""",
+          [("Table", '"Everything is online. The repository has the code and the results behind every number, and the other link keeps all of our talks from the semester."')])
+
 import re as _re
-with open(os.path.join(HERE, "SCRIPT.md"), "w") as f:
+with open(os.path.join(HERE, "SCRIPT_final.md" if FINAL else "SCRIPT.md"), "w") as f:
     f.write("# Dec 8 talk: speaker script\n\nGenerated by `build.py` from the slide notes, so it always matches the slides. "
             "Read it as a guide, not word for word. Presenters: " + ", ".join(f"{n} from slide {PG[k]}" for n, k in PARTS) + f"; backup slides from {PG[BACKUP[0]]}.\n")
     for sid in ORDER:
@@ -693,4 +823,5 @@ with open(os.path.join(HERE, "SCRIPT.md"), "w") as f:
         f.write(f"\n## Slide {PG[sid]}: {_t}\n")
         for a, b in SCRIPT.get(sid, []):
             f.write(f"\n**{a}.** {_re.sub('<[^>]+>', '', b).strip().strip(chr(39))}\n")
+json.dump(ORDER, open(os.path.join(ROOT, "order.json"), "w"))   # read by fit_fonts.py
 print("slides", PG, "total", TOTAL)

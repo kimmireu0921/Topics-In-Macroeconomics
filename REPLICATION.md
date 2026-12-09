@@ -38,6 +38,7 @@ All model commands run from `hopenhayn_project/eps_model/`. `run_v10b.sh` runs s
 | 8. Figures | from `presentations/dec8/`: `figs_v9.py`, `figs_data.py`, `figs_checks.py` | Figures 1–6 and A1, the fit and robustness charts | 1 minute |
 | 9. Paper | `python3 paper/build_paper.py` | `paper/EPS_paper.md`, `paper/EPS_paper.docx` | 10 seconds |
 
+| 10. Slides | from `presentations/dec8/`: `python3 build.py <deck folder> 76` (the Dec 8 talk in the semester deck); `FINAL=1 python3 build.py <deck folder> 1` (the final presentation: the talk plus the changes after it); `FINAL=1 python3 fit_fonts.py <scratch folder>` sizes the final deck's text | slide files under `<deck folder>/project/slides/` | 10 seconds; 3 minutes to size |
 `paper/build_paper.py` reads every number in the text and tables from the files above; no number is typed by hand.
 `paper/docx_post.py` (called by it) adds the page numbers, watermark, table borders, and cross-reference links.
 

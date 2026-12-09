@@ -801,6 +801,11 @@ Allocating the same foreign workers to any plant willing to pay for them raises 
 {pct(price['net_Y'], 2)}, and expanding their number helps only if more plants can use them. Debates over the
 EPS should focus on who can use the program rather than on the size schedule.
 
+**Replication package and presentations.** The code, the model results, and the steps that rebuild every table and figure are at
+<https://github.com/kimmireu0921/Topics-In-Macroeconomics> (survey and census microdata are not included, under the MDIS terms of use).
+The final version of our presentation is at <https://claude.ai/artifact/15ENfEoXZsK8TApxN9TK7r>, and all of our presentations in
+the course, by date, are at <https://claude.ai/artifact/232yGbzBu7EdLqBGKQZ3jE>.
+
 # References
 
 Act on the Employment of Foreign Workers (외국인근로자의 고용 등에 관한 법률). Articles 1, 4, 6, and 8 (text of

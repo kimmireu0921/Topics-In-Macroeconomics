@@ -18,11 +18,13 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 KS = [1.0, 1.08, 1.16, 1.24, 1.32]          # capped so body text stays well below title size
 SKIP = {"dec8-cover", "dec8-refs"}            # the cover is laid out by hand; references stay small
 SAFETY = 12                                   # px kept free above the margin
+FINAL = os.environ.get("FINAL") == "1"        # FINAL=1: the standalone final deck (font_scale_final.json)
+SCALE_F = os.path.join(HERE, "font_scale_final.json" if FINAL else "font_scale.json")
 
-order = eval(re.search(r"ORDER = (\[.*?\])", open(os.path.join(HERE, "build.py")).read(), re.S).group(1))
-ids = [i for i in order if i not in SKIP]
-B = json.load(open(os.path.join(HERE, "blobs.json")))
-LOC = {v: "file://" + os.path.join(HERE, k if k.startswith("fig_") else "photos/" + k) for k, v in B.items()}
+B = json.load(open(os.path.join(HERE, "blobs_final.json" if FINAL else "blobs.json")))
+LOC = {v: "file://" + os.path.join(HERE, k if k.startswith("fig_") else "photos/" + k) for k, v in B.items() if k != "_logo"}
+if "_logo" in B:
+    LOC[B["_logo"]] = "file://" + os.path.expanduser("~/.claude/assets/yonsei-emblem.png")
 LOC["/_blob/921ccfeb3c9f6d9c3ed1cc4a5be8bdd4"] = "file://" + os.path.expanduser("~/.claude/assets/yonsei-emblem.png")
 JS = """<script>
 window.addEventListener('load', () => setTimeout(() => {
@@ -50,11 +52,16 @@ FONTS = ('<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wgh
          'wght@400..700&display=swap" rel=stylesheet>')
 
 
+ids = []
+
+
 def measure(k):
-    json.dump({i: k for i in ids}, open(os.path.join(HERE, "font_scale.json"), "w"))
+    json.dump({"*": k}, open(SCALE_F, "w"))
     root = os.path.join(SCR, f"fit_{k}")
     os.makedirs(os.path.join(root, "project/slides"), exist_ok=True)
-    subprocess.run([sys.executable, os.path.join(HERE, "build.py"), root, "76"], check=True, capture_output=True, cwd=HERE)
+    subprocess.run([sys.executable, os.path.join(HERE, "build.py"), root, "1" if FINAL else "76"], check=True, capture_output=True, cwd=HERE)
+    global ids
+    ids = [i for i in json.load(open(os.path.join(root, "order.json"))) if i not in SKIP]
     parts = []
     for i in ids:
         h = open(os.path.join(root, "project/slides", i + ".html")).read()
@@ -76,4 +83,5 @@ for i in ids:
     ok = [k for k in KS if res[k][i]["bottom"] <= res[k][i]["limit"] - SAFETY and res[k][i]["right"] <= 1920 - 120]
     best[i] = max(ok) if ok else 1.0
     print(f"{i:<22} " + " ".join(f"{k}:{res[k][i]['bottom']:.0f}/{res[k][i]['limit']:.0f}" for k in KS) + f"  -> {best[i]}")
-json.dump(best, open(os.path.join(HERE, "font_scale.json"), "w"), indent=1)
+json.dump(best, open(SCALE_F, "w"), indent=1)
+print("over the margin even at 1.0:", [i for i in ids if res[1.0][i]["bottom"] > res[1.0][i]["limit"] - SAFETY or res[1.0][i]["right"] > 1920 - 120])
