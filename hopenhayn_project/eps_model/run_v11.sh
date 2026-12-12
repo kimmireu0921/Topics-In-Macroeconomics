@@ -13,7 +13,9 @@ step tests    $PY tests_v9.py
 step report   $PY tests_report.py
 step jacobian $PY ident_v10.py jacobian
 step grid     $PY ident_v10.py grid
+step steps    $PY ident_steps.py
 step settle   $PY baseline_settle.py
+step survival $PY survival_v11.py
 step trial    $PY fit_trial.py 4 share_age_0_4,users_size
 step recal30  $PY recal_v10.py
 step recalres env RESUME=1 $PY recal_v10.py

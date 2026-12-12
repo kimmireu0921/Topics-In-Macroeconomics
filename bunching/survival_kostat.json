@@ -1,0 +1,9 @@
+{
+ "_source": "Statistics Korea (국가데이터처), 2025년 기업생멸행정통계(잠정) 결과, press release Oct 22, 2026 (https://mods.go.kr/board.es?act=view&bid=11469&list_no=447531&mainXml=Y&mid=a10301010000; PDF: boardDownload.es?bid=11469&list_no=447531&seq=1). Survival: statistical table of n-year survival rates by industry, row C 제조업, reference year 2024 (printed page 34); 1- and 5-year rates also in text tables 20 and 21 (pp. 22-23). Birth and exit rates: table 1.1.① 산업별 기업 수, row C 제조업.",
+ "unit": "enterprises (기업), all sizes; n-year survival = share of enterprises born in 2024-n still active in 2024",
+ "manufacturing_survival_2024": {"1": 0.699, "2": 0.598, "3": 0.529, "4": 0.467, "5": 0.449, "6": 0.421, "7": 0.388},
+ "all_industries_survival_2024": {"1": 0.639, "5": 0.365},
+ "manufacturing_birth_rate_2025p": 0.058,
+ "manufacturing_exit_rate_2024p": 0.066,
+ "manufacturing_active_2025p": 555441
+}

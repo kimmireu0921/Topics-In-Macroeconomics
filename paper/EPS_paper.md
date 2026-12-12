@@ -65,7 +65,7 @@ could use them, since the quota is no longer full.
 The size of the access gain rests on two inputs: the extra cost of hiring Korean manual workers, which we
 treat as a real cost because small plants report unfilled jobs rather than higher pay, and the productivity
 of E-9 workers relative to Koreans. The finding that the size link barely matters holds in every
-alternative we consider; the size of the access gain should be read as a range, from 0.09 percent to 3.13 percent across our refitted alternatives.
+alternative we consider; the size of the access gain should be read as a range, from 0.04 percent to 2.93 percent across our refitted alternatives.
 
 Our work is closest to Lee, Peri, and Yang (2026), who use the 2020–21 stop in E-9 inflows to show that
 firms more reliant on EPS workers were more likely to exit, and to Dong, Lee, and Yang (2024), who find that
@@ -131,7 +131,7 @@ gives the size distribution; masked headcounts are imputed within their reported
 Bank EPS survey** of 2019 covers 772 manufacturers that use EPS and reports E-9 and Korean employment,
 hiring difficulties, wages, and costs (Dong, Lee, and Yang 2024). **Lee, Peri, and Yang (2026)** report
 the size and E-9 share of 761 EPS firms in 2020. **Statistics Korea's business demography** gives the exit
-rate of manufacturing enterprises. Finally, the **Ministry of Employment and Labor** provided, in reply to
+rate of manufacturing enterprises and how many new ones survive each year. Finally, the **Ministry of Employment and Labor** provided, in reply to
 our disclosure request, yearly E-9 workplaces and workers by industry from 2015 to 2025, the manufacturing
 quota, applications and permits issued, the cap schedules, and regional tables. The Ministry does not hold
 E-9 data by plant size, cap use, or exits by EPS status, so the survey remains our only source on cap use.
@@ -346,12 +346,23 @@ firms and the E-9 share of their workforce. A plant with no core Korean workers 
 [Table 5](#tbl5) reports the fit (loss 0.172). The model matches the size distribution, how many plants use EPS,
 and how many E-9 workers they employ in both years. With 10 parameters for 12 targets the fit is
 not exact. The largest gaps are the share of young plants (−28 percent) and
-the size of EPS firms (−16 percent). For the first, the model can add young plants only by making plants exit sooner, and the exit rate is also a target; for the second,
+the size of EPS firms (−16 percent). For the first, the census share is above what a stationary economy can have, and too few of the model's entrants survive their first year (see below); for the second,
 the model has more very small EPS users than the 2019 EPS survey ([Appendix G](#appG)). Every other target is within
 14 percent. These gaps come from the model rather than from the search: searching further from our solution until it settles lowers the loss only from 0.1721 to 0.1720; at that point the permit price raises net output by 0.93 percent (against 0.99 percent) and the equal limit changes it by +0.006 percent, so the results do not hinge on where the search stops.
 Weighting the two largest gaps four times as heavily brings them to −13 percent and −6 percent but moves the exit rate to +23 percent and raises the equal-weight loss to 0.226; the permit price then raises net output by 0.92 percent and the equal limit changes it by −0.004 percent, so we keep the equally weighted calibration. Before we targeted the age moments, with $z_0 = 0$,
 the model had 10.7 percent of plants aged 0 to 4 (−60 percent against the census)
 and their relative size was 0.37 (−39 percent); [Section 7.1](#sec7-1) reports that version.
+
+The young-plant gap has two sources. First, the census share is higher than a stationary economy can
+produce. With Statistics Korea's survival rates for new manufacturing firms (69.9 percent still active after one
+year, 44.9 percent after five) and the 6.6 percent exit rate, which equals the entry rate in a
+steady state, 21.7 percent of firms would be aged 0 to 4. The number of manufacturing plants also grew
+16 percent between the 2019 and 2024 censuses, and a growing population has more young plants than a
+stationary one. Second, too few of the model's entrants survive: 51 percent are still active after one year
+and 28 percent after five (bottom of [Table 5](#tbl5)). Entrants learn their permanent productivity $x$ at once, and
+those with low $x$ leave after their first year, so exit is concentrated among the youngest plants; without the age targets only
+17 percent of entrants last a year. Against the stationary benchmark, the model's share of young plants is
+−12 percent rather than −28 percent.
 
 | Moment | Data | Model | Source |
 |:--------------------------------------|----------:|----------:|:----------------------|
@@ -368,6 +379,8 @@ and their relative size was 0.37 (−39 percent); [Section 7.1](#sec7-1) reports
 | E-9 workers per EPS plant, 2019 | 4.58 | 4.75 | Ministry |
 | E-9 workers per EPS plant, 2024 | 5.39 | 5.88 | Ministry |
 | *Not targeted* |  |  |  |
+| New firms alive after 1 year | 69.9% | 50.6% | Statistics Korea |
+| New firms alive after 5 years | 44.9% | 27.7% | Statistics Korea |
 | Average plant size, 2019 | 9.25 | 8.08 | Census 2019 |
 | Plants with 1–4 workers, 2019 | 62.5% | 72.8% | Census 2019 |
 | Plants with 50+ workers, 2019 | 2.4% | 2.1% | Census 2019 |
@@ -381,7 +394,7 @@ and their relative size was 0.37 (−39 percent); [Section 7.1](#sec7-1) reports
 **Untargeted checks.** The bottom of [Table 5](#tbl5) compares the model with data it was not fit to. Some it
 matches roughly: the share of plants using EPS in 2019, and the survey's cap use, whose mean is targeted but
 whose spread is not ([Figure 1](#fig1)). Only 1.7 percent of E-9 users are at
-their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. It has too few firms far
+their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. Too few new firms survive their first years, as explained above. It has too few firms far
 below the cap, because the fixed cost of using EPS keeps very small users out. It holds technology fixed
 between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. And EPS users in the model almost never close, so it misses the closure response that Lee, Peri, and Yang
 (2026) estimate ([Appendix G](#appG)).
@@ -482,23 +495,23 @@ only a larger quota. [Figure 6](#fig6) puts the experiments side by side.
 For each externally set parameter we take an alternative value and refit all free parameters to the same
 targets, so that the result reflects the assumption rather than a worse fit ([Table 8](#tbl8)). We also refit the
 model without the two Ministry targets ([Appendix F](#appF) gives the refitted parameters), at two other values of productivity persistence, and
-without the two age targets. Across these alternatives the equal limit never moves net output by more than 0.06 percent, while the permit-price gain ranges from +0.09 percent to +3.13 percent. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive.
+without the two age targets. Across these alternatives the equal limit never moves net output by more than 0.06 percent, while the permit-price gain ranges from +0.04 percent to +2.93 percent. The gain is largest with a flatter premium schedule and smallest when E-9 workers are less productive.
 
 | Alternative (all free parameters refit) | Fit loss | Equal limit | Permit price |
 |:----------------------------------------|----------:|-----------:|------------:|
 | Baseline | 0.172 | 0.021% | 0.99% |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.185 | 0.004% | 3.13% |
-| Elasticity core/manual 1.4 | 0.186 | −0.009% | 0.45% |
-| Elasticity core/manual 2.0 | 0.187 | −0.016% | 1.00% |
-| Exogenous exit δ = 0.3% | 0.193 | 0.017% | 1.08% |
-| Pareto tail from the census CCDF slope | 0.168 | 0.000% | 0.83% |
-| E-9 workers 86% as productive, full cost | 0.184 | −0.013% | 0.74% |
-| E-9 workers 74% as productive, full cost | 0.254 | 0.000% | 0.09% |
-| Exit taste shock σε = 0.05 | 0.177 | 0.001% | 0.93% |
-| Returns to scale α = 0.62 | 0.176 | 0.006% | 0.84% |
-| Returns to scale α = 0.72 | 0.163 | −0.003% | 0.94% |
-| Without the Ministry targets | 0.157 | 0.003% | 0.91% |
-| Persistence ρs = 0.80 | 0.248 | −0.021% | 1.03% |
+| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.178 | −0.021% | 2.93% |
+| Elasticity core/manual 1.4 | 0.157 | −0.004% | 0.28% |
+| Elasticity core/manual 2.0 | 0.173 | 0.007% | 1.01% |
+| Exogenous exit δ = 0.3% | 0.185 | 0.022% | 1.03% |
+| Pareto tail from the census CCDF slope | 0.164 | 0.015% | 0.94% |
+| E-9 workers 86% as productive, full cost | 0.179 | −0.012% | 0.72% |
+| E-9 workers 74% as productive, full cost | 0.247 | 0.000% | 0.04% |
+| Exit taste shock σε = 0.05 | 0.176 | 0.019% | 0.98% |
+| Returns to scale α = 0.62 | 0.169 | 0.029% | 0.67% |
+| Returns to scale α = 0.72 | 0.162 | −0.026% | 0.87% |
+| Without the Ministry targets | 0.148 | 0.021% | 0.97% |
+| Persistence ρs = 0.80 | 0.238 | 0.014% | 1.09% |
 | Persistence ρs = 0.95 | 0.145 | −0.007% | 0.80% |
 | Without the age targets, $z_0 = 0$ (loss on the other ten targets) | 0.060 | −0.064% | 0.67% |
 
@@ -514,7 +527,7 @@ tighter caps, and a smaller or larger E-9 workforce. The equal limit never matte
 more plants hit them, but caps that tight are inconsistent with the survey's cap use. The E-9 productivity
 assumption matters a great deal for the access gain: with E-9 workers 74 percent as productive as Koreans at their
 full cost, the gain falls to 0.27 percent with the other parameters at their
-baseline values, and to 0.09 percent when the model is refit to the same targets ([Table 8](#tbl8)). In the survey,
+baseline values, and to 0.04 percent when the model is refit to the same targets ([Table 8](#tbl8)). In the survey,
 firms rate E-9 workers at 87 to 96 percent of a Korean worker after their first year.
 
 | Alternative model assumption | Equal limit | Permit price | Users at 2024 cap |
@@ -1006,28 +1019,28 @@ The grid of productivity makes plant sizes take few values, so the share at the 
 
 Each alternative is refit from the baseline parameters by the local search of [Appendix D](#appD). The search first ran for 30 rounds per
 check. We then continued each check from its 30-round solution until 15 consecutive rounds at the smallest step brought no
-improvement, or 200 rounds. In this draft the continued search had finished for 0 of the 13 checks,
-so [Table A15](#tblA15) shows the loss and the results after 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
+improvement, or 200 rounds. [Table A15](#tblA15) shows the loss at both points and the results at the settled parameters. 12 of the
+13 checks improved after the first 30 rounds. Small changes in the loss can move the permit-price gain by a tenth of a point or
 more, so the gain is less precise than the fit, and we read it as a range. The equal limit moves little.
 
-| Alternative | Loss, 30 rounds | Permit price | Equal limit |
-|:----------------------------------------|---------------:|------------:|-----------:|
-| Baseline | 0.172 | +0.99% | +0.021% |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.185 | +3.13% | +0.004% |
-| Elasticity core/manual 1.4 | 0.186 | +0.45% | −0.009% |
-| Elasticity core/manual 2.0 | 0.187 | +1.00% | −0.016% |
-| Exogenous exit δ = 0.3% | 0.193 | +1.08% | +0.017% |
-| Pareto tail from the census CCDF slope | 0.168 | +0.83% | +0.000% |
-| E-9 workers 86% as productive, full cost | 0.184 | +0.74% | −0.013% |
-| E-9 workers 74% as productive, full cost | 0.254 | +0.09% | +0.000% |
-| Exit taste shock σε = 0.05 | 0.177 | +0.93% | +0.001% |
-| Returns to scale α = 0.62 | 0.176 | +0.84% | +0.006% |
-| Returns to scale α = 0.72 | 0.163 | +0.94% | −0.003% |
-| Without the Ministry targets | 0.157 | +0.91% | +0.003% |
-| Persistence ρs = 0.80 | 0.248 | +1.03% | −0.021% |
-| Persistence ρs = 0.95 | 0.145 | +0.80% | −0.007% |
+| Alternative | Loss, 30 rounds | Loss, settled | Permit price | Equal limit |
+|:----------------------------------------|---------------:|-------------:|------------:|-----------:|
+| Baseline | 0.172 | 0.172 | +0.99% | +0.021% |
+| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.185 | 0.178 | +2.93% | −0.021% |
+| Elasticity core/manual 1.4 | 0.186 | 0.157 | +0.28% | −0.004% |
+| Elasticity core/manual 2.0 | 0.187 | 0.173 | +1.01% | +0.007% |
+| Exogenous exit δ = 0.3% | 0.193 | 0.185 | +1.03% | +0.022% |
+| Pareto tail from the census CCDF slope | 0.168 | 0.164 | +0.94% | +0.015% |
+| E-9 workers 86% as productive, full cost | 0.184 | 0.179 | +0.72% | −0.012% |
+| E-9 workers 74% as productive, full cost | 0.254 | 0.247 | +0.04% | +0.000% |
+| Exit taste shock σε = 0.05 | 0.177 | 0.176 | +0.98% | +0.019% |
+| Returns to scale α = 0.62 | 0.176 | 0.169 | +0.67% | +0.029% |
+| Returns to scale α = 0.72 | 0.163 | 0.162 | +0.87% | −0.026% |
+| Without the Ministry targets | 0.157 | 0.148 | +0.97% | +0.021% |
+| Persistence ρs = 0.80 | 0.248 | 0.238 | +1.09% | +0.014% |
+| Persistence ρs = 0.95 | 0.145 | 0.145 | +0.80% | −0.007% |
 
-: Table A15: Robustness with refitting: fit and results after 30 rounds of the search.
+: Table A15: Robustness with refitting: fit after 30 rounds and after the search settled, and results at the settled parameters.
 
 ![Figure A4. Permit-price gain and equal-limit change under every robustness check.](/Users/mimi/Desktop/동규 컴퓨터 공유 폴더/2026-2/Topics in Macroeconomics/presentations/dec8/fig_robust.png){#figA4 width=6.3in}
 
@@ -1036,18 +1049,18 @@ more, so the gain is less precise than the fit, and we read it as a range. The e
 | Alternative | $c_m$ | $\psi$ | $\lambda_A$ | $c_{f,A}$ | $\lambda_B$ | $c_{f,B}$ | $\pi_B$ | $\sigma_s$ | $c_e$ | $z_0$ |
 |:----------------------------------------|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|----------:|
 | Baseline | 0.954 | 2.89 | 0.031 | 0.701 | 0.638 | 2.14 | 0.303 | 0.148 | 14.24 | 1.28 |
-| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.922 | 3.17 | 0.036 | 0.724 | 0.652 | 2.05 | 0.382 | 0.145 | 14.08 | 1.29 |
-| Elasticity core/manual 1.4 | 0.977 | 1.80 | 0.044 | 0.668 | 0.579 | 2.18 | 0.324 | 0.154 | 16.24 | 1.36 |
-| Elasticity core/manual 2.0 | 0.804 | 4.29 | 0.029 | 1.00 | 0.721 | 1.55 | 0.228 | 0.173 | 12.07 | 1.04 |
-| Exogenous exit δ = 0.3% | 1.42 | 3.20 | 0.042 | 0.849 | 0.647 | 1.85 | 0.349 | 0.149 | 13.07 | 1.95 |
-| Pareto tail from the census CCDF slope | 0.992 | 2.79 | 0.023 | 0.721 | 0.634 | 1.87 | 0.361 | 0.160 | 13.46 | 1.07 |
-| E-9 workers 86% as productive, full cost | 1.15 | 3.11 | 0.030 | 0.621 | 0.704 | 2.22 | 0.343 | 0.133 | 14.71 | 1.56 |
-| E-9 workers 74% as productive, full cost | 1.39 | 2.35 | 0.022 | 0.727 | 0.724 | 2.07 | 0.234 | 0.154 | 16.06 | 1.33 |
-| Exit taste shock σε = 0.05 | 0.973 | 2.96 | 0.030 | 0.698 | 0.633 | 2.12 | 0.309 | 0.146 | 13.91 | 1.27 |
-| Returns to scale α = 0.62 | 1.26 | 2.61 | 0.046 | 0.980 | 0.667 | 2.07 | 0.390 | 0.156 | 17.45 | 1.48 |
-| Returns to scale α = 0.72 | 0.725 | 2.24 | 0.047 | 0.469 | 0.661 | 1.71 | 0.237 | 0.121 | 12.23 | 1.39 |
-| Without the Ministry targets | 0.957 | 2.84 | 0.029 | 0.704 | 0.635 | 2.22 | 0.305 | 0.147 | 14.16 | 1.30 |
-| Persistence ρs = 0.80 | 1.02 | 2.94 | 0.025 | 0.723 | 0.646 | 1.82 | 0.385 | 0.198 | 12.42 | 1.35 |
+| Premium slope ξ = 0.22 (firm-weighted survey slope) | 0.940 | 3.14 | 0.036 | 0.765 | 0.642 | 1.97 | 0.385 | 0.146 | 14.44 | 1.29 |
+| Elasticity core/manual 1.4 | 0.964 | 1.64 | 0.043 | 0.599 | 0.598 | 2.30 | 0.312 | 0.140 | 16.31 | 1.48 |
+| Elasticity core/manual 2.0 | 0.798 | 4.25 | 0.028 | 1.00 | 0.725 | 1.52 | 0.230 | 0.174 | 12.92 | 1.09 |
+| Exogenous exit δ = 0.3% | 1.36 | 3.13 | 0.041 | 0.861 | 0.648 | 1.90 | 0.344 | 0.147 | 13.17 | 2.00 |
+| Pareto tail from the census CCDF slope | 0.966 | 2.88 | 0.023 | 0.737 | 0.641 | 1.91 | 0.362 | 0.157 | 13.30 | 1.06 |
+| E-9 workers 86% as productive, full cost | 1.18 | 3.21 | 0.028 | 0.627 | 0.700 | 2.18 | 0.344 | 0.133 | 15.19 | 1.59 |
+| E-9 workers 74% as productive, full cost | 1.40 | 2.38 | 0.022 | 0.773 | 0.689 | 2.17 | 0.227 | 0.153 | 15.79 | 1.41 |
+| Exit taste shock σε = 0.05 | 0.963 | 2.96 | 0.030 | 0.691 | 0.638 | 2.13 | 0.310 | 0.148 | 14.22 | 1.27 |
+| Returns to scale α = 0.62 | 1.21 | 2.59 | 0.048 | 1.01 | 0.652 | 2.04 | 0.389 | 0.155 | 18.54 | 1.55 |
+| Returns to scale α = 0.72 | 0.735 | 2.22 | 0.046 | 0.471 | 0.663 | 1.68 | 0.241 | 0.120 | 12.03 | 1.37 |
+| Without the Ministry targets | 1.05 | 2.84 | 0.029 | 0.697 | 0.645 | 2.13 | 0.310 | 0.143 | 14.42 | 1.35 |
+| Persistence ρs = 0.80 | 1.05 | 3.15 | 0.024 | 0.737 | 0.645 | 1.84 | 0.365 | 0.198 | 12.31 | 1.32 |
 | Persistence ρs = 0.95 | 0.854 | 2.68 | 0.032 | 0.836 | 0.618 | 2.27 | 0.186 | 0.115 | 18.69 | 1.35 |
 
 : Table A16: Free parameters in each refitted alternative.

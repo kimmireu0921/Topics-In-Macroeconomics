@@ -289,7 +289,7 @@ gives the size distribution; masked headcounts are imputed within their reported
 Bank EPS survey** of 2019 covers 772 manufacturers that use EPS and reports E-9 and Korean employment,
 hiring difficulties, wages, and costs (Dong, Lee, and Yang 2024). **Lee, Peri, and Yang (2026)** report
 the size and E-9 share of 761 EPS firms in 2020. **Statistics Korea's business demography** gives the exit
-rate of manufacturing enterprises. Finally, the **Ministry of Employment and Labor** provided, in reply to
+rate of manufacturing enterprises and how many new ones survive each year. Finally, the **Ministry of Employment and Labor** provided, in reply to
 our disclosure request, yearly E-9 workplaces and workers by industry from 2015 to 2025, the manufacturing
 quota, applications and permits issued, the cap schedules, and regional tables. The Ministry does not hold
 E-9 data by plant size, cap use, or exits by EPS status, so the survey remains our only source on cap use.
@@ -493,7 +493,10 @@ for t in CFG["targets"]:
         continue
     fit_rows.append([TLAB[t["name"]], fmt(t["name"], t["value"]), fmt(t["name"], mv), SRCT.get(t["name"], "")])
 # Checks against data the model was not fit to (Prof. Hur, Dec 8: show a mix of hits and explained misses)
-fit_rows += [["*Not targeted*", "", "", ""],
+SV = opt("hopenhayn_project/eps_model/survival_v11.json")              # Statistics Korea survival of new firms (Dec 12)
+fit_rows += [["*Not targeted*", "", "", ""]] + ([
+             ["New firms alive after 1 year", pct(SV['data']['survival']['1'], 1), pct(SV['baseline']['survival']['1'], 1), "Statistics Korea"],
+             ["New firms alive after 5 years", pct(SV['data']['survival']['5'], 1), pct(SV['baseline']['survival']['5'], 1), "Statistics Korea"]] if SV else []) + [
              ["Average plant size, 2019", f"{C19['average_size']:.2f}", f"{B19['avg_size']:.2f}", "Census 2019"],
              ["Plants with 1–4 workers, 2019", pct(C19['share_1_4'], 1), pct(B19['share_small'], 1), "Census 2019"],
              ["Plants with 50+ workers, 2019", pct(C19['share_50plus'], 1), pct(B19['share_50plus'], 1), "Census 2019"],
@@ -507,7 +510,7 @@ gap_share = get(B19, "lpy.mean_share") / TG["eps_share_users"]["value"] - 1
 _tg = [t for t in CFG["targets"] if t.get("weight", 0) > 0 and t.get("value") is not None]
 GAPS = {t["name"]: get(B24 if t["caps"] == 2024 else B19, t["moment"]) / t["value"] - 1 for t in _tg}
 TOP = sorted(GAPS, key=lambda k: -abs(GAPS[k]))
-GAP_WHY = dict(share_age_0_4="the model can add young plants only by making plants exit sooner, and the exit rate is also a target",
+GAP_WHY = dict(share_age_0_4="the census share is above what a stationary economy can have, and too few of the model's entrants survive their first year (see below)",
                users_size="the model has more very small EPS users than the 2019 EPS survey (Appendix G)",
                eps_share_users="the model has more very small EPS users than the 2019 EPS survey (Appendix G)",
                use_of_cap="the fixed cost of using EPS keeps the smallest users, who use the most of their cap, out",
@@ -515,6 +518,16 @@ GAP_WHY = dict(share_age_0_4="the model can add young plants only by making plan
 GNAME = dict(share_age_0_4="the share of young plants", users_size="the size of EPS firms", eps_share_users="the E-9 share of their workforce",
              use_of_cap="the share of the 2019 cap used", exit_rate="the exit rate",
              users="plants using EPS", eps_per_user="E-9 workers per EPS plant in 2024", eps_per_user_2019="E-9 workers per EPS plant in 2019")
+SURV_TEXT = (f"""The young-plant gap has two sources. First, the census share is higher than a stationary economy can
+produce. With Statistics Korea's survival rates for new manufacturing firms ({pct(SV['data']['survival']['1'], 1)} still active after one
+year, {pct(SV['data']['survival']['5'], 1)} after five) and the {pct(TG['exit_rate']['value'], 1)} exit rate, which equals the entry rate in a
+steady state, {pct(SV['data']['stationary_share_age_0_4'], 1)} of firms would be aged 0 to 4. The number of manufacturing plants also grew
+{pct(SV['data']['plant_growth_2019_2024'], 0)} between the 2019 and 2024 censuses, and a growing population has more young plants than a
+stationary one. Second, too few of the model's entrants survive: {pct(SV['baseline']['survival']['1'], 0)} are still active after one year
+and {pct(SV['baseline']['survival']['5'], 0)} after five (bottom of Table 5). Entrants learn their permanent productivity $x$ at once, and
+those with low $x$ leave after their first year, so exit is concentrated among the youngest plants; without the age targets only
+{pct(SV['noage']['survival']['1'], 0)} of entrants last a year. Against the stationary benchmark, the model's share of young plants is
+{pct(B24['share_age_0_4'] / SV['data']['stationary_share_age_0_4'] - 1, 0, True)} rather than {pct(GAPS['share_age_0_4'], 0, True)}.""" if SV and "share_age_0_4" in GAPS else "")
 FT_NEW = "weighted" in FT                                                   # the v11 trial has run (fit_trial.py 4 share_age_0_4,users_size)
 FT3 = max((k for k in FT["gaps"] if k not in FT.get("weighted", TOP[:2])), key=lambda k: abs(FT["gaps"][k])) if FT_NEW else None
 FT_TEXT = (f"""Weighting the two largest gaps four times as heavily brings them to {pct(FT['gaps'][TOP[0]], 0, True)} and {pct(FT['gaps'][TOP[1]], 0, True)} but moves {GNAME.get(FT3, TLAB.get(FT3, FT3).lower())} to {pct(FT['gaps'][FT3], 0, True)} and raises the equal-weight loss to {FT['loss_equal']:.3f}; the permit price then raises net output by {pct(FT['price'], 2)} and the equal limit changes it by {pct(FT['equal'], 3)}, so we keep the equally weighted calibration.""") if FT_NEW else ""
@@ -555,6 +568,8 @@ not exact. The largest gaps are {GNAME.get(TOP[0], TLAB[TOP[0]].lower())} ({pct(
 the model had {pct(R0['moments_2024']['share_age_0_4'], 1)} of plants aged 0 to 4 ({pct(R0['moments_2024']['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0, True)} against the census)
 and their relative size was {R0['moments_2024']['rel_size_age_0_4']:.2f} ({pct(R0['moments_2024']['rel_size_age_0_4'] / TG['rel_size_age_0_4']['value'] - 1, 0, True)}); Section 7.1 reports that version.
 
+{SURV_TEXT}
+
 {table(fit_rows, ["l", "r", "r", "l"])}
 
 : Table 5. Targeted moments (top) and checks against data the model was not fit to (bottom).
@@ -562,7 +577,7 @@ and their relative size was {R0['moments_2024']['rel_size_age_0_4']:.2f} ({pct(R
 **Untargeted checks.** The bottom of Table 5 compares the model with data it was not fit to. Some it
 matches roughly: the share of plants using EPS in 2019, and the survey's cap use, whose mean is targeted but
 whose spread is not (Figure 1). Only {pct(B24.get('at_or_above_cap', float('nan')), 1)} of E-9 users are at
-their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. It has too few firms far
+their 2024 cap, consistent with Fact 3. Others it misses, for reasons we can name. Too few new firms survive their first years, as explained above. It has too few firms far
 below the cap, because the fixed cost of using EPS keeps very small users out. It holds technology fixed
 between 2019 and 2024, so it cannot reproduce the fall in average plant size between the two censuses. And EPS users in the model almost never close, so it misses the closure response that Lee, Peri, and Yang
 (2026) estimate (Appendix G).

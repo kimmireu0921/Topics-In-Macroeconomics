@@ -42,6 +42,7 @@ MSH = json.load(open(os.path.join(HERE, "../../bunching/manufacturing_share_2024
 C19 = json.load(open(os.path.join(HERE, "../../bunching/census_targets_2019.json")))
 YSC = {r["z0"]: r for r in json.load(open(E + "young_scan.json"))}
 YV = json.load(open(E + "young_v11.json"))
+SV = json.load(open(E + "survival_v11.json"))                          # Statistics Korea survival of new firms (Dec 12)
 R0 = json.load(open(E + "results_v9_noage.json"))                   # v10 baseline: z0 = 0, age moments not targeted
 L0 = json.load(open(E + "v9_best_noage.json"))["loss"]
 M0, C0 = R0["moments_2024"], R0["changes"]
@@ -807,11 +808,13 @@ if FINAL:
             ["Plants using EPS, 2019", pct(TG['users_2019']['value'], 1), pct(B19['users'], 1), "Ministry ÷ census 2019"],
             ["Median use of the 2019 cap", pct(H['median']), pct(RUNS['hist_2019']['median']), "EPS survey 2019"],
             ["EPS users at or above the 2019 cap", pct(H['at_or_above_cap']), pct(B19['at_or_above_cap']), "EPS survey 2019"],
-            ["Closure response to losing E-9 workers", "0.152", f"{B19['slope_lpy']:.3f}", "Lee, Peri and Yang (2026)"]]
+            ["Closure response to losing E-9 workers", "0.152", f"{B19['slope_lpy']:.3f}", "Lee, Peri and Yang (2026)"]] + ([
+            ["New firms alive after 1 year", pct(SV['data']['survival']['1'], 1), pct(SV['baseline']['survival']['1'], 1), "Statistics Korea"],
+            ["New firms alive after 5 years", pct(SV['data']['survival']['5'], 1), pct(SV['baseline']['survival']['5'], 1), "Statistics Korea"]] if FINAL else [])
     write("dec8-untargeted", f"""{h2("Checks against data the model was not fit to")}
 {table(untg, [42, 14, 14, 30], 22)}
-{box(f"Close: plants with 50+ workers and EPS use in 2019. Misses, with reasons: average size in 2019 (technology is held fixed, so the model cannot reproduce the fall in plant size between the two censuses), and almost no closure response (EPS users rarely exit in the model). Young plants, a miss before, are now targeted (slide {PG['dec8-young']}).", 22)}""",
-          [("Table", '"The professor asked for moments we did not target. The model gets large plants and EPS use in 2019 about right without being fit to them. It misses on average size in 2019 and on closures, and we say why rather than hide it. Young plants were the biggest miss, so we now target them."')])
+{box(f"Close: plants with 50+ workers and EPS use in 2019. Misses, with reasons: average size in 2019 (technology is held fixed, so the model cannot reproduce the fall in plant size between the two censuses), and almost no closure response (EPS users rarely exit in the model)." + (" Too few new firms survive their first years (slide " + str(PG['dec8-young']) + ")." if FINAL else " Young plants, a miss before, are now targeted (slide " + str(PG['dec8-young']) + ")."), 22)}""",
+          [("Table", '"The professor asked for moments we did not target. The model gets large plants and EPS use in 2019 about right without being fit to them. It misses on average size in 2019 and on closures, and we say why rather than hide it. The last two rows are new: Statistics Korea reports how many new manufacturing firms are still around after one and five years, and our model keeps too few of them. I come back to that on the young-plant slide."')])
 
     _acc = lambda a: min(AP["rows"].values(), key=lambda r: abs(r["access"] - a))
     _alist = [MSH["share_establishments"], MSH["share_workers"], AP["e_2024"], 0.3, 0.5, 1.0]
@@ -843,8 +846,10 @@ if FINAL:
         ["Entrants one s.d. below the mean (earlier parameters)", pct(YSC[-1.0]['share_age_0_4'], 1), f"{YSC[-1.0]['rel_size_age_0_4']:.2f}", "", "", ""],
         [f"Now: z<sub>0</sub> chosen to match the age moments (z<sub>0</sub> = {P['z0']:.2f})", pct(B24['share_age_0_4'], 1), f"{B24['rel_size_age_0_4']:.2f}", pct(B24['exit_rate'], 1), pct(price['net_Y'], 2, True), pct(eq24['net_Y'], 3, True)]],
        [38, 12, 13, 11, 13, 13], 22, hi=(4,))}
-{box(f"Starting entrants below the mean, so that they grow, moves both age moments the wrong way: they exit at once and survivors are small. Without the age targets, z<sub>0</sub> is not pinned down (freeing it leaves the loss at {_ys['loss']:.3f} vs {L0:.3f}). With them, entrants start above the mean and more survive their first years; the cost is a higher exit rate. <b>The ranking of the two policies is the same in both.</b>", 22)}""",
-          [("Table", f'''"The professor suggested letting young plants grow, by having entrants start with low productivity. In our model that makes young plants even fewer and smaller. So instead we let the model choose where entrants start, and match the census numbers on young plants. That needs entrants that start high. Young plants go from {pct(M0['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0)} off to {pct(B24['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0)}. The permit price now gains {pct(price["net_Y"], 2)}, and the equal limit still does almost nothing."''')])
+{box(f"Starting entrants below the mean, so that they grow, moves both age moments the wrong way: they exit at once and survivors are small. Without the age targets, z<sub>0</sub> is not pinned down (freeing it leaves the loss at {_ys['loss']:.3f} vs {L0:.3f}). With them, entrants start above the mean and more survive their first years; the cost is a higher exit rate.<br><br>"
+     f"Why young plants are still {pct(-GAPS['share_age_0_4'], 0)} short: with Statistics Korea's survival rates for new manufacturing firms ({pct(SV['data']['survival']['1'], 0)} alive after one year, {pct(SV['data']['survival']['5'], 0)} after five) and the {pct(TG['exit_rate']['value'], 1)} exit rate, a stationary economy has only {pct(SV['data']['stationary_share_age_0_4'], 1)} of firms aged 0–4, and plant numbers grew {pct(SV['data']['plant_growth_2019_2024'], 0)} from 2019 to 2024. And in the model too few entrants survive ({pct(SV['baseline']['survival']['1'], 0)} after one year), because low-productivity entrants leave at once. <b>The ranking of the two policies is the same in both.</b>", 22)}""",
+          [("Table", f'''"The professor suggested letting young plants grow, by having entrants start with low productivity. In our model that makes young plants even fewer and smaller. So instead we let the model choose where entrants start, and match the census numbers on young plants. That needs entrants that start high. Young plants go from {pct(M0['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0)} off to {pct(B24['share_age_0_4'] / TG['share_age_0_4']['value'] - 1, 0)}. The permit price now gains {pct(price["net_Y"], 2)}, and the equal limit still does almost nothing."'''),
+           ("Gap", f'''"Young plants are still {pct(-GAPS['share_age_0_4'], 0)} short of the census. Part of that is the data: with Korea's own survival rates and exit rate, an economy that isn't growing would have about {pct(SV['data']['stationary_share_age_0_4'], 0)} young firms, and the number of plants grew {pct(SV['data']['plant_growth_2019_2024'], 0)} in five years. The other part is the model: {pct(1 - SV['baseline']['survival']['1'], 0)} of our entrants leave after one year, against {pct(1 - SV['data']['survival']['1'], 0)} in the data."''')])
 
     _lk = lambda u: f'<a href="{u}" style="color:{STEEL}">{u.replace("https://", "")}</a>'
     write("dec8-links", f"""{h2("The paper, the code and every talk")}
